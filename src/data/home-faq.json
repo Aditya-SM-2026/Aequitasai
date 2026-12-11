@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "question": "What does Aequitas AI actually do?",
+    "answer": "We build AI agent systems for companies. You bring a workflow that's costing your team time — and the data and systems it runs on. We design, build, and deploy an agent that does that work inside your own environment. UtiliQ, ALITA, and LISA are three systems we built this way that became products in their own right."
+  },
+  {
+    "id": 2,
+    "question": "How is this different from an AI tool or a coding assistant?",
+    "answer": "A tool suggests; a system executes. Our agents read and write real files, run commands, call your APIs, and produce reviewable output inside your environment — under permissions you set. And the execution path stays deterministic: models plan the work, but runs repeat exactly, so results are auditable rather than improvised."
+  },
+  {
+    "id": 3,
+    "question": "How do you keep AI output trustworthy?",
+    "answer": "Three ways. Execution is deterministic, so a failure means a real defect and not model randomness. Context is scoped — an agent only sees the project, matter, or environment it's bound to. And humans approve anything consequential; the agent proposes, your team decides."
+  },
+  {
+    "id": 4,
+    "question": "What about security and our data?",
+    "answer": "Work runs in isolated environments with gated access and no open path to the internet, so you can grant an agent real permissions without exposing the wider company. Context stays scoped per project or matter, so nothing bleeds across boundaries. We'll walk through specifics for your environment on a call."
+  },
+  {
+    "id": 5,
+    "question": "Do we have to use a particular model or cloud?",
+    "answer": "No. Claude, OpenAI, Gemini, or a private model can power the same system, and it deploys to AWS, Azure, Google Cloud, or your own servers. We keep the architecture stable and route to whatever your policy allows."
+  },
+  {
+    "id": 6,
+    "question": "Who owns what you build?",
+    "answer": "You do — the code, the prompts, the configuration, the infrastructure setup. We're an engineering partner, not a licence you rent."
+  },
+  {
+    "id": 7,
+    "question": "How does an engagement start?",
+    "answer": "With a scoping call, not a signup. We map the workflow, the data, and the approval boundaries, and tell you honestly whether an agent is the right answer — sometimes it isn't. If it is, we scope a pilot around the real problem."
+  }
+]

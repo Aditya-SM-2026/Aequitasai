@@ -1,0 +1,70 @@
+# Node dependencies
+node_modules/
+
+# pnpm
+# pnpm keeps a store and may produce debug logs
+.pnpm-store/
+pnpm-debug.log*
+.pnpm/
+
+# Build output
+dist/
+build/
+/.parcel-cache/
+/.cache/
+
+# Vite / dev tools
+.vite/
+
+# Coverage
+coverage/
+
+# Environment files
+.env
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS files
+.DS_Store
+
+# IDEs and editors
+.vscode/
+.idea/
+
+# Misc
+*.local
+dist/
+
+# Unused legacy landing-page assets
+public/images/about-image-*.png
+public/images/about-lines.svg
+public/images/bg*.png
+public/images/blog-avatar-*.png
+public/images/blog-circle-avatar-*.png
+public/images/blog-image-*.png
+public/images/contact-waves-bg-lime-half.png
+public/images/councilgpt-logo.svg
+public/images/favicon.png
+public/images/footer-waves-left-bottom.png
+public/images/header-bg-waves.png
+public/images/logo-aequitasai.svg
+public/images/logo-councilgpt.svg
+public/images/logo-sign-flow.svg
+public/images/logo-white.svg
+public/images/logo.svg
+public/images/om.jpg
+public/images/pricing-waves-right-top.png
+public/images/products/*-solution.jpg
+public/images/products/utiliq.jpg
+public/images/products/lisa.jpg
+public/images/team-members-photos.png
+public/images/testimonial-photo-lg.png
+
+# Local unused logo exports
+public/images/aequitasai-logo.png

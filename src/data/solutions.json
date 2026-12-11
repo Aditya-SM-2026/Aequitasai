@@ -1,0 +1,30 @@
+[
+  {
+    "label": "Software & platform teams",
+    "title": "Backlog work gets stuck in coordination.",
+    "detail": "Internal tools, integrations, scripts, and long-tail tickets need repo context, system access, approvals, and team rules before they can move.",
+    "image": "/images/sectors/software-platform.jpg",
+    "imageAlt": "Software team working at computers in an office."
+  },
+  {
+    "label": "QA & release teams",
+    "title": "Regression testing becomes manual maintenance.",
+    "detail": "Release teams keep authoring flows, checking failures, and repairing coverage every time the product changes.",
+    "image": "/images/sectors/qa-release.jpg",
+    "imageAlt": "QA engineer working with multiple monitors and test environments."
+  },
+  {
+    "label": "Legal & document teams",
+    "title": "Case answers are buried inside private files.",
+    "detail": "Research, extraction, review, and drafting depend on the matter, the documents, and the exact facts inside your own files.",
+    "image": "/images/sectors/legal-documents.jpg",
+    "imageAlt": "Legal professionals reviewing a document in an office."
+  },
+  {
+    "label": "Operations teams",
+    "title": "Approvals and follow-ups stay manual across systems.",
+    "detail": "Triage, reporting, handoffs, and status updates span tools, owners, and review steps that have to stay aligned.",
+    "image": "/images/sectors/operations-dashboard.jpg",
+    "imageAlt": "Operations team reviewing charts and business reports around a table."
+  }
+]

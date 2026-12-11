@@ -1,0 +1,72 @@
+[
+  {
+    "id": "utiliq",
+    "accent": "utiliq",
+    "category": "Agentic delivery for engineering teams",
+    "name": "UtiliQ",
+    "tagline": "An AI engineer that finishes the ticket, not just the suggestion.",
+    "description": "Most AI tools can suggest code. UtiliQ executes it — inside your own environment, under your own controls. It covers the whole development lifecycle in one agent: planning, building, internal tooling, integration glue, and the operational work around shipping. Engineering, ops, and platform teams use it to clear backlog work without waiting on headcount.",
+    "image": "/images/products/utiliq-background.png",
+    "imageAlt": "UtiliQ project workspace with project navigation, assistant prompt, knowledge base, files, agents, and tools",
+    "comparedTo": "Autocomplete-style coding assistants",
+    "comparison": "Most AI coding tools stop at suggesting snippets inside an editor. UtiliQ runs the entire lifecycle around the code — sandboxed execution, internal tooling, integration work — as one agent, instead of a chain of narrow point solutions.",
+    "features": [
+      { "title": "Does real work, not just chat", "detail": "Reads and writes files, runs commands, calls your APIs — inside a live project, not a sandboxed toy." },
+      { "title": "Safe by design", "detail": "Every project runs isolated with no path to the open internet, so teams can grant access without opening up the company." },
+      { "title": "Picks up where it left off", "detail": "Work persists across sessions, so a project can span days without losing context." },
+      { "title": "Fits how you already work", "detail": "Connects to the tools and APIs your team already uses — no new platform to adopt." }
+    ],
+    "industries": ["Platform & DevOps", "Internal tooling", "Data engineering", "Enterprise IT"],
+    "builtOn": "Model-flexible agent layer · secure workspaces · custom company tools"
+  },
+  {
+    "id": "lisa",
+    "accent": "lisa",
+    "category": "Case-bound legal AI",
+    "name": "LISA",
+    "tagline": "A research associate that has read every page of the matter.",
+    "description": "Legal research and drafting is slow because it's manual — reading hundreds of pages, cross-checking case law, drafting from scratch. LISA reads everything in a case's vault, researches relevant law, and drafts real work product, grounded in that matter's actual facts, never generic legal boilerplate. Litigation teams and in-house counsel use it to turn days of review into hours.",
+    "image": "/images/products/lisa-background.png",
+    "imageAlt": "LISA legal assistant workspace with case navigation, assistant prompts, files, intake, editor, and calendar",
+    "comparedTo": "General-purpose legal AI tools",
+    "comparison": "Most legal AI researches broadly across the open web. LISA lives inside CouncilGPT, a case-bound workspace — every answer is scoped to that matter's own documents, not a generic research layer bolted on top of your files.",
+    "features": [
+      { "title": "Grounded in your case, not the internet", "detail": "Every answer is scoped to the documents inside that matter — nothing bleeds across cases." },
+      { "title": "Drafts real work product", "detail": "Structured extraction and full .docx drafts, written back into the case file." },
+      { "title": "Works in the background", "detail": "Ask a question, close the laptop — LISA keeps researching and notifies you when it's done." },
+      { "title": "Captures intake by voice", "detail": "Dictate case notes; LISA transcribes and structures them automatically." }
+    ],
+    "industries": ["Litigation practices", "In-house legal", "Corporate counsel", "Legal ops"],
+    "builtOn": "Case-bound agent layer · document vault · durable work queues"
+  },
+  {
+    "id": "alita",
+    "accent": "alita",
+    "category": "Self-healing test automation",
+    "name": "ALITA",
+    "tagline": "Stop paying engineers to babysit tests.",
+    "description": "QA teams don't lose time writing tests — they lose it rewriting the same ones every time the UI changes. ALITA authors tests from a plain description or a recorded click-through, then runs them the same deterministic way every time. When something breaks because the product changed (not because it's broken), ALITA proposes the fix — a human just approves it.",
+    "image": "/images/products/alita-background.png",
+    "imageAlt": "ALITA test automation overview with run metrics, recent test runs, request test, and new test actions",
+    "console": {
+      "title": "nightly-regression · run #482",
+      "rows": [
+        { "name": "checkout / apply-promo-code", "status": "pass" },
+        { "name": "onboarding / invite-teammate", "status": "pass" },
+        { "name": "billing / downgrade-plan", "status": "healed" },
+        { "name": "search / filter-by-tag", "status": "pass" },
+        { "name": "settings / rotate-api-key", "status": "running" }
+      ]
+    },
+    "comparedTo": "Legacy enterprise test suites",
+    "comparison": "Traditional record-and-playback automation breaks on every redesign and carries heavy per-seat licensing. ALITA authors tests with AI, heals them automatically when the UI shifts, and runs at a fraction of the cost.",
+    "features": [
+      { "title": "Write once, not every sprint", "detail": "Describe a flow in plain language or record it — ALITA turns it into a real, versioned test." },
+      { "title": "No flaky AI in the loop", "detail": "Every run executes deterministically, so a red test always means a real bug." },
+      { "title": "Fixes itself, with a human in the loop", "detail": "UI changes don't break coverage — ALITA proposes the fix, your team approves it." },
+      { "title": "Runs anywhere your product does", "detail": "Web, legacy Windows apps, even SAP GUI — one fleet of workers, any environment." }
+    ],
+    "industries": ["SaaS & product teams", "E-commerce", "Enterprise software", "QA & release engineering"],
+    "builtOn": "Agentic authoring · deterministic test runs · distributed workers"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  { "label": "What we solve", "to": "/#solutions" },
+  { "label": "Products", "to": "/#products" },
+  { "label": "Clients", "to": "/#clients" },
+  { "label": "How we work", "to": "/pricing" }
+]

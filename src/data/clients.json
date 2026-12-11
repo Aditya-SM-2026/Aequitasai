@@ -1,0 +1,26 @@
+[
+  {
+    "id": "zenith",
+    "name": "Zenith",
+    "logo": "/images/clients/zenith.jpeg",
+    "sector": "Services"
+  },
+  {
+    "id": "medhas-law",
+    "name": "Medhas Law",
+    "logo": "/images/clients/medhas-law.jpg",
+    "sector": "Tech law"
+  },
+  {
+    "id": "sreemedhas",
+    "name": "SreeMedhas",
+    "logo": "/images/clients/sreemedhas.jpeg",
+    "sector": "Software technology"
+  },
+  {
+    "id": "finaclesoft",
+    "name": "FinacleSoft",
+    "logo": "/images/clients/finaclesoft.jpeg",
+    "sector": "Software"
+  }
+]

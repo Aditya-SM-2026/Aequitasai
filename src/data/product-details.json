@@ -1,0 +1,458 @@
+{
+  "utiliq": {
+    "kicker": "Agentic delivery for engineering teams",
+    "headline": "An engineering agent that wraps around your stack and clears real backlog.",
+    "lede": "UtiliQ becomes a secure work layer around your repositories, tools, APIs, documentation, and delivery process. Your team brings the goal; UtiliQ plans the work, uses the connected tools, and moves it toward a working result under your controls.",
+    "positioning": "UtiliQ is not a chat assistant for code snippets. It's a system we build around your engineering backlog — connected to your tools, shaped around your delivery process, and able to finish real work, not just suggest it.",
+    "diagram": {
+      "title": "Engineering work loop",
+      "status": "Backlog to shipped",
+      "core": "Working output",
+      "nodes": [
+        "Request",
+        "Company context",
+        "Agent execution",
+        "Delivery"
+      ],
+      "metrics": [
+        {
+          "value": "Backlog",
+          "label": "item becomes scoped work"
+        },
+        {
+          "value": "Context",
+          "label": "comes from your systems"
+        },
+        {
+          "value": "Output",
+          "label": "lands as usable software"
+        }
+      ],
+      "flow": [
+        {
+          "label": "Capture the task",
+          "detail": "Start with a real business or engineering need, not a prebuilt demo scenario."
+        },
+        {
+          "label": "Work inside context",
+          "detail": "UtiliQ uses the connected project knowledge, files, and operating rules to move the task forward."
+        },
+        {
+          "label": "Return usable work",
+          "detail": "The result is shaped for the team to review, use, and repeat for similar backlog."
+        }
+      ]
+    },
+    "clientValue": [
+      "Turn long-tail engineering tasks into finished work without waiting for extra headcount.",
+      "Keep company context, tools, and approvals inside a controlled workspace.",
+      "Adapt the data layer, model layer, and toolchain to match each client's environment."
+    ],
+    "problem": {
+      "title": "Useful engineering work gets stuck between teams, tools, and priorities.",
+      "body": "Every company has work that is important but hard to schedule: internal dashboards, data scripts, integration glue, workflow automation, platform chores, and operational fixes. Generic AI tools can explain what to do, but your team still has to connect systems, run the work, check the result, and make it fit your environment.",
+      "insight": "UtiliQ gives that work a dedicated system: scoped to your company, connected to your tools, and shaped around your delivery rules."
+    },
+    "capabilities": [
+      {
+        "title": "Company-scoped workspaces",
+        "detail": "Each engagement is configured around the client's projects, files, systems, and permission boundaries."
+      },
+      {
+        "title": "Tool-using engineering agent",
+        "detail": "UtiliQ can work across files, commands, APIs, internal tools, documentation, and workflows instead of staying inside a prompt box."
+      },
+      {
+        "title": "Custom skills and connectors",
+        "detail": "We add the missing skills, integrations, and operating steps needed for the client's exact engineering process."
+      },
+      {
+        "title": "Persistent project context",
+        "detail": "Work can continue across sessions, so multi-day implementation tasks do not restart from zero."
+      },
+      {
+        "title": "Human-controlled execution",
+        "detail": "Approval points, access boundaries, and operating rules are designed around the client's security expectations."
+      },
+      {
+        "title": "Model and cloud flexible",
+        "detail": "The solution can be aligned with the AI model and deployment environment the company already trusts."
+      }
+    ],
+    "workflow": [
+      {
+        "label": "Understand",
+        "detail": "Map the company's backlog, systems, data sources, approval flow, and engineering constraints."
+      },
+      {
+        "label": "Connect",
+        "detail": "Attach the relevant repositories, tools, documents, APIs, and internal knowledge needed for the agent to work."
+      },
+      {
+        "label": "Operate",
+        "detail": "UtiliQ plans, executes, checks, and iterates on engineering work inside the agreed workspace."
+      },
+      {
+        "label": "Deliver",
+        "detail": "The team receives usable outputs, visible progress, and a repeatable operating pattern for similar work."
+      }
+    ],
+    "adaptation": [
+      {
+        "label": "Data layer",
+        "detail": "Repositories, documents, tickets, APIs, databases, storage, and knowledge bases can be swapped per client."
+      },
+      {
+        "label": "Model layer",
+        "detail": "Use the model provider the company prefers, including Claude, OpenAI, Gemini, or approved internal models."
+      },
+      {
+        "label": "Deployment layer",
+        "detail": "Deploy into the client's preferred environment, including major clouds or controlled private infrastructure."
+      },
+      {
+        "label": "Workflow layer",
+        "detail": "Custom approvals, tools, skills, reporting, and guardrails are added around the exact business process."
+      }
+    ],
+    "interfaces": [
+      {
+        "label": "For engineering leaders",
+        "detail": "A practical way to remove backlog without spinning up a new team for every internal problem."
+      },
+      {
+        "label": "For platform teams",
+        "detail": "A configurable agent layer that can fit existing security, tooling, and operational boundaries."
+      },
+      {
+        "label": "For business teams",
+        "detail": "Faster internal tools and automation without needing to translate every workflow into a full software project first."
+      }
+    ],
+    "outcomes": [
+      {
+        "stat": "Micro-VM",
+        "label": "isolation per project, no open egress"
+      },
+      {
+        "stat": "Multi-day",
+        "label": "workspaces that keep their context"
+      },
+      {
+        "stat": "Any model",
+        "label": "Claude, OpenAI, Gemini or private"
+      }
+    ],
+    "audience": [
+      "Platform & DevOps",
+      "Internal tooling",
+      "Data engineering",
+      "Enterprise IT"
+    ],
+    "stack": "Model-agnostic agent layer · secure workspaces · custom tools · client-controlled deployment"
+  },
+  "alita": {
+    "kicker": "Self-healing test automation",
+    "headline": "Regression testing that adapts as your product changes.",
+    "lede": "ALITA wraps around a company's QA and release workflow. It helps teams create tests from descriptions or recorded flows, runs them in a reliable execution path, and turns UI changes into reviewable repair proposals instead of constant manual maintenance.",
+    "positioning": "ALITA is not another brittle recorder. It's a test automation system we build around your release process — coverage that keeps itself alive as your product changes, without a permanent maintenance burden.",
+    "diagram": {
+      "title": "Regression confidence loop",
+      "status": "Coverage kept alive",
+      "core": "Stable release signal",
+      "nodes": [
+        "Describe flow",
+        "Run test",
+        "Detect drift",
+        "Approve repair"
+      ],
+      "metrics": [
+        {
+          "value": "Intent",
+          "label": "captured from the business flow"
+        },
+        {
+          "value": "Run",
+          "label": "stays repeatable release after release"
+        },
+        {
+          "value": "Repair",
+          "label": "reviewed before coverage changes"
+        }
+      ],
+      "flow": [
+        {
+          "label": "Capture the journey",
+          "detail": "Turn the customer or operator path into coverage the team can understand."
+        },
+        {
+          "label": "Run for release signal",
+          "detail": "Execute the same journey consistently so failure means something worth reviewing."
+        },
+        {
+          "label": "Handle UI change",
+          "detail": "When the interface moves, ALITA proposes the repair instead of making engineers rebuild the test."
+        }
+      ]
+    },
+    "clientValue": [
+      "Reduce the engineering time spent rewriting the same tests after every redesign.",
+      "Give QA teams a repeatable author-run-review-heal workflow.",
+      "Deploy workers where the product actually runs, including controlled enterprise environments."
+    ],
+    "problem": {
+      "title": "Test coverage loses value when maintaining it becomes the job.",
+      "body": "Teams want confidence before release, but regression suites often become fragile, expensive, and slow to update. A changed selector or redesigned screen can break a test that still represents a valid business flow, leaving engineers to diagnose whether the product failed or the automation drifted.",
+      "insight": "ALITA separates business intent from execution details, so coverage can survive product change with human-reviewed fixes."
+    },
+    "capabilities": [
+      {
+        "title": "Plain-language authoring",
+        "detail": "Teams can describe the business flow they need covered instead of writing every automation step by hand."
+      },
+      {
+        "title": "Recorded workflow capture",
+        "detail": "A tester can walk through a flow once, and ALITA turns that intent into reusable coverage."
+      },
+      {
+        "title": "Deterministic run path",
+        "detail": "Execution is designed to be repeatable, so failures are easier to trust and investigate."
+      },
+      {
+        "title": "Human-approved healing",
+        "detail": "When the UI changes, ALITA proposes updates for review instead of silently changing test behavior."
+      },
+      {
+        "title": "Worker deployment flexibility",
+        "detail": "Run automation where the product lives: web, desktop, enterprise apps, or dedicated test machines."
+      },
+      {
+        "title": "Scale controls",
+        "detail": "Search, organize, schedule, and review large suites with clear ownership, status, and auditability."
+      }
+    ],
+    "workflow": [
+      {
+        "label": "Capture intent",
+        "detail": "Describe a user journey, record it, or compose the steps your release process must protect."
+      },
+      {
+        "label": "Create coverage",
+        "detail": "ALITA turns that business intent into versioned, reviewable automation."
+      },
+      {
+        "label": "Run reliably",
+        "detail": "Tests execute through a consistent run path with evidence captured for review."
+      },
+      {
+        "label": "Repair drift",
+        "detail": "When the interface changes, the team reviews ALITA's proposed fix and keeps the suite current."
+      }
+    ],
+    "adaptation": [
+      {
+        "label": "Application layer",
+        "detail": "Configure ALITA around the apps, environments, login flows, data rules, and release process you already use."
+      },
+      {
+        "label": "Execution layer",
+        "detail": "Place workers in the environments that can safely reach the product under test."
+      },
+      {
+        "label": "Approval layer",
+        "detail": "Match healing, review, and promotion steps to the client's QA governance."
+      },
+      {
+        "label": "Reporting layer",
+        "detail": "Surface the status, evidence, and release signals each stakeholder needs."
+      }
+    ],
+    "interfaces": [
+      {
+        "label": "For QA teams",
+        "detail": "Create and maintain more coverage without hand-editing brittle scripts every sprint."
+      },
+      {
+        "label": "For release leaders",
+        "detail": "Understand what failed, what healed, and what still needs human review before a release."
+      },
+      {
+        "label": "For enterprise teams",
+        "detail": "Run automation inside the systems and environments that reflect the real product."
+      }
+    ],
+    "outcomes": [
+      {
+        "stat": "Playwright",
+        "label": "real scripts on the real runner"
+      },
+      {
+        "stat": "Zero AI",
+        "label": "in the execution path"
+      },
+      {
+        "stat": "Web + SAP",
+        "label": "and legacy desktop apps"
+      }
+    ],
+    "audience": [
+      "QA & release engineering",
+      "SaaS & product teams",
+      "E-commerce",
+      "Enterprise software"
+    ],
+    "stack": "Agentic test authoring · deterministic execution · human-approved healing · distributed workers"
+  },
+  "lisa": {
+    "kicker": "Case-bound legal AI",
+    "headline": "A legal agent that works from the matter, not generic memory.",
+    "lede": "LISA works inside a case-bound legal workspace. It wraps around the firm's matters, documents, intake notes, review playbooks, and drafting workflows so legal teams can research, extract, summarize, and draft from the actual case record.",
+    "positioning": "LISA is not a general legal chatbot. It's a legal research and drafting system we build around a specific matter: grounded in the client's files, shaped around their process, and deployable around their data boundaries.",
+    "diagram": {
+      "title": "Matter-grounded work loop",
+      "status": "Record to work product",
+      "core": "Reviewable legal output",
+      "nodes": [
+        "Case record",
+        "Matter context",
+        "Legal analysis",
+        "Draft output"
+      ],
+      "metrics": [
+        {
+          "value": "Record",
+          "label": "anchors the answer"
+        },
+        {
+          "value": "Review",
+          "label": "keeps attorney judgment in control"
+        },
+        {
+          "value": "Draft",
+          "label": "returns to the matter workflow"
+        }
+      ],
+      "flow": [
+        {
+          "label": "Bind to the matter",
+          "detail": "Start from the selected case, documents, notes, and known facts."
+        },
+        {
+          "label": "Analyze in context",
+          "detail": "LISA researches, extracts, and summarizes against the real record."
+        },
+        {
+          "label": "Produce work product",
+          "detail": "Outputs are shaped for attorney review and continuation inside the case workflow."
+        }
+      ]
+    },
+    "clientValue": [
+      "Reduce time spent reading, extracting, and re-checking matter documents.",
+      "Keep AI output tied to the active case instead of generic web knowledge.",
+      "Customize workflows, templates, review playbooks, and drafting steps per legal team."
+    ],
+    "problem": {
+      "title": "Legal work depends on the record, but most AI is not record-bound.",
+      "body": "Research, review, and drafting only become useful when they reflect the actual matter: documents, facts, parties, dates, notes, and jurisdiction. Generic legal AI can sound confident while still forcing attorneys to verify whether the answer is connected to the case file.",
+      "insight": "LISA keeps the agent's work anchored to the matter, then turns that context into reviewable legal work product."
+    },
+    "capabilities": [
+      {
+        "title": "Matter-scoped workspace",
+        "detail": "Documents, chat history, extracted data, and workflows stay tied to the selected case."
+      },
+      {
+        "title": "Vault-aware document work",
+        "detail": "Uploaded PDFs, DOCX files, images, and text can be extracted, searched, reviewed, and used as grounding context."
+      },
+      {
+        "title": "Durable research jobs",
+        "detail": "A user can start a longer research or drafting task and return later to the completed result."
+      },
+      {
+        "title": "Voice intake",
+        "detail": "Dictated notes can become structured case context instead of scattered raw notes."
+      },
+      {
+        "title": "Review playbooks",
+        "detail": "Teams can define the fields and formats they want extracted across large document sets."
+      },
+      {
+        "title": "Drafting workflows",
+        "detail": "Templates, clauses, structured outputs, and document generation can be customized around the firm's process."
+      }
+    ],
+    "workflow": [
+      {
+        "label": "Select matter",
+        "detail": "The user works inside an active case, which controls what the agent can read and reference."
+      },
+      {
+        "label": "Load record",
+        "detail": "Vault documents, notes, playbooks, and workflow state become the case-specific operating context."
+      },
+      {
+        "label": "Run work",
+        "detail": "LISA researches, extracts, summarizes, or drafts with progress and results tied back to the matter."
+      },
+      {
+        "label": "Review output",
+        "detail": "Attorneys receive grounded work product they can verify, revise, and save back into the case workflow."
+      }
+    ],
+    "adaptation": [
+      {
+        "label": "Matter data",
+        "detail": "Connect documents, intake notes, case fields, knowledge sources, and firm-specific templates."
+      },
+      {
+        "label": "Legal workflow",
+        "detail": "Customize intake, review, drafting, approval, and handoff steps around the client's practice."
+      },
+      {
+        "label": "Model and hosting",
+        "detail": "Align the AI provider and deployment environment with client policy and data requirements."
+      },
+      {
+        "label": "Practice skills",
+        "detail": "Add domain skills for the legal team's recurring work, document types, and review standards."
+      }
+    ],
+    "interfaces": [
+      {
+        "label": "For attorneys",
+        "detail": "Ask case-specific questions, run research, draft from the record, and keep work tied to the matter."
+      },
+      {
+        "label": "For legal ops",
+        "detail": "Standardize intake, document review, extraction fields, and repeatable matter workflows."
+      },
+      {
+        "label": "For leadership",
+        "detail": "Move from generic AI experimentation to a deployable legal operating layer around real casework."
+      }
+    ],
+    "outcomes": [
+      {
+        "stat": "Per-matter",
+        "label": "vault-scoped context, no bleed"
+      },
+      {
+        "stat": "Background",
+        "label": "durable long-running research"
+      },
+      {
+        "stat": ".docx",
+        "label": "drafts written to the case file"
+      }
+    ],
+    "audience": [
+      "Litigation practices",
+      "In-house legal",
+      "Corporate counsel",
+      "Legal ops"
+    ],
+    "stack": "Case-bound agent layer · document vault · review playbooks · drafting workflows"
+  }
+}
