@@ -68,8 +68,9 @@ const ProductBlueprint = ({ product, detail }) => (
 
 const ProductPage = () => {
   const { slug } = useParams();
-  const product = products.find((p) => p.id === slug);
-  const detail = details[slug];
+  const productSlug = slug?.toLowerCase();
+  const product = products.find((p) => p.id === productSlug || p.name.toLowerCase() === productSlug);
+  const detail = details[productSlug];
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -84,7 +85,7 @@ const ProductPage = () => {
   const accentVar = `var(--color-${product.accent})`;
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="site-product-page min-h-screen bg-canvas text-ink">
       <Navigation />
 
       <section className="product-page-hero" style={{ '--product-accent': accentVar }}>

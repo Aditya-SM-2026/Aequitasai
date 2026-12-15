@@ -1,0 +1,682 @@
+/* Shared refresh styles for the rest of the Aequitas AI site.
+   Kept separate from index.css so the recently revised hero and products remain isolated. */
+
+/* Homepage solutions */
+.solutions-showcase {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(5rem, 9vw, 8rem);
+  background:
+    radial-gradient(ellipse at 92% 6%, color-mix(in oklch, var(--color-primary) 7%, transparent), transparent 30rem),
+    var(--color-canvas);
+}
+
+.solutions-showcase-heading {
+  max-width: 52rem;
+}
+
+.solutions-showcase-heading h2 {
+  max-width: 14ch;
+  font-size: clamp(2.8rem, 5.4vw, 5rem);
+  font-weight: 620;
+  letter-spacing: -0.06em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+
+.solutions-showcase-heading p {
+  max-width: 41rem;
+}
+
+.solutions-showcase .solutions-carousel {
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.solutions-showcase .solutions-carousel-pair {
+  gap: clamp(0.8rem, 1.8vw, 1.5rem);
+}
+
+.solutions-showcase .solutions-carousel-pair > article {
+  overflow: hidden;
+  border-color: color-mix(in oklch, var(--color-border) 84%, transparent);
+  border-radius: 1.15rem;
+  background: color-mix(in oklch, var(--color-surface) 86%, transparent);
+  box-shadow: 0 1.5rem 4rem oklch(0.18 0.025 150 / 0.07);
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 350ms ease;
+}
+
+.solutions-showcase .solutions-carousel-pair > article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 2rem 5rem oklch(0.18 0.025 150 / 0.12);
+}
+
+.solutions-showcase .solutions-carousel-pair > article > div:first-child {
+  aspect-ratio: 16 / 9;
+  background: var(--color-surface-2);
+}
+
+.solutions-showcase .solutions-carousel-pair > article > div:first-child img {
+  filter: saturate(0.85);
+  transition: filter 350ms ease, transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.solutions-showcase .solutions-carousel-pair > article:hover > div:first-child img {
+  filter: saturate(1);
+}
+
+.solutions-showcase .solutions-carousel-pair > article > div:last-child {
+  padding: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.solutions-showcase .solutions-carousel-pair h3 {
+  max-width: 18ch;
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  letter-spacing: -0.04em;
+}
+
+/* Client wall */
+.client-wall-section {
+  padding-block: clamp(5rem, 9vw, 8rem);
+  background: color-mix(in oklch, var(--color-surface) 42%, var(--color-canvas));
+}
+
+.client-wall-heading {
+  max-width: 54rem;
+  margin-inline: 0;
+  text-align: left;
+}
+
+.client-wall-heading h2 {
+  max-width: 12ch;
+  font-size: clamp(2.8rem, 5.6vw, 5.2rem);
+  font-weight: 620;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+}
+
+.client-wall-heading p {
+  max-width: 37rem;
+  margin-left: 0;
+}
+
+.client-wall-section ul {
+  gap: 1px;
+  overflow: visible;
+  border: 0;
+  background: var(--color-border);
+  border-radius: 0;
+}
+
+.client-wall-section li {
+  position: relative;
+  min-height: 12rem;
+  background: var(--color-canvas);
+  transition: background-color 220ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.client-wall-section li:hover {
+  z-index: 1;
+  background: color-mix(in oklch, var(--color-surface) 70%, var(--color-canvas));
+  transform: translateY(-3px);
+}
+
+.client-wall-section li > span:nth-of-type(1) {
+  font-size: 0.78rem;
+  font-weight: 620;
+}
+
+.client-wall-section li > span:nth-of-type(2) {
+  letter-spacing: 0.12em;
+}
+
+/* FAQ */
+.faq-section-refresh {
+  padding-block: clamp(5rem, 10vw, 9rem);
+  background:
+    radial-gradient(ellipse at 0% 100%, color-mix(in oklch, var(--color-primary) 5%, transparent), transparent 28rem),
+    var(--color-canvas);
+}
+
+.faq-refresh-layout {
+  display: grid;
+  max-width: 82rem;
+  grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+  align-items: start;
+  column-gap: clamp(2.5rem, 8vw, 9rem);
+  row-gap: 2rem;
+}
+
+.faq-refresh-heading {
+  position: sticky;
+  top: 7rem;
+  max-width: 24rem;
+}
+
+.faq-refresh-heading h2 {
+  max-width: 8ch;
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 620;
+  letter-spacing: -0.065em;
+  line-height: 0.96;
+}
+
+.faq-refresh-list {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin-top: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.faq-refresh-list button {
+  min-height: 5rem;
+  padding-block: 1.35rem;
+}
+
+.faq-refresh-list button h3 {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.faq-refresh-list button > span {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.faq-refresh-list button[aria-expanded="true"] > span {
+  border-color: color-mix(in oklch, var(--color-primary) 34%, var(--color-border));
+  background: color-mix(in oklch, var(--color-primary) 7%, var(--color-canvas));
+  color: var(--color-primary);
+}
+
+.faq-refresh-cta {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 1.5rem 0 0;
+}
+
+.faq-refresh-cta h3 {
+  font-size: 1.25rem;
+  letter-spacing: -0.035em;
+}
+
+/* Homepage close */
+.site-final-cta {
+  position: relative;
+  overflow: hidden;
+  border-top: 0;
+  background:
+    radial-gradient(circle at 85% 45%, oklch(0.62 0.15 150 / 0.2), transparent 28rem),
+    linear-gradient(125deg, oklch(0.18 0.025 150), oklch(0.24 0.035 155));
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+.site-final-cta::before,
+.site-final-cta::after {
+  position: absolute;
+  width: clamp(16rem, 38vw, 38rem);
+  aspect-ratio: 1;
+  border: 1px solid oklch(1 0 0 / 0.12);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.site-final-cta::before {
+  top: -55%;
+  right: -8%;
+}
+
+.site-final-cta::after {
+  right: 2%;
+  bottom: -88%;
+  width: clamp(12rem, 26vw, 26rem);
+}
+
+.site-final-cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 70rem;
+  text-align: left;
+}
+
+.site-final-cta-inner h2 {
+  max-width: 14ch;
+  color: white;
+  font-size: clamp(2.8rem, 6.5vw, 6.3rem);
+  font-weight: 620;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+}
+
+.site-final-cta-inner p {
+  max-width: 41rem;
+  color: oklch(0.87 0.012 150);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+.site-final-cta-inner > div {
+  align-items: flex-start;
+}
+
+.site-final-cta-inner > div > span {
+  color: oklch(0.72 0.012 150);
+}
+
+/* Pricing page */
+.site-pricing-page > section:not(.pricing-hero-section) {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+}
+
+.pricing-hero-section {
+  position: relative;
+  isolation: isolate;
+  min-height: min(50rem, calc(100svh - 4rem));
+  display: flex;
+  align-items: center;
+  background: var(--color-canvas);
+}
+
+.pricing-hero-background-video {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.pricing-hero-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, color-mix(in oklch, var(--color-canvas) 34%, transparent), transparent 36%, transparent 74%, color-mix(in oklch, var(--color-canvas) 24%, transparent)),
+    linear-gradient(90deg, color-mix(in oklch, var(--color-canvas) 93%, transparent) 0%, color-mix(in oklch, var(--color-canvas) 86%, transparent) 34%, color-mix(in oklch, var(--color-canvas) 58%, transparent) 58%, color-mix(in oklch, var(--color-canvas) 18%, transparent) 100%);
+}
+
+.pricing-hero-section > .relative.mx-auto.grid {
+  width: 100%;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.pricing-hero-section h1 {
+  max-width: 11ch;
+  font-size: clamp(3rem, 5.4vw, 5.6rem);
+  font-weight: 620;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+}
+
+.pricing-hero-section p {
+  max-width: 40rem;
+}
+
+.pricing-hero-section > .relative.mx-auto.grid > div:last-child > div {
+  border-radius: 1.25rem;
+  background: color-mix(in oklch, var(--color-surface) 88%, transparent);
+  box-shadow: 0 2rem 5rem oklch(0.18 0.025 150 / 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.site-pricing-page section > .mx-auto > .max-w-2xl h2,
+.site-pricing-page section > .mx-auto > .max-w-3xl h2 {
+  max-width: 17ch;
+  font-size: clamp(2.3rem, 4vw, 3.8rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+.pricing-flow-section > .mx-auto > div:last-child {
+  overflow: visible;
+  gap: 0.8rem;
+  background: transparent;
+}
+
+.pricing-flow-section > .mx-auto > div:last-child article {
+  min-height: 17rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: color-mix(in oklch, var(--color-surface) 82%, transparent);
+  padding: 1.5rem;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease;
+}
+
+.pricing-flow-section > .mx-auto > div:last-child article:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklch, var(--color-primary) 36%, var(--color-border));
+}
+
+.pricing-engagement-section article,
+.pricing-proof-section article {
+  border-radius: 0.9rem;
+  background: color-mix(in oklch, var(--color-surface) 82%, transparent);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease;
+}
+
+.pricing-engagement-section article:hover,
+.pricing-proof-section article:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklch, var(--color-primary) 36%, var(--color-border));
+}
+
+.pricing-comparison-section table {
+  min-width: 46rem;
+}
+
+.pricing-comparison-section thead th:last-child,
+.pricing-comparison-section tbody td:last-child {
+  background: color-mix(in oklch, var(--color-primary) 5%, var(--color-surface));
+}
+
+.pricing-next-step {
+  background:
+    radial-gradient(circle at 90% 50%, color-mix(in oklch, var(--color-primary) 8%, transparent), transparent 28rem),
+    color-mix(in oklch, var(--color-surface) 52%, var(--color-canvas));
+}
+
+.pricing-next-step > .mx-auto > div {
+  max-width: 64rem;
+  text-align: left;
+}
+
+.pricing-next-step h2 {
+  max-width: 15ch;
+  font-size: clamp(2.5rem, 5vw, 4.8rem);
+  font-weight: 620;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+}
+
+/* Contact */
+.contact-page-hero {
+  min-height: calc(100svh - 4rem);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  background:
+    radial-gradient(ellipse at 12% 80%, color-mix(in oklch, var(--color-primary) 7%, transparent), transparent 25rem),
+    var(--color-canvas);
+}
+
+.contact-page-layout {
+  display: grid;
+  width: 100%;
+  max-width: 76rem;
+  grid-template-columns: minmax(0, 0.9fr) minmax(20rem, 1.1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 8vw, 8rem);
+}
+
+.contact-page-heading {
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.contact-page-heading h1 {
+  max-width: 11ch;
+  font-size: clamp(2.7rem, 5.1vw, 5rem);
+  font-weight: 620;
+  letter-spacing: -0.06em;
+  line-height: 0.99;
+}
+
+.contact-page-heading p {
+  max-width: 28rem;
+  margin-top: 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.contact-page-card {
+  border-radius: 1.1rem;
+  background: color-mix(in oklch, var(--color-surface) 86%, transparent);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  box-shadow: 0 1.5rem 4rem oklch(0.18 0.025 150 / 0.08);
+}
+
+.contact-page-card > div > div:first-child {
+  border-radius: 0.8rem;
+  background: var(--color-canvas);
+}
+
+.contact-page-card a[href^="mailto"] {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+}
+
+/* Notes and empty article state */
+.notes-hero {
+  min-height: calc(100svh - 4rem);
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in oklch, var(--color-primary) 8%, transparent), transparent 32rem),
+    var(--color-canvas);
+}
+
+.notes-hero > .relative.mx-auto {
+  max-width: 58rem;
+  text-align: left;
+}
+
+.notes-hero h1 {
+  max-width: 13ch;
+  font-size: clamp(3rem, 6.4vw, 6rem);
+  font-weight: 620;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.notes-hero p {
+  max-width: 40rem;
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+}
+
+.note-empty-state {
+  min-height: calc(100svh - 4rem);
+  display: grid;
+  place-items: center;
+}
+
+.note-empty-state > div {
+  max-width: 46rem;
+  text-align: left;
+}
+
+.note-empty-state h1 {
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  font-weight: 620;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+/* Authentication */
+.site-auth-section {
+  min-height: calc(100svh - 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  background:
+    radial-gradient(ellipse at 50% 4%, color-mix(in oklch, var(--color-primary) 8%, transparent), transparent 30rem),
+    var(--color-canvas);
+}
+
+.site-auth-section > p {
+  order: 2;
+  width: min(100% - 2rem, 30rem);
+  margin: 1.5rem auto 0;
+  text-align: center;
+}
+
+.site-auth-section > .container {
+  order: 1;
+  width: min(100%, 34rem);
+  padding-inline: 1rem;
+}
+
+.site-auth-card {
+  max-width: none;
+  border: 1px solid var(--color-border);
+  border-radius: 1.2rem;
+  background: color-mix(in oklch, var(--color-surface) 88%, transparent);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: 0 2rem 5rem oklch(0.18 0.025 150 / 0.09);
+}
+
+.site-auth-card h1 {
+  margin-bottom: 2rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 620;
+  letter-spacing: -0.055em;
+}
+
+.site-auth-card input {
+  min-height: 3.1rem;
+  border-radius: 0.55rem;
+}
+
+.site-auth-card button[type="submit"] {
+  min-height: 3.15rem;
+  border-radius: 0.55rem;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 0;
+  background:
+    radial-gradient(ellipse at 85% 0%, oklch(0.34 0.05 150 / 0.22), transparent 28rem),
+    oklch(0.16 0.022 150);
+  color: oklch(0.94 0.006 150);
+}
+
+.site-footer .text-ink,
+.site-footer .text-muted,
+.site-footer .text-faint {
+  color: oklch(0.76 0.012 150);
+}
+
+.site-footer a {
+  transition: color 180ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-footer a:hover {
+  color: white;
+}
+
+.site-footer > div > div:first-child > div:first-child > a {
+  color: white;
+  font-size: 1rem;
+}
+
+.site-footer h3 {
+  color: oklch(0.94 0.006 150);
+}
+
+.site-footer .border-border {
+  border-color: oklch(1 0 0 / 0.17);
+}
+
+.site-footer .bg-success {
+  background: oklch(0.76 0.17 145);
+}
+
+@media (max-width: 800px) {
+  .faq-refresh-layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+
+  .faq-refresh-heading {
+    position: static;
+    max-width: 35rem;
+  }
+
+  .faq-refresh-heading h2 {
+    max-width: 12ch;
+  }
+
+  .faq-refresh-list,
+  .faq-refresh-cta {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .faq-refresh-cta {
+    margin-top: 0.5rem;
+  }
+
+  .site-pricing-page > section:not(.pricing-hero-section) {
+    padding-block: 4.5rem;
+  }
+
+  .contact-page-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .solutions-showcase .solutions-carousel-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .client-wall-section li {
+    min-height: 10rem;
+    padding-inline: 0.7rem;
+  }
+
+  .client-wall-section li img {
+    max-width: 8rem;
+  }
+
+  .site-final-cta-inner h2 {
+    font-size: clamp(2.6rem, 10vw, 4.1rem);
+  }
+
+  .pricing-hero-section > .relative.mx-auto.grid {
+    gap: 2.5rem;
+  }
+
+  .pricing-hero-background-video {
+    object-position: 62% center;
+  }
+
+  .pricing-hero-overlay {
+    background:
+      linear-gradient(0deg, color-mix(in oklch, var(--color-canvas) 50%, transparent), transparent 52%),
+      linear-gradient(90deg, color-mix(in oklch, var(--color-canvas) 92%, transparent), color-mix(in oklch, var(--color-canvas) 74%, transparent) 67%, color-mix(in oklch, var(--color-canvas) 48%, transparent));
+  }
+
+  .pricing-hero-section h1 {
+    font-size: clamp(2.8rem, 11vw, 4.2rem);
+  }
+
+  .pricing-comparison-section > .mx-auto > div:last-child {
+    border-radius: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-showcase .solutions-carousel-pair > article,
+  .client-wall-section li,
+  .pricing-flow-section article,
+  .pricing-engagement-section article,
+  .pricing-proof-section article {
+    transition: none;
+  }
+}

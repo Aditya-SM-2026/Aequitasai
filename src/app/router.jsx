@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import RootLayout from './root-layout';
 
 const HomePage = lazy(() => import('@routes/home'));
+const ProductPage = lazy(() => import('@routes/product'));
 const PricingPage = lazy(() => import('@routes/pricing'));
 const BlogPage = lazy(() => import('@routes/blog'));
 const BlogSinglePage = lazy(() => import('@routes/blog-single'));
@@ -34,8 +35,7 @@ const createRoute = (path, Component, name) => ({
 
 const routes = [
   createRoute('/', HomePage, 'home'),
-  // Product detail pages are hidden for now.
-  // createRoute('/products/:slug', ProductPage, 'product'),
+  createRoute('/product/:slug', ProductPage, 'product'),
   createRoute('/contact', ContactPage, 'contact'),
   createRoute('/pricing', PricingPage, 'pricing'),
   createRoute('/blog', BlogPage, 'blog'),

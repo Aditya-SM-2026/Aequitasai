@@ -58,10 +58,10 @@ const SolutionsSection = () => {
   }, [shouldReduceMotion]);
 
   return (
-    <section id="solutions" className="border-t border-border py-16 sm:py-20">
+    <section id="solutions" className="solutions-showcase border-t border-border py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <motion.div
-          className="max-w-2xl"
+          className="solutions-showcase-heading max-w-2xl"
           variants={fadeUp}
           initial="hidden"
           whileInView="show"

@@ -10,11 +10,11 @@ const fadeUp = {
 
 const ClientsSection = () => {
   return (
-    <section id="clients" className="relative overflow-hidden border-t border-border py-16 sm:py-20">
+    <section id="clients" className="client-wall-section relative overflow-hidden border-t border-border py-16 sm:py-20">
       <div className="grid-veil pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <motion.div
-          className="mx-auto max-w-3xl text-center"
+          className="client-wall-heading mx-auto max-w-3xl text-center"
           variants={fadeUp}
           initial="hidden"
           whileInView="show"

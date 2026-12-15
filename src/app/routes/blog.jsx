@@ -9,10 +9,10 @@ function BlogPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="site-notes-page min-h-screen bg-canvas text-ink">
       <Navigation />
 
-      <section className="relative overflow-hidden py-24 sm:py-32">
+      <section className="notes-hero relative overflow-hidden py-24 sm:py-32">
         <div className="grid-veil pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-2xl px-5 text-center sm:px-6">
           <Reveal>

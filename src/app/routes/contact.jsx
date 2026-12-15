@@ -12,7 +12,7 @@ function ContactPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="site-contact-page min-h-screen bg-canvas text-ink">
       <Navigation />
       <ContactHero />
       <Footer />

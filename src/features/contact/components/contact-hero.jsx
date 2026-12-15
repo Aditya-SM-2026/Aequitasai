@@ -4,10 +4,10 @@ function ContactHero() {
   const emailAddress = 'hemanth@aequitasai.com';
 
   return (
-    <section className="relative overflow-hidden py-20 sm:py-28" id="contact">
+    <section className="contact-page-hero relative overflow-hidden py-20 sm:py-28" id="contact">
       <div className="grid-veil pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative mx-auto max-w-lg px-5 sm:px-6">
-        <Reveal className="mb-14 text-center">
+      <div className="contact-page-layout relative mx-auto max-w-lg px-5 sm:px-6">
+        <Reveal className="contact-page-heading mb-14 text-center">
           <span className="font-mono text-xs uppercase tracking-wide text-faint">Contact us</span>
           <h1 className="mt-4 text-4xl font-medium tracking-tight text-ink sm:text-5xl" style={{ textWrap: 'balance' }}>
             We&apos;re handling contact by email for now.
@@ -17,7 +17,7 @@ function ContactHero() {
           </p>
         </Reveal>
 
-        <Reveal delay={100} className="rounded-xl border border-border bg-surface p-8">
+        <Reveal delay={100} className="contact-page-card rounded-xl border border-border bg-surface p-8">
           <div className="space-y-6 text-center">
             <div className="rounded-lg border border-border bg-canvas px-6 py-8">
               <p className="text-sm font-medium uppercase tracking-wide text-muted">Email us</p>

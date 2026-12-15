@@ -15,9 +15,9 @@ const fadeUp = {
 
 const FinalCtaSection = () => {
   return (
-    <section className="border-t border-border py-20 sm:py-28">
+    <section className="site-final-cta border-t border-border py-20 sm:py-28">
       <motion.div
-        className="mx-auto max-w-4xl px-5 text-center sm:px-6 lg:px-8"
+        className="site-final-cta-inner mx-auto max-w-4xl px-5 text-center sm:px-6 lg:px-8"
         variants={container}
         initial="hidden"
         whileInView="show"

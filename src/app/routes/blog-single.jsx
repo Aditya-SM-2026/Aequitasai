@@ -9,9 +9,9 @@ function BlogSinglePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="site-note-empty-page min-h-screen bg-canvas text-ink">
       <Navigation />
-      <section className="py-24 text-center sm:py-32">
+      <section className="note-empty-state py-24 text-center sm:py-32">
         <div className="mx-auto max-w-lg px-5 sm:px-6">
           <h1 className="text-3xl font-medium tracking-tight text-ink">Nothing published here yet.</h1>
           <p className="mt-4 text-muted">

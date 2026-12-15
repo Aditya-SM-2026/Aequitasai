@@ -8,7 +8,7 @@ function LoginPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="site-auth-page min-h-screen bg-canvas text-ink">
       <Navigation />
       <LoginForm />
       <Footer />

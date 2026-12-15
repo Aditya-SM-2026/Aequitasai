@@ -94,7 +94,7 @@ const AuthForm = ({
   const alternativeLinkText = isLogin ? 'Create an account' : 'Login';
 
   return (
-    <section className={`relative pt-16 pb-24 sm:pt-20 ${className}`}>
+    <section className={`site-auth-section relative pt-16 pb-24 sm:pt-20 ${className}`}>
 
       {/* Alternative Action */}
       <p className="mx-auto mb-8 max-w-sm text-right text-sm text-muted">
@@ -105,7 +105,7 @@ const AuthForm = ({
       </p>
 
       <div className="container mx-auto px-4 relative">
-        <div className="max-w-sm mx-auto">
+        <div className="site-auth-card max-w-sm mx-auto">
           <form onSubmit={handleSubmit} noValidate>
             <h1 className="text-3xl text-center font-medium text-ink mb-10">{title}</h1>
 

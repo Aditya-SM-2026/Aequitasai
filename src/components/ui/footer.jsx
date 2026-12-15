@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { getRouteByName } from '@app/router';
+import { generatePath, getRouteByName } from '@app/router';
 import LogoMark from './logo-mark';
 import ContactModalLink from './contact-modal-link';
 
 const productLinks = [
-  { label: 'UtiliQ — agent platform', to: '/#product-utiliq' },
-  { label: 'ALITA — test automation', to: '/#product-alita' },
-  { label: 'LISA — legal AI', to: '/#product-lisa' },
+  { label: 'UtiliQ — agent platform', to: generatePath('product', { slug: 'utiliq' }) },
+  { label: 'ALITA — test automation', to: generatePath('product', { slug: 'alita' }) },
+  { label: 'LISA — legal AI', to: generatePath('product', { slug: 'lisa' }) },
 ];
 
 const companyLinks = [
@@ -19,14 +19,14 @@ const companyLinks = [
 
 const Footer = () => {
   return (
-    <footer className="border-t border-border bg-canvas">
+    <footer className="site-footer border-t border-border bg-canvas">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.6fr)_minmax(10rem,0.7fr)_minmax(10rem,0.7fr)] md:items-start">
           <div>
             <Link to={getRouteByName('home')} className="flex items-center gap-2.5 text-ink">
               <LogoMark variant="aequitas" size={24} className="text-primary" />
               <span className="text-[15px] tracking-tight">
-                Aequitas <span className="text-primary">AI</span>
+                {/* Aequitas <span className="text-primary">AI</span> */}
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
@@ -66,6 +66,11 @@ const Footer = () => {
               ))}
             </ul>
           </div>
+        </div>
+
+        <div className="site-footer-wordmark" aria-hidden="true">
+          <LogoMark variant="aequitas" size={180} />
+          <span>Aequitas <b>AI</b></span>
         </div>
 
         <div className="mt-14 flex flex-col-reverse items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">

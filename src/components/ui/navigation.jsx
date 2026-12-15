@@ -9,34 +9,12 @@ import ContactModalLink from './contact-modal-link';
 
 const EASE = [0.16, 1, 0.3, 1];
 
-const NavLink = ({ to, children }) => {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <Link
-      to={to}
-      className="relative text-sm text-muted transition-colors duration-200 hover:text-ink"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {children}
-      <motion.span
-        className="absolute -bottom-1 left-0 h-px w-full bg-primary"
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: hovered ? 1 : 0 }}
-        style={{ originX: 0 }}
-        transition={{ duration: 0.25, ease: EASE }}
-      />
-    </Link>
-  );
-};
-
-// Product detail dropdown is hidden while product pages are disabled.
-
 const Navigation = () => {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [heroCtaVisible, setHeroCtaVisible] = useState(false);
   const location = useLocation();
+  const isHome = location.pathname === getRouteByName('home');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -46,11 +24,11 @@ const Navigation = () => {
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
+    setMenuOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
-    if (location.pathname !== getRouteByName('home')) {
+    if (!isHome) {
       setHeroCtaVisible(false);
       return undefined;
     }
@@ -67,11 +45,11 @@ const Navigation = () => {
     );
     observer.observe(hero);
     return () => observer.disconnect();
-  }, [location.pathname]);
+  }, [isHome]);
 
   useEffect(() => {
-    if (!mobileOpen) return undefined;
-    const onKey = (e) => e.key === 'Escape' && setMobileOpen(false);
+    if (!menuOpen) return undefined;
+    const onKey = (event) => event.key === 'Escape' && setMenuOpen(false);
     const previousBodyOverflow = document.body.style.overflow;
     const previousHtmlOverflow = document.documentElement.style.overflow;
 
@@ -86,63 +64,60 @@ const Navigation = () => {
       document.body.style.overflow = previousBodyOverflow;
       document.documentElement.style.overflow = previousHtmlOverflow;
     };
-  }, [mobileOpen]);
+  }, [menuOpen]);
 
-  const closeMobile = useCallback(() => setMobileOpen(false), []);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  const mobileDrawer = (
+  const menuOverlay = (
     <AnimatePresence>
-      {mobileOpen && (
+      {menuOpen && (
         <motion.div
-          className="md:hidden fixed inset-0 z-[300] overflow-hidden bg-canvas shadow-[0_2rem_5rem_oklch(0_0_0/0.12)]"
+          className="site-menu-overlay fixed inset-0 z-[300] overflow-hidden"
+          id="site-menu"
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile navigation"
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.2, ease: EASE }}
+          aria-label="Main navigation"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.28, ease: EASE }}
         >
-          <button
-            type="button"
-            className="fixed right-6 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-md bg-surface/80 text-ink shadow-sm transition-colors hover:bg-surface"
-            onClick={closeMobile}
-            aria-label="Close menu"
-          >
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </button>
-          <Link
-            to="/#products"
-            onClick={closeMobile}
-            className="fixed left-1/2 z-10 inline-flex min-w-28 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-primary/30 bg-primary/10 px-5 py-2 text-sm font-semibold text-primary"
-            style={{ top: '50dvh' }}
-          >
-            Aequitas
-          </Link>
-          <div className="flex flex-col gap-1 px-6 pt-20">
-            {navItems.map((item, i) => (
+          <div className="site-menu-topbar">
+            <button type="button" className="site-menu-close" onClick={closeMenu} aria-label="Close menu">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+              </svg>
+            </button>
+            <Link to={getRouteByName('home')} onClick={closeMenu} className="site-menu-brand" aria-label="Aequitas AI home">
+              <LogoMark variant="aequitas" size={23} />
+              <span>Aequitas <b>AI</b></span>
+            </Link>
+            <span className="site-menu-topbar-spacer" aria-hidden="true" />
+          </div>
+
+          <nav className="site-menu-links" aria-label="Site navigation">
+            <span className="site-menu-kicker">Explore</span>
+            {navItems.map((item, index) => (
               <motion.div
                 key={item.label}
-                initial={{ opacity: 0, x: -12 }}
+                initial={{ opacity: 0, x: -18 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.3, delay: 0.05 * i, ease: EASE }}
+                transition={{ duration: 0.38, delay: 0.06 + 0.07 * index, ease: EASE }}
               >
-                <Link to={item.to} onClick={closeMobile} className="block border-b border-border py-4 text-lg text-ink">
-                  {item.label}
+                <Link to={item.to} onClick={closeMenu} className="site-menu-link">
+                  <span>{item.label}</span>
+                  <span className="site-menu-link-index">0{index + 1}</span>
                 </Link>
               </motion.div>
             ))}
-          </div>
-          {!heroCtaVisible && (
-            <ContactModalLink
-              onClick={closeMobile}
-              className="absolute bottom-8 left-6 right-6 inline-flex items-center justify-center rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-ink"
-            >
-              Contact us
+          </nav>
+
+          <div className="site-menu-footer">
+            <span>Have a workflow in mind?</span>
+            <ContactModalLink onClick={closeMenu} className="site-menu-contact">
+              Let&apos;s talk <span aria-hidden="true">↗</span>
             </ContactModalLink>
-          )}
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
@@ -150,30 +125,31 @@ const Navigation = () => {
 
   return (
     <>
-      <header
-        className={`sticky top-0 z-[200] border-b transition-colors duration-300 ${
-          scrolled || mobileOpen
-            ? 'bg-canvas/85 backdrop-blur-md border-border'
-            : 'bg-transparent border-transparent'
-        }`}
-      >
-        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
-          <Link to={getRouteByName('home')} className="flex items-center gap-2.5 font-medium text-ink">
-            <LogoMark variant="aequitas" size={26} className="text-primary" />
-            <span className="text-[15px] tracking-tight">
-              Aequitas <span className="text-primary">AI</span>
-            </span>
+      <header className={`site-header z-[200] ${isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0'} ${scrolled ? 'site-header-scrolled' : 'site-header-clear'}`}>
+        <nav className="site-nav mx-auto grid h-16 max-w-7xl items-center px-5 sm:px-6 lg:px-8">
+          <button
+            type="button"
+            className="site-menu-toggle"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+          >
+            <img
+              className="site-menu-icon"
+              src="/menu-alt-01-svgrepo-com.svg"
+              alt=""
+              aria-hidden="true"
+            />
+            {/* <span>Menu</span> */}
+          </button>
+
+          <Link to={getRouteByName('home')} className="site-nav-brand" aria-label="Aequitas AI home">
+            <LogoMark variant="aequitas" size={25} />
+            <span>Aequitas <b>AI</b></span>
           </Link>
 
-          <ul className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <li key={item.label}>
-                <NavLink to={item.to}>{item.label}</NavLink>
-              </li>
-            ))}
-          </ul>
-
-          <div className="hidden md:flex items-center gap-3">
+          <div className="site-nav-action">
             <AnimatePresence initial={false}>
               {!heroCtaVisible && (
                 <motion.div
@@ -185,41 +161,15 @@ const Navigation = () => {
                   whileTap={{ scale: 0.97 }}
                   transition={{ duration: 0.15 }}
                 >
-                  <ContactModalLink
-                    className="inline-flex items-center justify-center rounded-md border border-primary/40 bg-primary px-4 py-2 text-sm font-medium text-primary-ink transition-colors duration-200 hover:bg-primary/90"
-                  >
-                    Contact us
-                  </ContactModalLink>
+                  <ContactModalLink className="site-nav-contact">Contact us</ContactModalLink>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
-
-          <div className="md:hidden flex items-center gap-2">
-            <button
-              type="button"
-              className="flex h-10 w-10 items-center justify-center rounded-md text-ink transition-colors hover:bg-surface"
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label="Toggle menu"
-              aria-expanded={mobileOpen}
-            >
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                {mobileOpen ? (
-                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                ) : (
-                  <>
-                    <path d="M4 7h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                    <path d="M4 12h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                    <path d="M4 17h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  </>
-                )}
-              </svg>
-            </button>
-          </div>
         </nav>
       </header>
 
-      {typeof document !== 'undefined' && createPortal(mobileDrawer, document.body)}
+      {typeof document !== 'undefined' && createPortal(menuOverlay, document.body)}
     </>
   );
 };
