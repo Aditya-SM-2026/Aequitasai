@@ -12,6 +12,7 @@ import products from '@data/products.json';
 import details from '@data/product-details.json';
 
 const EASE = [0.16, 1, 0.3, 1];
+const ALITA_VIDEO_URL = 'https://res.cloudinary.com/doizjszpw/video/upload/v1797344238/ALITA_mp4_lylbth.mp4';
 
 const reveal = (delay = 0, y = 24) => ({
   initial: { opacity: 0, y },
@@ -68,8 +69,9 @@ const ProductBlueprint = ({ product, detail }) => (
 
 const ProductPage = () => {
   const { slug } = useParams();
-  const product = products.find((p) => p.id === slug);
-  const detail = details[slug];
+  const productSlug = slug?.toLowerCase();
+  const product = products.find((p) => p.id === productSlug || p.name.toLowerCase() === productSlug);
+  const detail = details[productSlug];
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -84,10 +86,26 @@ const ProductPage = () => {
   const accentVar = `var(--color-${product.accent})`;
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="site-product-page min-h-screen bg-canvas text-ink">
       <Navigation />
 
-      <section className="product-page-hero" style={{ '--product-accent': accentVar }}>
+      <section className={`product-page-hero ${product.id === 'alita' ? 'has-alita-film' : ''}`} style={{ '--product-accent': accentVar }}>
+        {product.id === 'alita' && (
+          <>
+            <video
+              className="alita-hero-video"
+              src={ALITA_VIDEO_URL}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={product.image}
+              aria-hidden="true"
+            />
+            <div className="alita-hero-video-overlay" aria-hidden="true" />
+          </>
+        )}
         <div className="aurora" aria-hidden="true" />
         <div className="grid-veil pointer-events-none absolute inset-0" aria-hidden="true" />
 

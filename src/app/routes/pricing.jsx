@@ -1,9 +1,11 @@
 import { useEffect, useLayoutEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Navigation, Footer } from '@components/ui';
 import LogoMark from '@components/ui/logo-mark';
 import Reveal from '@components/ui/reveal';
 import ContactModalLink from '@components/ui/contact-modal-link';
 import products from '@data/products.json';
+import { generatePath } from '@app/router';
 
 const FLOW_STEPS = [
   {
@@ -79,12 +81,15 @@ const ProductProof = ({ product, index }) => (
         <LogoMark variant={product.id} size={20} />
       </span>
       <div>
-        <h3 className="text-lg font-medium text-ink">{product.name}</h3>
+        <h3 className="text-lg font-medium text-ink">
+          <Link to={generatePath('product', { slug: product.id })} className="product-proof-link">
+            {product.name}
+          </Link>
+        </h3>
         <p className="text-xs text-muted">{product.category}</p>
       </div>
     </div>
     <p className="mt-5 flex-1 text-sm leading-relaxed text-muted">{product.tagline}</p>
-    {/* Product detail links are hidden while product pages are disabled. */}
   </Reveal>
 );
 
@@ -98,12 +103,22 @@ function PricingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="site-pricing-page min-h-screen bg-canvas text-ink">
       <Navigation />
 
-      <section className="relative overflow-hidden pt-20 pb-14 sm:pt-28 sm:pb-18">
-        <div className="grid-veil pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+      <section className="pricing-hero-section relative overflow-hidden pt-20 pb-14 sm:pt-28 sm:pb-18">
+        <video
+          className="pricing-hero-background-video"
+          src="/images/bgVideo2.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        />
+        <div className="pricing-hero-overlay" aria-hidden="true" />
+        <div className="pricing-hero-content relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
           <Reveal>
             <span className="font-mono text-xs uppercase tracking-wide text-primary">How we work</span>
             <h1 className="mt-5 text-4xl font-medium tracking-tight text-ink sm:text-6xl" style={{ textWrap: 'balance' }}>
@@ -182,7 +197,7 @@ function PricingPage() {
         </div>
       </section>
 
-      <section id="engagement-flow" className="border-t border-border py-16 sm:py-20">
+      <section id="engagement-flow" className="pricing-flow-section border-t border-border py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal className="max-w-2xl">
             <span className="font-mono text-xs uppercase tracking-wide text-faint">The flow</span>
@@ -206,7 +221,7 @@ function PricingPage() {
         </div>
       </section>
 
-      <section className="border-t border-border py-16 sm:py-20">
+      <section className="pricing-engagement-section border-t border-border py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <Reveal>
@@ -240,7 +255,7 @@ function PricingPage() {
         </div>
       </section>
 
-      <section className="border-t border-border py-16 sm:py-20">
+      <section className="pricing-comparison-section border-t border-border py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl">
             <span className="font-mono text-xs uppercase tracking-wide text-faint">The difference</span>
@@ -274,7 +289,7 @@ function PricingPage() {
         </div>
       </section>
 
-      <section className="border-t border-border py-16 sm:py-20">
+      <section className="pricing-proof-section border-t border-border py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl">
             <span className="font-mono text-xs uppercase tracking-wide text-faint">Proof</span>
@@ -290,7 +305,7 @@ function PricingPage() {
         </div>
       </section>
 
-      <section className="border-t border-border py-16 sm:py-20">
+      <section className="pricing-next-step border-t border-border py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-5 text-center sm:px-6 lg:px-8">
           <Reveal>
             <span className="font-mono text-xs uppercase tracking-wide text-faint">Next step</span>
