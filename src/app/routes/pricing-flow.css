@@ -1,0 +1,411 @@
+#engagement-flow {
+  --flow-background: #080808;
+  --flow-card: #101010;
+  --flow-red: #f1262d;
+  --flow-red-dark: #a9151d;
+  --flow-text: #f5f5f5;
+  --flow-muted: #b5b5b5;
+  --flow-border: #292929;
+  --flow-column-gap: clamp(14px, 1.5vw, 22px);
+  --flow-row-gap: 32px;
+  border-top: 1px solid var(--flow-border);
+  background: var(--flow-background);
+  color: var(--flow-text);
+  padding-block: clamp(4rem, 7vw, 6.5rem);
+}
+
+#engagement-flow .flow-shell {
+  width: min(100% - 40px, 1280px);
+  margin-inline: auto;
+}
+
+#engagement-flow .flow-heading {
+  max-width: 700px;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+#engagement-flow .flow-eyebrow,
+#engagement-flow .flow-card-step {
+  color: var(--flow-red);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+#engagement-flow .flow-eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+#engagement-flow .flow-heading h2 {
+  display: grid;
+  margin: 16px 0 0;
+  color: var(--flow-text);
+  font-size: clamp(2.6rem, 5.2vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+
+#engagement-flow .flow-heading-accent {
+  color: var(--flow-red);
+}
+
+#engagement-flow .flow-heading p {
+  max-width: 44rem;
+  margin: 20px 0 0;
+  color: var(--flow-muted);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.6;
+}
+
+#engagement-flow .flow-journey {
+  position: relative;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+#engagement-flow .flow-steps {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--flow-column-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#engagement-flow .flow-step {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+}
+
+#engagement-flow .flow-node {
+  z-index: 1;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--flow-red) 74%, var(--flow-border));
+  border-radius: 50%;
+  background: var(--flow-background);
+  box-shadow: 0 0 0 5px var(--flow-background);
+  color: var(--flow-muted);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  transition:
+    border-color 300ms ease,
+    color 300ms ease,
+    box-shadow 300ms ease,
+    background-color 300ms ease;
+  transition-delay: calc(var(--flow-step-index) * 110ms);
+}
+
+#engagement-flow .flow-journey.is-visible .flow-node {
+  border-color: var(--flow-red);
+  background-color: color-mix(in srgb, var(--flow-red) 8%, var(--flow-background));
+  box-shadow: 0 0 0 5px var(--flow-background), 0 0 16px rgb(241 38 45 / 12%);
+  color: var(--flow-text);
+}
+
+#engagement-flow .flow-connector {
+  position: absolute;
+  z-index: 0;
+  top: 18px;
+  left: 50%;
+  width: calc(100% + var(--flow-column-gap));
+  height: 1px;
+  overflow: hidden;
+  background: var(--flow-border);
+  transform-origin: left center;
+}
+
+#engagement-flow .flow-step:last-child .flow-connector {
+  display: none;
+}
+
+#engagement-flow .flow-connector::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--flow-red-dark), var(--flow-red));
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--flow-step-index) * 110ms);
+}
+
+#engagement-flow .flow-journey.is-visible .flow-connector::after {
+  transform: scaleX(1);
+}
+
+#engagement-flow .flow-card {
+  display: flex;
+  width: 100%;
+  min-height: 390px;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 18px;
+  border: 1px solid var(--flow-border);
+  border-radius: 18px;
+  background: var(--flow-card);
+  opacity: 0;
+  padding: clamp(18px, 2vw, 24px);
+  transition:
+    opacity 650ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--flow-step-index) * 110ms),
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms ease,
+    background-color 300ms ease;
+  transform: translateY(12px);
+}
+
+#engagement-flow .flow-journey.is-visible .flow-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#engagement-flow .flow-card-step {
+  display: block;
+  transition: color 300ms ease;
+}
+
+#engagement-flow .flow-card h3 {
+  margin: 10px 0 0;
+  color: var(--flow-text);
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+#engagement-flow .flow-card-detail {
+  min-height: 3.2em;
+  margin: 10px 0 0;
+  color: var(--flow-muted);
+  font-size: 0.91rem;
+  line-height: 1.55;
+}
+
+#engagement-flow .flow-illustration {
+  display: grid;
+  width: 100%;
+  height: clamp(145px, 15vw, 180px);
+  flex: 1;
+  min-height: 135px;
+  place-items: center;
+  margin-block: 10px 14px;
+  overflow: hidden;
+}
+
+#engagement-flow .flow-illustration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 300ms ease;
+}
+
+#engagement-flow .flow-outcome {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--flow-border);
+  padding-top: 12px;
+  color: var(--flow-text);
+  font-size: 0.81rem;
+  font-weight: 550;
+}
+
+#engagement-flow .flow-outcome svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke: var(--flow-red);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: transform 300ms ease;
+}
+
+#engagement-flow .flow-card:hover,
+#engagement-flow .flow-card:focus-within {
+  border-color: color-mix(in srgb, var(--flow-red) 48%, var(--flow-border));
+  background-color: color-mix(in srgb, var(--flow-red) 4%, var(--flow-card));
+}
+
+#engagement-flow .flow-card:hover .flow-card-step,
+#engagement-flow .flow-card:focus-within .flow-card-step {
+  color: var(--flow-red);
+}
+
+#engagement-flow .flow-card:hover .flow-illustration img,
+#engagement-flow .flow-card:focus-within .flow-illustration img {
+  transform: scale(1.035);
+}
+
+#engagement-flow .flow-card:hover .flow-outcome svg,
+#engagement-flow .flow-card:focus-within .flow-outcome svg {
+  transform: translateX(3px);
+}
+
+#engagement-flow .flow-step:has(.flow-card:hover) .flow-node,
+#engagement-flow .flow-step:has(.flow-card:focus-within) .flow-node,
+#engagement-flow .flow-node:hover {
+  border-color: var(--flow-red);
+  background-color: color-mix(in srgb, var(--flow-red) 9%, var(--flow-background));
+  box-shadow: 0 0 0 5px var(--flow-background), 0 0 22px rgb(241 38 45 / 22%);
+  color: var(--flow-text);
+  transition-delay: 0ms;
+}
+
+#engagement-flow .flow-tablet-connector {
+  display: none;
+}
+
+@media (min-width: 700px) and (max-width: 1099px) {
+  #engagement-flow .flow-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--flow-row-gap);
+  }
+
+  #engagement-flow .flow-card {
+    min-height: 405px;
+  }
+
+  #engagement-flow .flow-connector {
+    width: calc(100% + var(--flow-column-gap));
+  }
+
+  #engagement-flow .flow-step:nth-child(even) .flow-connector {
+    display: none;
+  }
+
+  #engagement-flow .flow-tablet-connector {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  #engagement-flow .flow-tablet-connector path {
+    fill: none;
+    stroke: var(--flow-border);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  #engagement-flow .flow-tablet-connector .flow-tablet-progress {
+    stroke: var(--flow-red-dark);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 330ms;
+  }
+
+  #engagement-flow .flow-journey.is-visible .flow-tablet-progress {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 699px) {
+  #engagement-flow .flow-shell {
+    width: min(100% - 36px, 520px);
+  }
+
+  #engagement-flow .flow-heading {
+    margin-bottom: 36px;
+  }
+
+  #engagement-flow .flow-heading h2 {
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+  }
+
+  #engagement-flow .flow-heading p {
+    margin-top: 16px;
+  }
+
+  #engagement-flow .flow-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  #engagement-flow .flow-step {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: start;
+    column-gap: 14px;
+  }
+
+  #engagement-flow .flow-node {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 18px;
+  }
+
+  #engagement-flow .flow-connector {
+    top: 37px;
+    left: 18px;
+    width: 1px;
+    height: calc(100% + 20px);
+    transform: none;
+  }
+
+  #engagement-flow .flow-connector::after {
+    transform: scaleY(0);
+    transform-origin: top center;
+  }
+
+  #engagement-flow .flow-journey.is-visible .flow-connector::after {
+    transform: scaleY(1);
+  }
+
+  #engagement-flow .flow-card {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 375px;
+    margin-top: 0;
+    padding: 20px;
+  }
+
+  #engagement-flow .flow-illustration {
+    height: 160px;
+    min-height: 145px;
+  }
+
+  #engagement-flow .flow-tablet-connector {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #engagement-flow .flow-card,
+  #engagement-flow .flow-node,
+  #engagement-flow .flow-card-step,
+  #engagement-flow .flow-illustration img,
+  #engagement-flow .flow-outcome svg,
+  #engagement-flow .flow-connector::after,
+  #engagement-flow .flow-tablet-connector .flow-tablet-progress {
+    opacity: 1;
+    transition: none;
+    transform: none;
+  }
+
+  #engagement-flow .flow-connector::after,
+  #engagement-flow .flow-tablet-connector .flow-tablet-progress {
+    stroke-dashoffset: 0;
+  }
+}
