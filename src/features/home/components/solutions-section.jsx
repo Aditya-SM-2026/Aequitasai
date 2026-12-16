@@ -22,8 +22,8 @@ const getVisibleSolutions = (activeIndex) => [
 ];
 
 const SolutionCard = ({ item }) => (
-  <article className="group overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_1.5rem_5rem_oklch(0_0_0/0.05)]">
-    <div className="relative aspect-[16/8.6] overflow-hidden bg-canvas">
+  <article className="solutions-showcase-card group overflow-hidden rounded-2xl border border-border bg-surface">
+    <div className="solutions-showcase-image relative aspect-[16/8.6] overflow-hidden bg-canvas">
       <img
         src={item.image}
         alt={item.imageAlt}
@@ -32,8 +32,8 @@ const SolutionCard = ({ item }) => (
       />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,oklch(0_0_0/0.24))]" />
     </div>
-    <div className="p-6 sm:p-8">
-      <span className="font-mono text-xs uppercase tracking-wide text-primary">{item.label}</span>
+    <div className="solutions-showcase-copy p-6 sm:p-8">
+      <span className="solutions-showcase-label font-mono text-xs uppercase tracking-wide text-primary">{item.label}</span>
       <h3 className="mt-4 max-w-xl text-2xl font-medium tracking-tight text-ink sm:text-3xl" style={{ textWrap: 'balance' }}>
         {item.title}
       </h3>
@@ -58,8 +58,8 @@ const SolutionsSection = () => {
   }, [shouldReduceMotion]);
 
   return (
-    <section id="solutions" className="solutions-showcase border-t border-border py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <section id="solutions" className="solutions-showcase border-t border-border py-16 sm:py-20" aria-labelledby="solutions-heading">
+      <div className="solutions-showcase-shell mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <motion.div
           className="solutions-showcase-heading max-w-2xl"
           variants={fadeUp}
@@ -67,8 +67,8 @@ const SolutionsSection = () => {
           whileInView="show"
           viewport={{ once: true, amount: 0.45 }}
         >
-          <span className="font-mono text-xs uppercase tracking-wide text-faint">Where we see the work</span>
-          <h2 className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-4xl" style={{ textWrap: 'balance' }}>
+          <span className="solutions-showcase-eyebrow font-mono text-xs uppercase tracking-wide text-faint">Where we see the work</span>
+          <h2 id="solutions-heading" className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-4xl" style={{ textWrap: 'balance' }}>
             Where complex work becomes repeatable.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
@@ -107,7 +107,7 @@ const SolutionsSection = () => {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.5 }}
-          className="mt-8 text-sm text-muted"
+          className="solutions-showcase-more mt-8 text-sm text-muted"
         >
           Something else entirely?{' '}
           <ContactModalLink className="font-medium text-ink underline underline-offset-4 hover:text-primary">

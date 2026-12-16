@@ -9,10 +9,10 @@ import ContactModalLink from './contact-modal-link';
 const EASE = [0.16, 1, 0.3, 1];
 
 const PRODUCT_LINKS = [
-  { label: 'UtiliQ', detail: 'Agent platform', to: generatePath('product', { slug: 'utiliq' }) },
-  { label: 'Alita', detail: 'Test automation', to: generatePath('product', { slug: 'alita' }) },
-  { label: 'Beacon', detail: 'Therapy logistics', to: generatePath('product', { slug: 'beacon' }) },
-  { label: 'LISA', detail: 'Legal AI', to: generatePath('product', { slug: 'lisa' }) },
+  { label: 'UtiliQ', detail: 'Agent platform for enterprise execution', mark: 'utiliq', to: generatePath('product', { slug: 'utiliq' }) },
+  { label: 'Alita', detail: 'Intelligent test automation and quality management', mark: 'alita', to: generatePath('product', { slug: 'alita' }) },
+  { label: 'Beacon', detail: 'Advanced therapy logistics from collection to infusion', mark: 'beacon', to: generatePath('product', { slug: 'beacon' }) },
+  { label: 'LISA', detail: 'AI assistant for legal professionals', mark: 'lisa', to: generatePath('product', { slug: 'lisa' }) },
 ];
 
 const COMPANY_LINKS = [
@@ -20,18 +20,82 @@ const COMPANY_LINKS = [
   { label: 'Pricing', detail: 'How we work', to: getRouteByName('pricing') },
 ];
 
-const NavDropdown = ({ id, label, items, isOpen, onToggle, onClose }) => (
+const PRODUCT_NAV_ICONS = {
+  utiliq: (
+    <>
+      <path d="m32 7 24 12-24 12L8 19 32 7Z" fill="currentColor" stroke="none" />
+      <path d="m8 29 24 12 24-12v8L32 49 8 37v-8Z" fill="currentColor" opacity="0.82" stroke="none" />
+      <path d="m8 42 24 12 24-12v6L32 60 8 48v-6Z" fill="currentColor" opacity="0.62" stroke="none" />
+    </>
+  ),
+  alita: (
+    <>
+      <path d="m23 17-15 15 15 15M41 17l15 15-15 15M36 11l-8 42" />
+    </>
+  ),
+  beacon: (
+    <>
+      <path d="M17 7c0 12 30 12 30 25S17 45 17 57M47 7c0 12-30 12-30 25s30 13 30 25" />
+      <path d="M19 15h26M13 25h38M13 39h38M19 49h26" />
+    </>
+  ),
+  lisa: (
+    <>
+      <path d="M32 8v42M16 17h32M22 52h20" />
+      <path d="m16 19-10 20h20L16 19ZM48 19 38 39h20L48 19Z" />
+      <path d="M6 39c0 5 20 5 20 0M38 39c0 5 20 5 20 0" />
+    </>
+  ),
+};
+
+const ProductNavIcon = ({ product }) => (
+  <svg
+    viewBox="0 0 64 64"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {PRODUCT_NAV_ICONS[product]}
+  </svg>
+);
+
+const DROPDOWN_INTRO = {
+  products: {
+    label: 'Our products',
+    description: 'A suite of AI products for testing, therapy operations, engineering, and legal work.',
+  },
+  company: {
+    label: 'Company',
+    description: 'Ideas, updates, and a closer look at how we work.',
+  },
+};
+
+const NavDropdown = ({ id, label, items, isOpen, onToggle, onPointerEnter, onPointerLeave, onClose }) => (
   <div
     className={`site-nav-dropdown ${isOpen ? 'is-open' : ''}`}
-    onMouseEnter={() => onToggle(id)}
-    onMouseLeave={() => onToggle(null)}
+    onPointerEnter={(event) => {
+      if (event.pointerType === 'mouse') onPointerEnter(id);
+    }}
+    onPointerLeave={(event) => {
+      if (event.pointerType === 'mouse') onPointerLeave();
+    }}
+    onBlur={(event) => {
+      const relatedTarget = event.relatedTarget;
+      const movingToAnotherDropdown = relatedTarget instanceof Element
+        && relatedTarget.closest('.site-nav-dropdown');
+      if (!event.currentTarget.contains(relatedTarget) && !movingToAnotherDropdown) onPointerLeave();
+    }}
   >
     <button
       type="button"
       className="site-nav-link site-nav-dropdown-trigger"
       aria-haspopup="true"
       aria-expanded={isOpen}
-      onClick={() => onToggle(isOpen ? null : id)}
+      aria-controls={`site-nav-dropdown-${id}`}
+      onClick={(event) => onToggle(id, isOpen, event)}
     >
       {label}
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -41,36 +105,39 @@ const NavDropdown = ({ id, label, items, isOpen, onToggle, onClose }) => (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="site-nav-dropdown-panel"
+          id={`site-nav-dropdown-${id}`}
+          className={`site-nav-dropdown-panel site-nav-dropdown-panel-${id}`}
           role="menu"
-          initial={{ opacity: 0, y: 8, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 6, scale: 0.98 }}
-          transition={{ duration: 0.18, ease: EASE }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 6 }}
+          transition={{ duration: 0.3, ease: EASE }}
         >
-          {id === 'products' && (
-            <Link
-              to="/#products"
-              role="menuitem"
-              className="site-nav-dropdown-item site-nav-dropdown-all"
-              onClick={onClose}
-            >
-              <span>All products</span>
-              <span aria-hidden="true">↗</span>
-            </Link>
-          )}
-          {items.map((item) => (
-            <Link
-              key={item.label}
-              to={item.to}
-              role="menuitem"
-              className="site-nav-dropdown-item"
-              onClick={onClose}
-            >
-              <span>{item.label}</span>
-              <small>{item.detail}</small>
-            </Link>
-          ))}
+          <div className="site-nav-dropdown-intro" aria-hidden="true">
+            <span>{DROPDOWN_INTRO[id].label}</span>
+            <i />
+            <p>{DROPDOWN_INTRO[id].description}</p>
+          </div>
+          <div className="site-nav-dropdown-list">
+            {items.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                role="menuitem"
+                className={`site-nav-dropdown-item ${item.mark ? 'has-product-mark' : ''}`}
+                onClick={onClose}
+              >
+                {item.mark && (
+                  <span className={`site-nav-dropdown-mark site-nav-dropdown-mark-${item.mark}`} aria-hidden="true">
+                    <ProductNavIcon product={item.mark} />
+                  </span>
+                )}
+                <span className="site-nav-dropdown-label">{item.label}</span>
+                <small>{item.detail}</small>
+                <span className="site-nav-dropdown-arrow" aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
@@ -82,8 +149,47 @@ const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const navRef = useRef(null);
+  const dropdownCloseTimer = useRef(null);
   const location = useLocation();
   const isHome = location.pathname === getRouteByName('home');
+
+  const clearDropdownClose = useCallback(() => {
+    if (dropdownCloseTimer.current !== null) {
+      window.clearTimeout(dropdownCloseTimer.current);
+      dropdownCloseTimer.current = null;
+    }
+  }, []);
+
+  const openDropdownOnPointer = useCallback((id) => {
+    clearDropdownClose();
+    setOpenDropdown(id);
+  }, [clearDropdownClose]);
+
+  const closeDropdownAfterPointerLeave = useCallback(() => {
+    clearDropdownClose();
+    dropdownCloseTimer.current = window.setTimeout(() => {
+      dropdownCloseTimer.current = null;
+      setOpenDropdown(null);
+    }, 140);
+  }, [clearDropdownClose]);
+
+  const toggleDropdown = useCallback((id, isOpen, event) => {
+    const hoverPointer = event.detail > 0
+      && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (hoverPointer) {
+      if (!isOpen) openDropdownOnPointer(id);
+      return;
+    }
+
+    clearDropdownClose();
+    setOpenDropdown(isOpen ? null : id);
+  }, [clearDropdownClose, openDropdownOnPointer]);
+
+  const closeDropdown = useCallback(() => {
+    clearDropdownClose();
+    setOpenDropdown(null);
+  }, [clearDropdownClose]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -94,17 +200,15 @@ const Navigation = () => {
 
   useEffect(() => {
     setMenuOpen(false);
-    setOpenDropdown(null);
-  }, [location.pathname]);
+    closeDropdown();
+  }, [closeDropdown, location.pathname]);
+
+  useEffect(() => () => clearDropdownClose(), [clearDropdownClose]);
 
   useEffect(() => {
     if (!openDropdown) return undefined;
-    const closeOnPointerDown = (event) => {
-      if (!navRef.current?.contains(event.target)) setOpenDropdown(null);
-    };
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') setOpenDropdown(null);
-    };
+    const closeOnPointerDown = (event) => !navRef.current?.contains(event.target) && closeDropdown();
+    const closeOnEscape = (event) => event.key === 'Escape' && closeDropdown();
 
     document.addEventListener('pointerdown', closeOnPointerDown);
     window.addEventListener('keydown', closeOnEscape);
@@ -112,7 +216,7 @@ const Navigation = () => {
       document.removeEventListener('pointerdown', closeOnPointerDown);
       window.removeEventListener('keydown', closeOnEscape);
     };
-  }, [openDropdown]);
+  }, [closeDropdown, openDropdown]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -175,8 +279,13 @@ const Navigation = () => {
               <div className="site-menu-product-grid">
                 {PRODUCT_LINKS.map((item) => (
                   <Link key={item.label} to={item.to} onClick={closeMenu} className="site-menu-sublink">
-                    <span>{item.label}</span>
-                    <small>{item.detail}</small>
+                    <span className={`site-menu-product-mark site-nav-dropdown-mark-${item.mark}`} aria-hidden="true">
+                      <ProductNavIcon product={item.mark} />
+                    </span>
+                    <span className="site-menu-sublink-copy">
+                      <span>{item.label}</span>
+                      <small>{item.detail}</small>
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -191,8 +300,10 @@ const Navigation = () => {
               <span className="site-menu-section-title">Company</span>
               {COMPANY_LINKS.map((item) => (
                 <Link key={item.label} to={item.to} onClick={closeMenu} className="site-menu-sublink">
-                  <span>{item.label}</span>
-                  <small>{item.detail}</small>
+                  <span className="site-menu-sublink-copy">
+                    <span>{item.label}</span>
+                    <small>{item.detail}</small>
+                  </span>
                 </Link>
               ))}
             </div>
@@ -212,7 +323,11 @@ const Navigation = () => {
   return (
     <>
       <header className={`site-header z-[200] ${isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0'} ${scrolled ? 'site-header-scrolled' : 'site-header-clear'}`}>
-        <nav ref={navRef} className="site-nav mx-auto grid h-16 max-w-7xl items-center px-5 sm:px-6 lg:px-8" aria-label="Main navigation">
+        <nav
+          ref={navRef}
+          className={`site-nav mx-auto grid h-16 max-w-7xl items-center px-5 sm:px-6 lg:px-8 ${openDropdown ? `site-nav-expanded site-nav-expanded-${openDropdown}` : ''}`}
+          aria-label="Main navigation"
+        >
           <button
             type="button"
             className="site-menu-toggle"
@@ -245,8 +360,10 @@ const Navigation = () => {
               label="Products"
               items={PRODUCT_LINKS}
               isOpen={openDropdown === 'products'}
-              onToggle={setOpenDropdown}
-              onClose={() => setOpenDropdown(null)}
+              onToggle={toggleDropdown}
+              onPointerEnter={openDropdownOnPointer}
+              onPointerLeave={closeDropdownAfterPointerLeave}
+              onClose={closeDropdown}
             />
             <Link className="site-nav-link" to="/#clients">Clients</Link>
             <Link className="site-nav-link" to={getRouteByName('pricing')}>How We Work</Link>
@@ -255,8 +372,10 @@ const Navigation = () => {
               label="Company"
               items={COMPANY_LINKS}
               isOpen={openDropdown === 'company'}
-              onToggle={setOpenDropdown}
-              onClose={() => setOpenDropdown(null)}
+              onToggle={toggleDropdown}
+              onPointerEnter={openDropdownOnPointer}
+              onPointerLeave={closeDropdownAfterPointerLeave}
+              onClose={closeDropdown}
             />
           </div>
 

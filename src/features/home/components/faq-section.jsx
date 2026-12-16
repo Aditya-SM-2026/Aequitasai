@@ -27,10 +27,12 @@ const FAQItem = ({ faq, isOpen, onToggle }) => {
       }`}
       onClick={onToggle}
       aria-expanded={isOpen}
+      aria-controls={`faq-answer-${faq.id}`}
     >
       <div className="min-w-0 flex-1">
         <h3 className="text-base font-medium text-ink sm:text-lg">{faq.question}</h3>
         <div
+          id={`faq-answer-${faq.id}`}
           ref={contentRef}
           className="overflow-hidden transition-all duration-300"
           style={{ height: isOpen ? `${contentHeight}px` : '0px' }}
@@ -57,11 +59,11 @@ const FaqSection = () => {
   const [openId, setOpenId] = useState(faqData[0]?.id ?? null);
 
   return (
-    <section id="faq" className="faq-section-refresh border-t border-border py-20 sm:py-28">
+    <section id="faq" className="faq-section-refresh border-t border-border py-20 sm:py-28" aria-labelledby="faq-heading">
       <div className="faq-refresh-layout mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
         <motion.div className="faq-refresh-heading max-w-xl" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.6 }}>
           <span className="font-mono text-xs uppercase tracking-wide text-faint">Questions</span>
-          <h2 className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-5xl">FAQ</h2>
+          <h2 id="faq-heading" className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-5xl">FAQ</h2>
         </motion.div>
 
         <motion.div

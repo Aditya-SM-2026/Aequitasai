@@ -113,11 +113,9 @@ const ProductsSection = () => (
             }}
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -6 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, delay: index * 0.07, ease: EASE }}
           >
-            <div className="product-showcase-ambient" aria-hidden="true" />
             <img
               className="product-showcase-image"
               src={product.image}
