@@ -60,7 +60,7 @@ function HomePage() {
       <PrinciplesSection />
       <ProductsSection />
       <SolutionsSection />
-      <ClientsSection />
+      {/* <ClientsSection /> */}
       <FaqSection />
       <FinalCtaSection />
       <Footer />
