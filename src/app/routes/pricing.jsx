@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Navigation, Footer } from '@components/ui';
 import LogoMark from '@components/ui/logo-mark';
@@ -6,6 +6,8 @@ import Reveal from '@components/ui/reveal';
 import ContactModalLink from '@components/ui/contact-modal-link';
 import products from '@data/products.json';
 import { generatePath } from '@app/router';
+import './pricing-flow.css';
+import './pricing-engagement.css';
 
 const FLOW_STEPS = [
   {
@@ -13,24 +15,32 @@ const FLOW_STEPS = [
     label: 'Scope',
     detail: 'Map the workflow, systems, data, and approvals.',
     output: 'Problem brief',
+    image: '/images/flow/scope.png',
+    imageAlt: 'Workflow discovery and process mapping illustration',
   },
   {
     step: '02',
     label: 'Design',
     detail: 'Choose the agent boundary, model layer, and review points.',
     output: 'System plan',
+    image: '/images/flow/design.png',
+    imageAlt: 'Layered system architecture illustration',
   },
   {
     step: '03',
     label: 'Build',
     detail: 'Wire the agent to real tools, data, and work queues.',
     output: 'Working system',
+    image: '/images/flow/build.png',
+    imageAlt: 'Development and system integration illustration',
   },
   {
     step: '04',
     label: 'Launch',
     detail: 'Run in your environment, then hand off or keep improving.',
     output: 'Owned by you',
+    image: '/images/flow/launch.png',
+    imageAlt: 'Deployment and operational readiness illustration',
   },
 ];
 
@@ -44,18 +54,21 @@ const OPERATING_LAYERS = [
 
 const ENGAGEMENTS = [
   {
+    phase: 'PILOT',
     label: 'Pilot',
     title: 'Prove one workflow.',
     detail: 'A focused build around one painful workflow, using real inputs and a clear success measure.',
     meta: 'Focused scope',
   },
   {
+    phase: 'PRODUCTION BUILD',
     label: 'Production build',
     title: 'Ship the agentic OS solution.',
     detail: 'A full implementation with integrations, governance, deployment, documentation, and handoff.',
     meta: 'Production-ready',
   },
   {
+    phase: 'EMBEDDED TEAM',
     label: 'Embedded team',
     title: 'Keep expanding the system.',
     detail: 'We work alongside your team to add tools, workflows, and agent capabilities as new problems appear.',
@@ -70,6 +83,143 @@ const COMPARISON = [
   ['Custom tools and integrations', 'Limited', 'Expensive', 'Included in scope'],
   ['Who owns the system', 'The vendor', 'You', 'You'],
 ];
+
+const FlowSection = () => (
+  <section id="engagement-flow" className="pricing-flow-section">
+    <div className="flow-shell">
+      <Reveal className="flow-heading">
+        <span className="flow-eyebrow">THE FLOW</span>
+        <h2>
+          <span>From workflow to</span>
+          <span className="flow-heading-accent">running system.</span>
+        </h2>
+        <p>A structured path from understanding your workflow to delivering an operational AI system.</p>
+      </Reveal>
+
+      <Reveal delay={100} className="flow-journey">
+        <ol className="flow-steps">
+          {FLOW_STEPS.map((phase, index) => (
+            <li className="flow-step" key={phase.step} style={{ '--flow-step-index': index }}>
+              <span className="flow-node" aria-hidden="true">{phase.step}</span>
+              <span className="flow-connector" aria-hidden="true" />
+              <article className="flow-card">
+                <span className="flow-card-step">{phase.step}</span>
+                <h3>{phase.label}</h3>
+                <p className="flow-card-detail">{phase.detail}</p>
+                <div className="flow-illustration">
+                  <img
+                    src={phase.image}
+                    alt={phase.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="flow-outcome">
+                  <span>{phase.output}</span>
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M3.75 10h12.5m-5-5 5 5-5 5" />
+                  </svg>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+        <svg
+          className="flow-tablet-connector"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M75 2H100V50H25V54" />
+          <path className="flow-tablet-progress" d="M75 2H100V50H25V54" pathLength="1" />
+        </svg>
+      </Reveal>
+    </div>
+  </section>
+);
+
+const EngagementModelsSection = () => {
+  const [activeStep, setActiveStep] = useState(0);
+
+  const handleCardKeyDown = (event, index) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    setActiveStep(index);
+  };
+
+  return (
+    <section id="engagement-models" className="pricing-engagement-section py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="engagement-models-grid grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="engagement-models-intro lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+            <Reveal className="engagement-models-heading">
+              <span className="engagement-eyebrow">ENGAGEMENT MODELS</span>
+              <h2>Start with one workflow. Expand when it proves itself.</h2>
+              <p>
+                The model depends on risk, access, and urgency. The goal is always the same:
+                a useful system running against the work your team actually needs done.
+              </p>
+            </Reveal>
+
+            <div
+              className="engagement-stepper"
+              role="group"
+              aria-label="Select an engagement model"
+              style={{ '--engagement-progress': `${activeStep * 50}%` }}
+            >
+              <span className="engagement-stepper-track" aria-hidden="true" />
+              {ENGAGEMENTS.map((model, index) => (
+                <button
+                  type="button"
+                  className={`engagement-step${activeStep === index ? ' is-active' : ''}`}
+                  key={model.label}
+                  aria-label={`Select ${model.label} engagement`}
+                  aria-controls={`engagement-card-${index}`}
+                  aria-current={activeStep === index ? 'step' : undefined}
+                  aria-pressed={activeStep === index}
+                  onClick={() => setActiveStep(index)}
+                >
+                  <span className="engagement-step-node" aria-hidden="true" />
+                  <span>{`0${index + 1}`}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="engagement-cards grid gap-5 lg:col-span-7" aria-label="Engagement options">
+            {ENGAGEMENTS.map((model, index) => (
+              <article
+                className={`engagement-card${activeStep === index ? ' is-active' : ''}`}
+                id={`engagement-card-${index}`}
+                key={model.label}
+                role="button"
+                tabIndex={0}
+                aria-pressed={activeStep === index}
+                aria-labelledby={`engagement-card-title-${index}`}
+                aria-describedby={`engagement-card-detail-${index}`}
+                onClick={() => setActiveStep(index)}
+                onKeyDown={(event) => handleCardKeyDown(event, index)}
+              >
+                <span className="engagement-bezel engagement-bezel-top" aria-hidden="true" />
+                <span className="engagement-bezel engagement-bezel-bottom" aria-hidden="true" />
+                <div className="engagement-card-topline">
+                  <span className="engagement-phase">
+                    <span className="engagement-phase-number">{`0${index + 1}`}</span>
+                    <span className="engagement-phase-slash">/</span>
+                    <span>{model.phase}</span>
+                  </span>
+                  <span className="engagement-card-meta">{model.meta}</span>
+                </div>
+                <h3 id={`engagement-card-title-${index}`}>{model.title}</h3>
+                <p id={`engagement-card-detail-${index}`}>{model.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const ProductProof = ({ product, index }) => (
   <Reveal delay={index * 80} className="flex min-h-full flex-col rounded-xl border border-border bg-surface/70 p-6">
@@ -197,63 +347,9 @@ function PricingPage() {
         </div>
       </section>
 
-      <section id="engagement-flow" className="pricing-flow-section border-t border-border py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <Reveal className="max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-wide text-faint">The flow</span>
-            <h2 className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-4xl" style={{ textWrap: 'balance' }}>
-              From workflow to running system.
-            </h2>
-          </Reveal>
+      <FlowSection />
 
-          <div className="mt-10 grid overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-            {FLOW_STEPS.map((phase, index) => (
-              <Reveal key={phase.step} delay={index * 70}>
-                <article className="flex h-full flex-col bg-canvas p-6">
-                  <span className="font-mono text-xs text-primary">{phase.step}</span>
-                  <h3 className="mt-6 text-xl font-medium text-ink">{phase.label}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{phase.detail}</p>
-                  <p className="mt-6 border-t border-border pt-4 text-xs font-medium text-ink">{phase.output}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="pricing-engagement-section border-t border-border py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-            <Reveal>
-              <span className="font-mono text-xs uppercase tracking-wide text-faint">Engagement models</span>
-              <h2 className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-4xl" style={{ textWrap: 'balance' }}>
-                Start with one workflow. Expand when it proves itself.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-muted">
-                The model depends on risk, access, and urgency. The goal is always the same:
-                a useful system running against the work your team actually needs done.
-              </p>
-            </Reveal>
-
-            <div className="grid gap-4">
-              {ENGAGEMENTS.map((model, index) => (
-                <Reveal key={model.label} delay={index * 80}>
-                  <article className="grid gap-4 rounded-xl border border-border bg-surface/70 p-5 sm:grid-cols-[9rem_1fr_auto] sm:items-center">
-                    <span className="font-mono text-xs uppercase tracking-wide text-primary">{model.label}</span>
-                    <div>
-                      <h3 className="text-lg font-medium text-ink">{model.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-muted">{model.detail}</p>
-                    </div>
-                    <span className="rounded-full border border-border bg-canvas px-3 py-1.5 text-xs text-muted sm:justify-self-end">
-                      {model.meta}
-                    </span>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <EngagementModelsSection />
 
       <section className="pricing-comparison-section border-t border-border py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
