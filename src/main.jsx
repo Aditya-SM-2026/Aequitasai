@@ -9,6 +9,7 @@ import './utiliq-page.css'
 import './alita-page.css'
 import './premium-product-pages.css'
 import './lisa-page.css'
+import './blog-page.css'
 import App from './app/app.jsx'
 
 createRoot(document.getElementById('root')).render(
