@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Footer, Navigation } from '@components/ui';
 import ContactModalLink from '@components/ui/contact-modal-link';
+import ProductHeroVideo from '@components/ui/product-hero-video';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -70,6 +71,11 @@ const UtiliQHero = () => {
 
   return (
     <section className="utiliq-hero" id="utiliq-hero">
+      <ProductHeroVideo
+        src="/images/videosProducts/utiliq_pr1.mp4"
+        poster="/images/products/heropageImages/utiliq.png"
+        overlayClassName="utiliq-video-overlay"
+      />
       <div className="utiliq-hero-grid" aria-hidden="true" />
       <div className="utiliq-hero-shell">
         <motion.div className="utiliq-hero-copy" initial={reduceMotion ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }}>

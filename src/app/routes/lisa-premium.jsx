@@ -11,6 +11,7 @@ const config = {
   demoLabel: 'Request a Demo',
   microcopy: 'Matter-bound context. Reviewable work. Attorney-led judgment.',
   image: '/images/products/heropageImages/LISA.png',
+  video: '/images/videosProducts/lisa_pr4.mp4',
   imageAlt: 'LISA legal AI scales and document illustration',
   heroPanels: [{ label: 'Matter context', value: 'Case-bound' }, { label: 'Work product', value: 'Reviewable' }],
   valueEyebrow: 'Legal Work, Reimagined',

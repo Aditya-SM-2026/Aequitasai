@@ -11,6 +11,9 @@
   font-family:"Hanken Grotesk",Arial,sans-serif;
 }
 .lisa-hero{position:relative;isolation:isolate;min-height:780px;overflow:hidden;padding:145px 0 90px;background:radial-gradient(circle at 78% 42%,rgb(216 154 87 / 16%),transparent 34rem),linear-gradient(135deg,#080706,#17100b 58%,#090806)}
+.lisa-video-overlay { background: linear-gradient(90deg,rgb(13 9 6 / 88%),rgb(13 9 6 / 64%) 55%,rgb(13 9 6 / 44%)),rgb(120 68 25 / 16%); }
+.lisa-hero-grid { z-index: 2; }
+.lisa-hero-shell { position: relative; z-index: 3; }
 .lisa-hero::after{position:absolute;z-index:-1;right:-12%;bottom:-18%;width:72%;height:38%;border:1px solid rgb(216 154 87 / 16%);border-radius:50%;content:"";transform:rotate(-8deg);box-shadow:0 0 70px rgb(216 154 87 / 10%)}
 .lisa-hero-grid{position:absolute;z-index:-1;inset:0;opacity:.11;background-image:linear-gradient(rgb(216 154 87 / 12%) 1px,transparent 1px),linear-gradient(90deg,rgb(216 154 87 / 12%) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,transparent 35%,black)}
 .lisa-hero-shell,.lisa-shell{width:min(1240px,calc(100% - 48px));margin-inline:auto}

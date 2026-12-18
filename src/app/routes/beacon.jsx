@@ -11,6 +11,7 @@ const config = {
   demoLabel: 'Request a Demo',
   microcopy: 'Patient-centered orchestration. Visible custody. Controlled delivery.',
   image: '/images/products/heropageImages/beacon.png',
+  video: '/images/videosProducts/beacon_pr3.mp4',
   imageAlt: 'Beacon advanced therapy logistics vial and cellular illustration',
   heroPanels: [{ label: 'Chain of custody', value: 'Verified' }, { label: 'Patient journey', value: 'Orchestrated' }],
   valueEyebrow: 'Therapy Logistics, Reimagined',

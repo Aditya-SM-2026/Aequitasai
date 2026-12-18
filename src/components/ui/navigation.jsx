@@ -152,6 +152,7 @@ const Navigation = () => {
   const dropdownCloseTimer = useRef(null);
   const location = useLocation();
   const isHome = location.pathname === getRouteByName('home');
+  const isProductRoute = location.pathname.startsWith('/products/') || location.pathname.startsWith('/product/');
 
   const clearDropdownClose = useCallback(() => {
     if (dropdownCloseTimer.current !== null) {
@@ -322,7 +323,7 @@ const Navigation = () => {
 
   return (
     <>
-      <header className={`site-header z-[200] ${isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0'} ${scrolled ? 'site-header-scrolled' : 'site-header-clear'}`}>
+      <header className={`site-header z-[200] ${isHome || isProductRoute ? 'fixed inset-x-0 top-0' : 'sticky top-0'} ${scrolled ? 'site-header-scrolled' : 'site-header-clear'}`}>
         <nav
           ref={navRef}
           className={`site-nav mx-auto grid h-16 max-w-7xl items-center px-5 sm:px-6 lg:px-8 ${openDropdown ? `site-nav-expanded site-nav-expanded-${openDropdown}` : ''}`}

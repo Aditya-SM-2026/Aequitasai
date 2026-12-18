@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Footer, Navigation } from '@components/ui';
 import ContactModalLink from '@components/ui/contact-modal-link';
+import ProductHeroVideo from '@components/ui/product-hero-video';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -41,6 +42,11 @@ const PremiumProductPage = ({ config }) => {
       <Navigation />
       <main>
         <section className="premium-product-hero">
+          <ProductHeroVideo
+            src={config.video}
+            poster={config.image}
+            overlayClassName={`${config.id}-video-overlay`}
+          />
           <div className="premium-product-grid" aria-hidden="true" />
           <div className="premium-product-hero-shell">
             <motion.div className="premium-product-hero-copy" initial={reduceMotion ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }}>

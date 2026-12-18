@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Footer, Navigation } from '@components/ui';
 import ContactModalLink from '@components/ui/contact-modal-link';
+import ProductHeroVideo from '@components/ui/product-hero-video';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -27,6 +28,11 @@ const LisaHero = () => {
   const reduceMotion = useReducedMotion();
   return (
     <section className="lisa-hero">
+      <ProductHeroVideo
+        src="/images/videosProducts/lisa_pr4.mp4"
+        poster="/images/products/heropageImages/LISA.png"
+        overlayClassName="lisa-video-overlay"
+      />
       <div className="lisa-hero-grid" aria-hidden="true" />
       <div className="lisa-hero-shell">
         <motion.div className="lisa-hero-copy" initial={reduceMotion ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, ease: EASE }}>

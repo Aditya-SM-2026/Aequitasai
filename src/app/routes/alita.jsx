@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Footer, Navigation } from '@components/ui';
 import ContactModalLink from '@components/ui/contact-modal-link';
+import ProductHeroVideo from '@components/ui/product-hero-video';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -63,6 +64,11 @@ const Hero = () => {
   const reduceMotion = useReducedMotion();
   return (
     <section className="alita-hero">
+      <ProductHeroVideo
+        src="/images/videosProducts/alita_pr2.mp4"
+        poster="/images/products/heropageImages/alita.png"
+        overlayClassName="alita-video-overlay"
+      />
       <div className="alita-grid" aria-hidden="true" />
       <div className="alita-hero-shell">
         <motion.div className="alita-hero-copy" initial={reduceMotion ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }}>

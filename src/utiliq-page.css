@@ -25,6 +25,42 @@
     linear-gradient(135deg, #02070d 0%, #06172b 58%, #030b14 100%);
 }
 
+.product-hero-background-video,
+.product-hero-video-fallback {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.product-hero-video-fallback {
+  background-position: center;
+  background-size: cover;
+}
+
+.product-hero-video-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.utiliq-video-overlay {
+  background:
+    linear-gradient(90deg, rgb(2 7 13 / 88%) 0%, rgb(2 7 13 / 66%) 46%, rgb(2 7 13 / 44%) 100%),
+    rgb(0 46 82 / 18%);
+}
+
+.utiliq-hero-grid {
+  z-index: 2;
+}
+
+.utiliq-hero-shell { position: relative; z-index: 3; }
+
 .utiliq-hero::after {
   position: absolute;
   z-index: -1;
