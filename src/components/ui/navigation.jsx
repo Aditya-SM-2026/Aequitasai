@@ -2,17 +2,17 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { generatePath, getRouteByName } from '@app/router';
+import { getRouteByName } from '@app/router';
 import LogoMark from './logo-mark';
 import ContactModalLink from './contact-modal-link';
 
 const EASE = [0.16, 1, 0.3, 1];
 
 const PRODUCT_LINKS = [
-  { label: 'UtiliQ', detail: 'Agent platform for enterprise execution', mark: 'utiliq', to: generatePath('product', { slug: 'utiliq' }) },
-  { label: 'Alita', detail: 'Intelligent test automation and quality management', mark: 'alita', to: generatePath('product', { slug: 'alita' }) },
-  { label: 'Beacon', detail: 'Advanced therapy logistics from collection to infusion', mark: 'beacon', to: generatePath('product', { slug: 'beacon' }) },
-  { label: 'LISA', detail: 'AI assistant for legal professionals', mark: 'lisa', to: generatePath('product', { slug: 'lisa' }) },
+  { label: 'UtiliQ', detail: 'Agent platform for enterprise execution', mark: 'utiliq', to: '/products/utiliq' },
+  { label: 'Alita', detail: 'Intelligent test automation and quality management', mark: 'alita', to: '/products/alita' },
+  { label: 'Beacon', detail: 'Advanced therapy logistics from collection to infusion', mark: 'beacon', to: '/products/beacon' },
+  { label: 'LISA', detail: 'AI assistant for legal professionals', mark: 'lisa', to: '/products/lisa' },
 ];
 
 const COMPANY_LINKS = [

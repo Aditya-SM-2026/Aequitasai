@@ -345,6 +345,186 @@
   transition: background 240ms ease, color 240ms ease, border-color 240ms ease;
 }
 
+.site-pricing-page .pricing-comparison-section,
+.site-pricing-page .pricing-proof-section,
+.site-pricing-page .pricing-next-step {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 76% 18%, rgb(188 216 255 / 5%), transparent 32rem),
+    #070707;
+}
+
+.site-pricing-page .pricing-comparison-section > .mx-auto,
+.site-pricing-page .pricing-proof-section > .mx-auto {
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(24px, 9vw, 200px);
+}
+
+.site-pricing-page .pricing-comparison-section > .mx-auto > :first-child,
+.site-pricing-page .pricing-proof-section > .mx-auto > :first-child {
+  max-width: none;
+}
+
+.site-pricing-page .pricing-comparison-section h2,
+.site-pricing-page .pricing-proof-section h2 {
+  max-width: 20ch;
+  margin-left: 16.66%;
+  font-family: "Hanken Grotesk", Arial, sans-serif;
+  font-size: clamp(38px, 4.2vw, 68px);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.site-pricing-page .pricing-comparison-section > .mx-auto > :first-child > span,
+.site-pricing-page .pricing-proof-section > .mx-auto > :first-child > span {
+  display: block;
+  margin-left: 16.66%;
+}
+
+.site-pricing-page .pricing-comparison-section .overflow-x-auto {
+  width: 100%;
+  margin-top: 56px;
+  border: 0;
+  border-top: 1px solid #2a2a29;
+  border-radius: 0;
+  background: transparent;
+}
+
+.site-pricing-page .pricing-comparison-section table {
+  min-width: 48rem;
+  border-top: 0;
+  border-collapse: collapse;
+}
+
+.site-pricing-page .pricing-comparison-section thead tr,
+.site-pricing-page .pricing-comparison-section tbody tr {
+  border-bottom: 1px solid #1c1c1b;
+}
+
+.site-pricing-page .pricing-comparison-section :is(th, td) {
+  border: 0;
+  border-left: 1px solid #1c1c1b;
+  padding: 22px 20px;
+  background: transparent;
+  font-weight: 400;
+  line-height: 1.45;
+  vertical-align: middle;
+}
+
+.site-pricing-page .pricing-comparison-section :is(th, td):first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.site-pricing-page .pricing-comparison-section thead th {
+  color: #a6b0be;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-pricing-page .pricing-comparison-section tbody th {
+  color: #ecebe6;
+  font-size: 15px;
+}
+
+.site-pricing-page .pricing-comparison-section tbody td {
+  color: #a9aaa6;
+  font-size: 15px;
+}
+
+.site-pricing-page .pricing-comparison-section tbody td:last-child,
+.site-pricing-page .pricing-comparison-section thead th:last-child {
+  color: #ecebe6;
+  background: rgb(188 216 255 / 3%);
+}
+
+.site-pricing-page .pricing-proof-section > .mx-auto > div:last-child {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 56px;
+  border: 0;
+  border-top: 1px solid #2a2a29;
+  background: transparent;
+}
+
+.site-pricing-page .pricing-proof-section article {
+  min-height: 240px;
+  border: 0;
+  border-right: 1px solid #1c1c1b;
+  border-bottom: 1px solid #1c1c1b;
+  border-radius: 0;
+  background: transparent;
+  padding: 28px;
+}
+
+.site-pricing-page .pricing-proof-section article:last-child {
+  border-right: 0;
+}
+
+.site-pricing-page .pricing-proof-section article:hover {
+  transform: none;
+  background: rgb(188 216 255 / 2%);
+}
+
+.site-pricing-page .pricing-next-step {
+  background:
+    radial-gradient(circle at 82% 45%, rgb(188 216 255 / 7%), transparent 32rem),
+    #070707;
+}
+
+.site-pricing-page .pricing-next-step > .mx-auto > div {
+  max-width: 70rem;
+  text-align: left;
+}
+
+.site-pricing-page .pricing-next-step h2 {
+  max-width: 18ch;
+  margin-left: 16.66%;
+  font-size: clamp(38px, 5vw, 70px);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.site-pricing-page .pricing-next-step > .mx-auto > div > span {
+  display: block;
+  margin-left: 16.66%;
+}
+
+.site-pricing-page .pricing-next-step p {
+  margin-left: 16.66%;
+}
+
+@media (max-width: 820px) {
+  .site-pricing-page .pricing-comparison-section > .mx-auto,
+  .site-pricing-page .pricing-proof-section > .mx-auto {
+    padding-inline: 20px;
+  }
+
+  .site-pricing-page .pricing-comparison-section h2,
+  .site-pricing-page .pricing-proof-section h2,
+  .site-pricing-page .pricing-comparison-section > .mx-auto > :first-child > span,
+  .site-pricing-page .pricing-proof-section > .mx-auto > :first-child > span,
+  .site-pricing-page .pricing-next-step h2,
+  .site-pricing-page .pricing-next-step > .mx-auto > div > span,
+  .site-pricing-page .pricing-next-step p {
+    margin-left: 0;
+  }
+
+  .site-pricing-page .pricing-proof-section > .mx-auto > div:last-child {
+    grid-template-columns: 1fr;
+  }
+
+  .site-pricing-page .pricing-proof-section article {
+    border-right: 0;
+  }
+}
+
 .site-product-page .product-page-hero {
   min-height: 100svh;
   align-content: center;
@@ -970,6 +1150,105 @@
     flex-wrap: wrap;
     gap: 0.75rem;
   }
+}
+
+/* Product-mounted footer themes. The shared footer stays red everywhere else. */
+.site-utiliq-page .site-footer {
+  --product-footer-accent: #00b8e8;
+  --product-footer-accent-soft: rgb(0 184 232 / 28%);
+  --product-footer-bg: #030b14;
+  background: var(--product-footer-bg);
+}
+
+.site-alita-page .site-footer {
+  --product-footer-accent: #00d878;
+  --product-footer-accent-soft: rgb(0 216 120 / 28%);
+  --product-footer-bg: #050b08;
+  background: var(--product-footer-bg);
+}
+
+.site-premium-product.site-beacon-page .site-footer {
+  --product-footer-accent: #b832ff;
+  --product-footer-accent-soft: rgb(184 50 255 / 28%);
+  --product-footer-bg: #09070e;
+  background: var(--product-footer-bg);
+}
+
+.site-premium-product.site-lisa-page .site-footer,
+.site-lisa-page .site-footer {
+  --product-footer-accent: #d89a57;
+  --product-footer-accent-soft: rgb(216 154 87 / 28%);
+  --product-footer-bg: #090806;
+  background: var(--product-footer-bg);
+}
+
+.site-utiliq-page .site-footer,
+.site-alita-page .site-footer,
+.site-premium-product.site-beacon-page .site-footer,
+.site-premium-product.site-lisa-page .site-footer,
+.site-lisa-page .site-footer {
+  background: var(--product-footer-bg);
+  color: #f5f0ec;
+}
+
+.site-utiliq-page .site-footer::before,
+.site-alita-page .site-footer::before,
+.site-premium-product.site-beacon-page .site-footer::before,
+.site-premium-product.site-lisa-page .site-footer::before,
+.site-lisa-page .site-footer::before {
+  background:
+    radial-gradient(ellipse at 100% 86%, var(--product-footer-accent-soft), transparent 34rem),
+    repeating-radial-gradient(
+      ellipse at -4% -22%,
+      transparent 0 18rem,
+      color-mix(in srgb, var(--product-footer-accent) 54%, transparent) 18.06rem 18.12rem,
+      transparent 18.2rem 21rem
+    ),
+    repeating-radial-gradient(
+      ellipse at 105% 110%,
+      transparent 0 20rem,
+      color-mix(in srgb, var(--product-footer-accent) 46%, transparent) 20.06rem 20.12rem,
+      transparent 20.2rem 23rem
+    ),
+    linear-gradient(120deg, var(--product-footer-bg), color-mix(in srgb, var(--product-footer-bg) 92%, var(--product-footer-accent)));
+}
+
+.site-utiliq-page .site-footer-brand-block,
+.site-alita-page .site-footer-brand-block,
+.site-premium-product.site-beacon-page .site-footer-brand-block,
+.site-premium-product.site-lisa-page .site-footer-brand-block,
+.site-lisa-page .site-footer-brand-block {
+  border-right-color: var(--product-footer-accent-soft);
+}
+
+.site-utiliq-page .site-footer-link-column h3::after,
+.site-alita-page .site-footer-link-column h3::after,
+.site-premium-product.site-beacon-page .site-footer-link-column h3::after,
+.site-premium-product.site-lisa-page .site-footer-link-column h3::after,
+.site-lisa-page .site-footer-link-column h3::after {
+  background: var(--product-footer-accent);
+  box-shadow: 0 0 12px var(--product-footer-accent-soft);
+}
+
+.site-utiliq-page .site-footer a:hover,
+.site-alita-page .site-footer a:hover,
+.site-premium-product.site-beacon-page .site-footer a:hover,
+.site-premium-product.site-lisa-page .site-footer a:hover,
+.site-lisa-page .site-footer a:hover,
+.site-utiliq-page .site-footer-link-column li a:hover,
+.site-alita-page .site-footer-link-column li a:hover,
+.site-premium-product.site-beacon-page .site-footer-link-column li a:hover,
+.site-premium-product.site-lisa-page .site-footer-link-column li a:hover,
+.site-lisa-page .site-footer-link-column li a:hover {
+  color: var(--product-footer-accent);
+}
+
+.site-utiliq-page .site-footer-legal i,
+.site-alita-page .site-footer-legal i,
+.site-premium-product.site-beacon-page .site-footer-legal i,
+.site-premium-product.site-lisa-page .site-footer-legal i,
+.site-lisa-page .site-footer-legal i {
+  background: var(--product-footer-accent-soft);
 
   .site-pricing-page .pricing-hero-content,
   .site-product-page .product-page-hero > .relative.mx-auto.grid {

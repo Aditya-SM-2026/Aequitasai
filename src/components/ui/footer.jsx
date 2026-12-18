@@ -1,14 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { generatePath, getRouteByName } from '@app/router';
+import { getRouteByName } from '@app/router';
 import LogoMark from './logo-mark';
 import ContactModalLink from './contact-modal-link';
 
 const productLinks = [
-  { label: 'UtiliQ — Agent Platform', to: generatePath('product', { slug: 'utiliq' }) },
-  { label: 'Alita — Test Automation', to: generatePath('product', { slug: 'alita' }) },
+  { label: 'UtiliQ — Agent Platform', to: '/products/utiliq' },
+  { label: 'Alita — Test Automation', to: '/products/alita' },
   { label: 'Beacon — Therapy Logistics', to: '/products/beacon' },
-  { label: 'LISA — Legal AI', to: generatePath('product', { slug: 'lisa' }) },
+  { label: 'LISA — Legal AI', to: '/products/lisa' },
 ];
 
 const companyLinks = [
