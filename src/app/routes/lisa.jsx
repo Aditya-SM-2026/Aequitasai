@@ -98,7 +98,7 @@ const Introducing = () => (
     <div className="lisa-shell">
       <motion.header className="lisa-section-heading lisa-heading-left" {...reveal()}>
         <p className="lisa-eyebrow">Introducing LISA</p>
-        <h2>One Intelligent Assistant.<br />A More Organized Legal Workflow.</h2>
+        <h2 className="lisa-centered-heading">One Intelligent Assistant.<br />A More Organized Legal Workflow.</h2>
         <p>LISA is designed to support legal professionals throughout their work.</p>
       </motion.header>
       <div className="lisa-introducing-layout">
@@ -189,7 +189,7 @@ const Insight = () => (
 const Workflow = () => (
   <section className="lisa-section lisa-workflow" id="lisa-workflow">
     <div className="lisa-shell">
-      <motion.header className="lisa-section-heading" {...reveal()}><p className="lisa-eyebrow">The LISA Workflow</p><h2>A More Intelligent<br />Way to Work.</h2></motion.header>
+      <motion.header className="lisa-section-heading" {...reveal()}><p className="lisa-eyebrow">The LISA Workflow</p><h2 className="lisa-centered-heading">A More Intelligent<br />Way to Work.</h2></motion.header>
       <div className="lisa-workflow-track">
         {[
           ['Upload or Provide Documents', 'Bring matter documents into the workspace.'],
@@ -230,7 +230,7 @@ const Outcomes = () => (
 const FinalCta = () => (
   <section className="lisa-final-cta">
     <div className="lisa-cta-light" aria-hidden="true" />
-    <motion.div {...reveal()}><p className="lisa-eyebrow">A More Intelligent Legal Workflow</p><h2>Experience a More Intelligent Legal Workflow.</h2><p>Discover how LISA can support your legal work with AI-powered document intelligence and workflow assistance.</p><div className="lisa-final-actions"><a className="lisa-primary-action" href="#lisa-introducing">Explore LISA</a><ContactModalLink className="lisa-secondary-action">Contact Aequitas AI</ContactModalLink></div></motion.div>
+    <motion.div {...reveal()}><p className="lisa-eyebrow">A More Intelligent Legal Workflow</p><h2 className="lisa-centered-heading">Experience a More Intelligent Legal Workflow.</h2><p>Discover how LISA can support your legal work with AI-powered document intelligence and workflow assistance.</p><div className="lisa-final-actions"><a className="lisa-primary-action" href="#lisa-introducing">Explore LISA</a><ContactModalLink className="lisa-secondary-action">Contact Aequitas AI</ContactModalLink></div></motion.div>
   </section>
 );
 

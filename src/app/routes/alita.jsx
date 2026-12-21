@@ -116,7 +116,7 @@ const Capabilities = () => (
     <div className="alita-shell">
       <motion.header className="alita-heading alita-heading-left" {...reveal()}>
         <p className="alita-eyebrow">What Alita Enables</p>
-        <h2>Intelligent Automation.<br />Reliable Execution.</h2>
+        <h2 className="alita-centered-heading">Intelligent Automation.<br />Reliable Execution.</h2>
       </motion.header>
       <div className="alita-capability-grid">
         {capabilities.map(([number, title, description, icon], index) => (

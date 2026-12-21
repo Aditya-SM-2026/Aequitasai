@@ -290,6 +290,8 @@
 
 .utiliq-heading-left > p:last-child { margin-left: 0; }
 
+.utiliq-section-heading .utiliq-centered-heading { width: 100%; margin-inline: auto; text-align: center; }
+
 .utiliq-value { background: radial-gradient(circle at 50% 0%, rgb(0 133 255 / 12%), transparent 34rem), #030b14; }
 .utiliq-value > .utiliq-section-shell > .utiliq-section-heading,
 .utiliq-value > .utiliq-section-shell > .utiliq-section-heading h2,

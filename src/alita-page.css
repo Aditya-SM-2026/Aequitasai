@@ -42,6 +42,7 @@
 .alita-heading { max-width:850px; margin:0 auto 64px; text-align:center; }.alita-heading .alita-eyebrow { justify-content:center; }
 .alita-heading-left { width:100%; max-width:none; margin-left:0; margin-right:0; text-align:center; }.alita-heading-left .alita-eyebrow { justify-content:center; }
 .alita-heading h2,.alita-foundation-copy h2,.alita-outcomes-heading h2 { margin:0; color:var(--alita-text); font-size:clamp(2.5rem,5vw,5.1rem); font-weight:560; letter-spacing:-.06em; line-height:.98; text-wrap:balance; }
+.alita-heading .alita-centered-heading { width:100%; margin-inline:auto; text-align:center; }
 .alita-value { background:radial-gradient(circle at 50% 0%,rgb(0 168 90 / 12%),transparent 34rem),#050b08; }
 .alita-value-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
 .alita-value-grid article,.alita-capability-grid article,.alita-outcomes-grid article { position:relative; overflow:hidden; min-height:280px; border:1px solid rgb(67 211 137 / 20%); border-radius:12px; background:linear-gradient(145deg,rgb(5 35 22 / 92%),rgb(3 11 8 / 96%)); padding:26px; transition:transform 300ms ease,border-color 300ms ease,box-shadow 300ms ease; }

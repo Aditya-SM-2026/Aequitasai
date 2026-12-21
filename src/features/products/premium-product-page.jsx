@@ -90,7 +90,7 @@ const PremiumProductPage = ({ config }) => {
           <div className="premium-product-shell">
             <motion.header className="premium-product-heading premium-product-heading-left" {...reveal()}>
               <p className="premium-product-eyebrow">{config.capabilitiesEyebrow}</p>
-              <h2>{config.capabilitiesHeading}</h2>
+              <h2 className="premium-product-centered-heading">{config.capabilitiesHeading}</h2>
             </motion.header>
             <div className="premium-product-capability-grid">
               {config.capabilities.map((item, index) => (

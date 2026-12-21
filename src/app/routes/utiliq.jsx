@@ -279,7 +279,7 @@ const KeyCapabilities = () => {
       <div className="utiliq-section-shell">
         <motion.header className="utiliq-section-heading utiliq-heading-left" {...reveal(0)}>
           <p className="utiliq-eyebrow">What UtiliQ Enables</p>
-          <h2>Everything Your Engineering Workflow Needs.</h2>
+          <h2 className="utiliq-centered-heading">Everything Your Engineering Workflow Needs.</h2>
           <p>End-to-end support for modern enterprise engineering.</p>
         </motion.header>
         <div className="utiliq-card-deal" aria-label="UtiliQ capabilities">
