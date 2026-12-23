@@ -28,8 +28,8 @@
 #engagement-flow .flow-card-step {
   color: var(--flow-red);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
 }
 
 #engagement-flow .flow-eyebrow {
@@ -56,7 +56,7 @@
   max-width: 44rem;
   margin: 20px 0 0;
   color: var(--flow-muted);
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  font-size: var(--fs-l);
   line-height: 1.6;
 }
 
@@ -100,7 +100,7 @@
   box-shadow: 0 0 0 5px var(--flow-background);
   color: var(--flow-muted);
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: var(--fs-label);
   transition:
     border-color 300ms ease,
     color 300ms ease,
@@ -180,7 +180,7 @@
 #engagement-flow .flow-card h3 {
   margin: 10px 0 0;
   color: var(--flow-text);
-  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  font-size: var(--fs-xl);
   font-weight: 550;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -190,7 +190,7 @@
   min-height: 3.2em;
   margin: 10px 0 0;
   color: var(--flow-muted);
-  font-size: 0.91rem;
+  font-size: var(--fs-s);
   line-height: 1.55;
 }
 
@@ -222,7 +222,7 @@
   border-top: 1px solid var(--flow-border);
   padding-top: 12px;
   color: var(--flow-text);
-  font-size: 0.81rem;
+  font-size: var(--fs-label);
   font-weight: 550;
 }
 

@@ -13,7 +13,6 @@ const productLinks = [
 
 const companyLinks = [
   { label: 'What We Solve', to: '/#solutions' },
-  { label: 'Clients', to: '/#clients' },
   { label: 'How We Work', to: getRouteByName('pricing') },
   { label: 'Contact', to: getRouteByName('contact') },
 ];

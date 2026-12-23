@@ -7,10 +7,10 @@
   --color-ink: #EDEDEA;
   --color-muted: #a09f9b;
   --color-faint: #777773;
-  --color-primary: #d98f70;
+  --color-primary: #d97073;
   --color-primary-ink: #0b0b0d;
-  --color-primary-dim: #432c25;
-  --color-accent: #d98f70;
+  --color-primary-dim: #3c2d2d;
+  --color-accent: #d97073;
   --color-accent-ink: #0b0b0d;
   --grid-line: rgb(255 255 255 / 5%);
   --font-sans: "Arial", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
@@ -46,8 +46,8 @@
 .min-h-screen:has(#home-hero) .site-nav-contact {
   color: var(--color-ink);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.11em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -64,7 +64,7 @@
   color: var(--color-ink);
   position: relative;
   gap: 0.72rem;
-  font-size: 1rem;
+  font-size: var(--fs-m);
   font-weight: 520;
   letter-spacing: -0.025em;
   animation: brand-arrive 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -103,20 +103,20 @@
 .min-h-screen:has(#home-hero) .site-nav-brand .brand-logo-mark {
   width: 30px;
   height: 30px;
-  filter: drop-shadow(0 0 0 rgb(217 143 112 / 0%));
+  filter: drop-shadow(0 0 0 rgb(217 112 115 / 0%));
   transform-origin: center;
   transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
 }
 
 .min-h-screen:has(#home-hero) .site-nav-brand:hover .brand-logo-mark,
 .min-h-screen:has(#home-hero) .site-nav-brand:focus-visible .brand-logo-mark {
-  filter: drop-shadow(0 0 9px rgb(217 143 112 / 36%));
+  filter: drop-shadow(0 0 9px rgb(217 112 115 / 36%));
   transform: rotate(-7deg) scale(1.08);
 }
 
 .min-h-screen:has(#home-hero) .site-nav-brand:hover b,
 .min-h-screen:has(#home-hero) .site-nav-brand:focus-visible b {
-  color: #f1b69c;
+  color: #eb7074;
 }
 
 @keyframes brand-arrive {
@@ -155,9 +155,9 @@
 .min-h-screen:has(#home-hero) .faq-refresh-heading > span {
   color: var(--color-primary);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: var(--fs-label);
   font-weight: 400;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -177,7 +177,7 @@
 .min-h-screen:has(#home-hero) .mission-subcopy {
   max-width: 34rem;
   color: #b1b0ac;
-  font-size: clamp(1rem, 1.35vw, 1.22rem);
+  font-size: var(--fs-l);
   line-height: 1.65;
 }
 
@@ -189,8 +189,8 @@
   background: transparent;
   color: var(--color-ink);
   font-family: var(--font-mono);
-  font-size: 0.67rem;
-  letter-spacing: 0.1em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -344,7 +344,7 @@
 .min-h-screen:has(#home-hero) .products-visual-live,
 .min-h-screen:has(#home-hero) .products-visual-orbit-label {
   font-family: var(--font-mono);
-  letter-spacing: 0.1em;
+  letter-spacing: var(--track-label);
 }
 
 .min-h-screen:has(#home-hero) .solutions-showcase-heading {
@@ -472,8 +472,8 @@
   border-radius: 0;
   color: #17110f;
   font-family: var(--font-mono);
-  font-size: 0.67rem;
-  letter-spacing: 0.1em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -502,7 +502,7 @@
 .site-menu-overlay .site-menu-link:hover,
 .site-menu-overlay .site-menu-link-index,
 .site-menu-overlay .site-menu-contact {
-  color: #d98f70;
+  color: #d97073;
 }
 
 @media (max-width: 760px) {
@@ -576,7 +576,7 @@
 
   .min-h-screen:has(#home-hero) .site-nav-brand {
     gap: 0.55rem;
-    font-size: 0.84rem;
+    font-size: var(--fs-s);
   }
 
   .min-h-screen:has(#home-hero) .site-nav-brand .brand-logo-mark {
@@ -585,7 +585,7 @@
   }
 
   .min-h-screen:has(#home-hero) .mission-eyebrow {
-    font-size: 0.58rem;
+    font-size: var(--fs-label);
   }
 
   .min-h-screen:has(#home-hero) .client-wall-section li {

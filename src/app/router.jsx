@@ -14,6 +14,7 @@ const BlogSinglePage = lazy(() => import('@routes/blog-single'));
 const ContactPage = lazy(() => import('@routes/contact'));
 const LoginPage = lazy(() => import('@routes/login'));
 const RegisterPage = lazy(() => import('@routes/register'));
+const NotFoundPage = lazy(() => import('@routes/not-found'));
 
 const LoadingFallback = () => (
   <div className="flex min-h-screen items-center justify-center bg-canvas text-muted">
@@ -51,6 +52,7 @@ const routes = [
   createRoute('/blog/:slug', BlogSinglePage, 'blog-single'),
   createRoute('/login', LoginPage, 'login'),
   createRoute('/register', RegisterPage, 'register'),
+  createRoute('*', NotFoundPage, 'not-found'),
 ];
 
 export const router = createBrowserRouter([

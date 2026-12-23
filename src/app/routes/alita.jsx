@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Footer, Navigation } from '@components/ui';
+import AnimatedGradient from '@components/ui/animated-gradient';
 import ContactModalLink from '@components/ui/contact-modal-link';
 import ProductHeroVideo from '@components/ui/product-hero-video';
 
@@ -202,12 +203,20 @@ const Outcomes = () => (
   </section>
 );
 
-const FinalCta = () => (
+const FinalCta = () => {
+  const reduceMotion = useReducedMotion();
+  return (
   <section className="alita-final-cta">
-    <div className="alita-cta-waves" aria-hidden="true"><i /><i /><i /></div>
+    <div className="product-cta-gradient" aria-hidden="true">
+      <AnimatedGradient
+        config={{ preset: 'custom', color1: '#020806', color2: '#d41118', color3: '#d41118', rotation: -35, proportion: 30, scale: 0.5, speed: reduceMotion ? 0 : 18, distortion: 6, swirl: 55, swirlIterations: 8, softness: 100, offset: -200, shape: 'Edge', shapeSize: 40 }}
+        noise={{ opacity: 0.12, scale: 1 }}
+      />
+    </div>
     <motion.div {...reveal()}><p className="alita-eyebrow">Accelerate Quality with Alita</p><h2>Ship Faster. Test Smarter.<br />Release with Confidence.</h2><p>AI-powered test automation for faster, safer enterprise releases.</p><div className="alita-actions"><ContactModalLink className="alita-primary-action">Request a Demo <span>↗</span></ContactModalLink><ContactModalLink className="alita-secondary-action">Talk to Our Team</ContactModalLink></div></motion.div>
   </section>
-);
+  );
+};
 
 const AlitaPage = () => {
   useLayoutEffect(() => {

@@ -46,8 +46,8 @@
   margin: 0 0 18px;
   color: #ff744e;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 10px;
-  letter-spacing: .18em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
 }
 
 .aeq-blog-hero-copy h1 {
@@ -63,7 +63,7 @@
   max-width: 560px;
   margin-top: 22px;
   color: #bcb5ae;
-  font-size: 16px;
+  font-size: var(--fs-m);
   line-height: 1.55;
 }
 
@@ -191,8 +191,8 @@
 .aeq-blog-featured-label {
   color: #ff744e;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 9px;
-  letter-spacing: .16em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -211,7 +211,7 @@
   max-width: 58ch;
   margin: 0;
   color: #b8b1aa;
-  font-size: 13px;
+  font-size: var(--fs-s);
   line-height: 1.5;
 }
 
@@ -221,7 +221,7 @@
   gap: 18px;
   margin-top: 18px;
   color: #a9a29b;
-  font-size: 11px;
+  font-size: var(--fs-label);
 }
 
 .aeq-blog-meta span {
@@ -275,7 +275,7 @@
   border-radius: 999px;
   background: rgb(255 255 255 / 2%);
   color: #aaa49d;
-  font-size: 11px;
+  font-size: var(--fs-label);
   cursor: pointer;
   transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
 }
@@ -313,7 +313,7 @@
   background: transparent;
   color: #f1ede7;
   padding: 0 12px 0 8px;
-  font-size: 11px;
+  font-size: var(--fs-label);
 }
 
 .aeq-blog-grid {
@@ -371,7 +371,7 @@
   border-radius: 999px;
   background: rgb(13 8 7 / 68%);
   color: #ff8b56;
-  font-size: 9px;
+  font-size: var(--fs-label);
   backdrop-filter: blur(8px);
 }
 
@@ -394,7 +394,7 @@
   min-height: 58px;
   margin: 12px 0 0;
   color: #b5afa8;
-  font-size: 12px;
+  font-size: var(--fs-label);
   line-height: 1.55;
 }
 
@@ -428,7 +428,7 @@
   border-radius: 999px;
   background: transparent;
   color: #f1ede7;
-  font-size: 12px;
+  font-size: var(--fs-label);
   cursor: pointer;
 }
 
@@ -478,9 +478,9 @@
 .aeq-blog-newsletter-icon svg { width: 22px; height: 22px; }
 
 .aeq-blog-newsletter-copy { position: relative; z-index: 1; }
-.aeq-blog-newsletter-copy > p { margin: 0 0 6px; color: #ff744e; font-family: "IBM Plex Mono", monospace; font-size: 9px; letter-spacing: .16em; }
+.aeq-blog-newsletter-copy > p { margin: 0 0 6px; color: #ff744e; font-family: "IBM Plex Mono", monospace; font-size: var(--fs-label); letter-spacing: var(--track-label); }
 .aeq-blog-newsletter-copy h2 { margin: 0; font-size: clamp(27px, 3vw, 42px); font-weight: 440; letter-spacing: -.035em; }
-.aeq-blog-newsletter-copy > span { display: block; margin-top: 7px; color: #aaa49d; font-size: 12px; }
+.aeq-blog-newsletter-copy > span { display: block; margin-top: 7px; color: #aaa49d; font-size: var(--fs-label); }
 
 .aeq-blog-newsletter form {
   position: relative;
@@ -499,7 +499,7 @@
   background: rgb(255 255 255 / 5%);
   color: #f1ede7;
   padding: 0 16px;
-  font-size: 12px;
+  font-size: var(--fs-label);
 }
 
 .aeq-blog-newsletter button {
@@ -512,13 +512,13 @@
   background: #d88c55;
   color: #17100b;
   padding: 0 17px;
-  font-size: 12px;
+  font-size: var(--fs-label);
   font-weight: 650;
   cursor: pointer;
 }
 
 .aeq-blog-newsletter button svg { width: 15px; height: 15px; }
-.aeq-blog-newsletter form small { grid-column: 1 / -1; color: #cfc5bb; font-size: 11px; }
+.aeq-blog-newsletter form small { grid-column: 1 / -1; color: #cfc5bb; font-size: var(--fs-label); }
 
 @media (max-width: 900px) {
   .aeq-blog-hero { grid-template-columns: 1fr 300px; padding-inline: 32px; }

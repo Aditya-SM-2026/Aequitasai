@@ -121,12 +121,12 @@
 }
 
 .client-wall-section li > span:nth-of-type(1) {
-  font-size: 0.78rem;
+  font-size: var(--fs-label);
   font-weight: 620;
 }
 
 .client-wall-section li > span:nth-of-type(2) {
-  letter-spacing: 0.12em;
+  letter-spacing: var(--track-label);
 }
 
 /* FAQ */
@@ -173,7 +173,7 @@
 }
 
 .faq-refresh-list button h3 {
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-size: var(--fs-l);
   font-weight: 560;
   letter-spacing: -0.02em;
 }
@@ -203,7 +203,7 @@
 }
 
 .faq-refresh-cta h3 {
-  font-size: 1.25rem;
+  font-size: var(--fs-xl);
   letter-spacing: -0.035em;
 }
 
@@ -213,7 +213,7 @@
   overflow: hidden;
   border-top: 0;
   background:
-    radial-gradient(circle at 85% 45%, oklch(0.62 0.15 150 / 0.2), transparent 28rem),
+    radial-gradient(circle at 85% 45%, oklch(0.62 0.15 27 / 0.2), transparent 28rem),
     linear-gradient(125deg, oklch(0.18 0.025 150), oklch(0.24 0.035 155));
   padding-block: clamp(5rem, 10vw, 9rem);
 }
@@ -259,7 +259,7 @@
 .site-final-cta-inner p {
   max-width: 41rem;
   color: oklch(0.87 0.012 150);
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-size: var(--fs-l);
 }
 
 .site-final-cta-inner > div {
@@ -434,7 +434,7 @@
 .contact-page-heading p {
   max-width: 28rem;
   margin-top: 1.25rem;
-  font-size: 1.05rem;
+  font-size: var(--fs-m);
   line-height: 1.7;
 }
 
@@ -481,7 +481,7 @@
 
 .notes-hero p {
   max-width: 40rem;
-  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  font-size: var(--fs-l);
 }
 
 .note-empty-state {
@@ -558,7 +558,7 @@
 .site-footer {
   border-top: 0;
   background:
-    radial-gradient(ellipse at 85% 0%, oklch(0.34 0.05 150 / 0.22), transparent 28rem),
+    radial-gradient(ellipse at 85% 0%, oklch(0.34 0.05 27 / 0.22), transparent 28rem),
     oklch(0.16 0.022 150);
   color: oklch(0.94 0.006 150);
 }
@@ -579,7 +579,7 @@
 
 .site-footer > div > div:first-child > div:first-child > a {
   color: white;
-  font-size: 1rem;
+  font-size: var(--fs-m);
 }
 
 .site-footer h3 {
@@ -591,7 +591,7 @@
 }
 
 .site-footer .bg-success {
-  background: oklch(0.76 0.17 145);
+  background: oklch(0.76 0.17 27);
 }
 
 @media (max-width: 800px) {

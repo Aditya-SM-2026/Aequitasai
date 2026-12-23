@@ -46,7 +46,7 @@ const ProofSection = () => {
           whileInView="show"
           viewport={{ once: true, amount: 0.45 }}
         >
-          <span className="font-mono text-xs uppercase tracking-wide text-faint">Why this holds up</span>
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Why this holds up</span>
           <h2 className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-4xl" style={{ textWrap: 'balance' }}>
             Built like production software, not like a demo.
           </h2>
@@ -69,7 +69,7 @@ const ProofSection = () => {
               variants={fadeUp}
               className="grid gap-2 border-b border-border py-6 md:grid-cols-[10rem_1fr] md:gap-10 md:py-7"
             >
-              <dt className="pt-0.5 font-mono text-xs uppercase tracking-wide text-primary">
+              <dt className="pt-0.5 font-mono text-xs uppercase tracking-[0.1em] text-primary">
                 {spec.label}
               </dt>
               <dd className="md:flex md:items-baseline md:gap-10">

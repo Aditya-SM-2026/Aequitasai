@@ -122,7 +122,7 @@ const ProductPage = () => {
               >
                 <LogoMark variant={product.id} size={24} />
               </span>
-              <span className="font-mono text-xs uppercase tracking-wide" style={{ color: accentVar }}>
+              <span className="font-mono text-xs uppercase tracking-[0.1em]" style={{ color: accentVar }}>
                 {detail.kicker}
               </span>
             </div>
@@ -175,7 +175,7 @@ const ProductPage = () => {
       <section className="border-t border-border py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:px-8">
           <motion.div {...reveal(0)}>
-            <span className="font-mono text-xs uppercase tracking-wide text-faint">Client value</span>
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Client value</span>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-5xl" style={{ textWrap: 'balance' }}>
               Built around the company's problem, not a generic demo.
             </h2>
@@ -197,7 +197,7 @@ const ProductPage = () => {
             <ProductScene id={product.id} accentVar={accentVar} />
           </motion.div>
           <div className="order-1 lg:order-2">
-            <motion.span {...reveal(0)} className="font-mono text-xs uppercase tracking-wide text-faint">
+            <motion.span {...reveal(0)} className="font-mono text-xs uppercase tracking-[0.1em] text-faint">
               The problem
             </motion.span>
             <motion.h2 {...reveal(0.05)} className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-5xl" style={{ textWrap: 'balance' }}>
@@ -216,7 +216,7 @@ const ProductPage = () => {
       <section className="border-t border-border py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <motion.div {...reveal(0)} className="max-w-3xl">
-            <span className="font-mono text-xs uppercase tracking-wide text-faint">What it does</span>
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">What it does</span>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-5xl" style={{ textWrap: 'balance' }}>
               A ready system, customized around your operating reality.
             </h2>
@@ -243,7 +243,7 @@ const ProductPage = () => {
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr]">
             <motion.div {...reveal(0)}>
-              <span className="font-mono text-xs uppercase tracking-wide text-faint">Operating loop</span>
+              <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Operating loop</span>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-5xl" style={{ textWrap: 'balance' }}>
                 From company context to repeatable execution.
               </h2>
@@ -269,7 +269,7 @@ const ProductPage = () => {
       <section className="border-t border-border py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <motion.div {...reveal(0)} className="max-w-3xl">
-            <span className="font-mono text-xs uppercase tracking-wide text-faint">Configurable layers</span>
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Configurable layers</span>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-5xl" style={{ textWrap: 'balance' }}>
               We shape the agent around your data, cloud, models, and workflow.
             </h2>
@@ -278,7 +278,7 @@ const ProductPage = () => {
           <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2 lg:grid-cols-4">
             {detail.adaptation.map((item, index) => (
               <motion.div key={item.label} {...reveal(index * 0.06)} className="bg-canvas p-6">
-                <span className="font-mono text-xs uppercase tracking-wide" style={{ color: accentVar }}>
+                <span className="font-mono text-xs uppercase tracking-[0.1em]" style={{ color: accentVar }}>
                   {item.label}
                 </span>
                 <p className="mt-4 text-sm leading-relaxed text-muted">{item.detail}</p>
@@ -291,7 +291,7 @@ const ProductPage = () => {
       <section className="border-t border-border py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:px-8">
           <motion.div {...reveal(0)} className="rounded-xl border border-border bg-surface p-7">
-            <span className="font-mono text-xs uppercase tracking-wide text-faint">Who it's for</span>
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Who it's for</span>
             <div className="mt-5 flex flex-wrap gap-2">
               {detail.audience.map((audience) => (
                 <span key={audience} className="rounded-md border border-border bg-canvas px-3 py-1.5 text-sm text-muted">
@@ -300,12 +300,12 @@ const ProductPage = () => {
               ))}
             </div>
 
-            <p className="mt-8 mb-3 font-mono text-xs uppercase tracking-wide text-faint">Deployment pattern</p>
+            <p className="mt-8 mb-3 font-mono text-xs uppercase tracking-[0.1em] text-faint">Deployment pattern</p>
             <TechStack stack={detail.stack} accentVar={accentVar} />
           </motion.div>
 
           <motion.div {...reveal(0.1)} className="rounded-xl border border-border bg-surface p-7">
-            <span className="font-mono text-xs uppercase tracking-wide text-faint">Business fit</span>
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Business fit</span>
             <div className="mt-5 grid gap-5">
               {detail.interfaces.map((item) => (
                 <div key={item.label} className="border-l pl-4" style={{ borderColor: `color-mix(in oklch, ${accentVar} 42%, var(--color-border))` }}>
@@ -317,7 +317,7 @@ const ProductPage = () => {
 
             {product.comparedTo && (
               <div className="mt-7 rounded-lg border border-border bg-canvas p-5">
-                <span className="rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide" style={{ color: accentVar, borderColor: `color-mix(in oklch, ${accentVar} 45%, transparent)` }}>
+                <span className="rounded border px-1.5 py-0.5 font-mono text-xs uppercase tracking-[0.1em]" style={{ color: accentVar, borderColor: `color-mix(in oklch, ${accentVar} 45%, transparent)` }}>
                   Different from {product.comparedTo}
                 </span>
                 <p className="mt-4 text-[15px] leading-relaxed text-muted">{product.comparison}</p>
@@ -329,7 +329,7 @@ const ProductPage = () => {
 
       <section className="border-t border-border py-20 sm:py-28">
         <motion.div {...reveal(0)} className="mx-auto max-w-3xl px-5 text-center sm:px-6">
-          <span className="font-mono text-xs uppercase tracking-wide text-faint">Deploy the right shape</span>
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Deploy the right shape</span>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-5xl" style={{ textWrap: 'balance' }}>
             Want {product.name} wrapped around your company's workflow?
           </h2>

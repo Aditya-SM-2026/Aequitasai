@@ -10,6 +10,7 @@ import './alita-page.css'
 import './premium-product-pages.css'
 import './lisa-page.css'
 import './blog-page.css'
+import './site-fixes.css'
 import App from './app/app.jsx'
 
 createRoot(document.getElementById('root')).render(

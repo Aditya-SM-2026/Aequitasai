@@ -1,0 +1,187 @@
+﻿/* ===== Solid bar behind the floating nav, so headings cannot show around it ===== */
+.site-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 5.75rem;
+  background: rgb(7 7 7 / 92%);
+  backdrop-filter: blur(16px);
+}
+
+@media (max-width: 1100px) {
+  .site-header::before { height: 5rem; }
+}
+
+@media (max-width: 700px) {
+  .site-header::before { height: 4.6rem; }
+}
+
+/* ===== Hero: readable labels over video, and its pause control ===== */
+.min-h-screen:has(#home-hero) .hero-background-overlay {
+  background: linear-gradient(180deg, rgb(7 7 7 / 62%), rgb(7 7 7 / 66%) 64%, #070707 100%);
+}
+
+.min-h-screen:has(#home-hero) #home-hero .mission-eyebrow {
+  color: #f2efec !important;
+}
+
+.hero-video-toggle {
+  position: absolute;
+  z-index: 4;
+  right: 1rem;
+  bottom: 5.5rem;
+  min-height: 2.75rem;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 999px;
+  background: rgb(7 7 7 / 82%);
+  color: #fff;
+  padding-inline: 1rem;
+  font-size: var(--fs-s);
+  cursor: pointer;
+}
+
+/* ===== Line diagrams: the one illustration style ===== */
+.line-diagram {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #8f8986;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line-diagram rect:not(.line-diagram-zone) { fill: #121010; }
+.line-diagram-zone { stroke-dasharray: 4 5; }
+.line-diagram text {
+  fill: #e6e1de;
+  stroke: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-anchor: middle;
+}
+.line-diagram .line-diagram-hot :is(rect, path) { stroke: #ff4d52; stroke-width: 2; }
+.line-diagram .line-diagram-hot text { fill: #ff8a8e; }
+
+.solutions-showcase-image .line-diagram {
+  padding: 0.75rem;
+  background: #0b0909;
+}
+
+/* ===== Product cards: diagram above, copy on its own dark area ===== */
+.product-showcase-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #332527;
+  border-radius: 1.25rem;
+  background: #0d0a0a;
+  transition: border-color 300ms ease;
+}
+
+.product-showcase-card:hover { border-color: #ff4d52; }
+
+.product-showcase-art {
+  aspect-ratio: 16 / 11;
+  border-bottom: 1px solid #332527;
+  padding: 0.5rem;
+}
+
+.product-showcase-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.product-showcase-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.product-showcase-mark {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  color: #ff4d52;
+}
+
+.product-showcase-mark :is(svg, img) { width: 100%; height: 100%; }
+.product-showcase-mark svg {
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.product-showcase-mark .brand-logo-mark:is(svg) { stroke-width: 2.4; }
+
+.product-showcase-content h3 {
+  color: #f5f2ef;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.product-showcase-category {
+  display: block;
+  color: #c9c4c0;
+  font-size: var(--fs-s);
+}
+
+.product-showcase-content p {
+  color: #ddd8d5;
+  font-size: var(--fs-s);
+  line-height: 1.5;
+}
+
+.product-showcase-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: auto;
+  border: 1px solid #ff4d52;
+  border-radius: 999px;
+  color: #f5f2ef;
+  padding-inline: 1rem;
+  font-size: var(--fs-s);
+  font-weight: 600;
+}
+
+.product-showcase-link svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/* ===== Footer: wordmark always fits its column ===== */
+.site-footer-wordmark > span {
+  font-size: clamp(2.25rem, 8.5vw, 7rem);
+}
+
+.site-footer-wordmark .brand-logo-mark {
+  width: clamp(2.5rem, 7vw, 6rem);
+}
+
+
+
+.product-showcase-art .line-diagram text { font-size: 15px; }
+
+/* Dark logo artwork needs to be light on the dark cards */
+.product-showcase-mark img:is([src*="lisa"], [src*="utiliq"]) { filter: brightness(0) invert(0.92); }
+
+.site-header .site-menu-icon,
+.min-h-screen:has(#home-hero) .site-header .site-menu-icon { filter: none; }
+
+/* The comparison table scrolls inside its own box on phones */
+.pricing-comparison-section .overflow-x-auto { overflow-x: auto !important; }
+.pricing-comparison-section { overflow-x: clip; }

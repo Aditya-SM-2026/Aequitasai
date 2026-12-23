@@ -4,8 +4,8 @@
   --engagement-surface-end: #0e0f13;
   --engagement-red: #f1262d;
   --engagement-text: #f4f5f7;
-  --engagement-muted: #9ca3af;
-  --engagement-label: #8a8f9e;
+  --engagement-muted: #aaa1a1;
+  --engagement-label: #998f8f;
   border-top: 1px solid rgb(255 255 255 / 9%);
   background-color: var(--engagement-bg);
   background-image:
@@ -27,8 +27,8 @@
 #engagement-models .engagement-eyebrow {
   color: var(--engagement-label);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -48,7 +48,7 @@
   max-width: 34rem;
   margin: 20px 0 0;
   color: var(--engagement-muted);
-  font-size: 1rem;
+  font-size: var(--fs-m);
   line-height: 1.6;
 }
 
@@ -93,7 +93,7 @@
   color: var(--engagement-label);
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-label);
   line-height: 1;
   transition: color 250ms ease;
 }
@@ -101,9 +101,9 @@
 #engagement-models .engagement-step-node {
   width: 10px;
   height: 10px;
-  border: 1px solid #59606c;
+  border: 1px solid #675e5e;
   border-radius: 50%;
-  background: #393e47;
+  background: #443d3d;
   box-shadow: 0 0 0 4px var(--engagement-bg);
   transition:
     background-color 250ms ease,
@@ -218,7 +218,7 @@
   z-index: 1;
   width: 68px;
   height: 5px;
-  background: linear-gradient(90deg, rgb(193 199 210 / 44%), rgb(193 199 210 / 9%));
+  background: linear-gradient(90deg, rgb(206 197 197 / 44%), rgb(206 197 197 / 9%));
   clip-path: polygon(0 100%, 12% 0, 88% 0, 100% 100%);
   opacity: 0.4;
   pointer-events: none;
@@ -243,7 +243,7 @@
   gap: 14px;
   color: var(--engagement-label);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   line-height: 1.5;
 }
 
@@ -253,7 +253,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  letter-spacing: 0.025em;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -262,14 +262,14 @@
 }
 
 #engagement-models .engagement-phase-slash {
-  color: #777d88;
+  color: #847b7b;
 }
 
 #engagement-models .engagement-card-meta {
   flex: none;
   color: var(--engagement-muted);
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: var(--fs-s);
   text-align: right;
 }
 
@@ -278,7 +278,7 @@
   z-index: 1;
   margin: 15px 0 0;
   color: var(--engagement-text);
-  font-size: 1.5rem;
+  font-size: var(--fs-xl);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.25;
@@ -290,7 +290,7 @@
   max-width: 58rem;
   margin: 9px 0 0;
   color: var(--engagement-muted);
-  font-size: 0.9375rem;
+  font-size: var(--fs-m);
   line-height: 1.6;
 }
 
@@ -338,11 +338,11 @@
 
   #engagement-models .engagement-card-meta {
     max-width: 42%;
-    font-size: 0.8rem;
+    font-size: var(--fs-label);
   }
 
   #engagement-models .engagement-card h3 {
-    font-size: 1.375rem;
+    font-size: var(--fs-xl);
   }
 }
 

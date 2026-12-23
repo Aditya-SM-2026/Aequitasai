@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import LineDiagram from '@components/ui/line-diagram';
 import LogoMark from '@components/ui/logo-mark';
 
 const PRODUCTS = [
@@ -7,75 +8,37 @@ const PRODUCTS = [
     name: 'Alita',
     category: 'Test Automation',
     description: 'Automate testing with intelligent authoring, execution and quality management.',
-    image: '/images/products/heropageImages/alita.png',
-    imageAlt: 'ALITA test automation with an intelligent testing dashboard',
+    diagramAlt: 'ALITA loop: author a test, run it, heal it when the screen changes',
     href: '/products/alita',
     theme: 'alita',
-    accent: '#00D878',
-    glow: 'rgb(0 216 120 / 23%)',
-    surface: 'linear-gradient(145deg, #062518 0%, #04170f 58%, #020a07 100%)',
   },
   {
     name: 'Beacon',
     category: 'Advanced Therapy Logistics',
     description: 'Orchestrate patient therapy from collection to infusion with intelligence.',
-    image: '/images/products/heropageImages/beacon.png',
-    imageAlt: 'Beacon therapy logistics with a CAR-T therapy vial and cellular illustration',
+    diagramAlt: 'Beacon chain of custody: collect, manufacture, ship, infuse',
     href: '/products/beacon',
     theme: 'beacon',
-    accent: '#B832FF',
-    glow: 'rgb(184 50 255 / 24%)',
-    surface: 'linear-gradient(145deg, #24102d 0%, #160b20 58%, #09070e 100%)',
   },
   {
     name: 'UtiliQ',
     category: 'Enterprise Engineering',
     description: 'Build, integrate and deliver with AI-assisted engineering workflows.',
-    image: '/images/products/heropageImages/utiliq.png',
-    imageAlt: 'UtiliQ engineering workflow with an engineer using an AI-powered system',
+    diagramAlt: 'UtiliQ takes a ticket into a sandbox, writes code, runs tests and returns a change',
     href: '/products/utiliq',
     theme: 'utiliq',
-    accent: '#00BFFF',
-    glow: 'rgb(0 191 255 / 23%)',
-    surface: 'linear-gradient(145deg, #071e31 0%, #081522 58%, #060a11 100%)',
   },
   {
     name: 'LISA',
     category: 'Legal AI Assistant',
     description: 'An AI assistant for legal professionals to review, research, organize and draft with confidence.',
-    image: '/images/products/heropageImages/LISA.png',
-    imageAlt: 'LISA legal AI with a digital law book and scales of justice',
+    diagramAlt: 'LISA reads the documents in a case vault and produces a draft',
     href: '/products/lisa',
     theme: 'lisa',
-    accent: '#FF963F',
-    glow: 'rgb(255 150 63 / 24%)',
-    surface: 'linear-gradient(145deg, #2b160b 0%, #1b0e08 58%, #0c0806 100%)',
   },
 ];
 
 const EASE = [0.16, 1, 0.3, 1];
-
-const ProductMark = ({ theme }) => {
-  if (theme === 'alita') {
-    return <LogoMark variant={theme} size={54} />;
-  }
-
-  if (theme === 'utiliq') {
-    return (
-      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path d="M32 6 6 55h52L32 6Z" />
-        <circle cx="32" cy="38" r="8" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <path d="m32 7 25 13-25 13L7 20 32 7Z" />
-      <path d="m7 31 25 13 25-13M7 42l25 13 25-13" />
-    </svg>
-  );
-};
 
 const ProductsSection = () => (
   <section id="products" className="products-showcase-section">
@@ -106,27 +69,18 @@ const ProductsSection = () => (
           <motion.article
             key={product.name}
             className={`product-showcase-card product-showcase-card-${product.theme}`}
-            style={{
-              '--product-accent': product.accent,
-              '--product-glow': product.glow,
-              '--product-surface': product.surface,
-            }}
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, delay: index * 0.07, ease: EASE }}
           >
-            <img
-              className="product-showcase-image"
-              src={product.image}
-              alt={product.imageAlt}
-              loading="lazy"
-              decoding="async"
-            />
+            <div className="product-showcase-art">
+              <LineDiagram variant={product.theme} label={product.diagramAlt} />
+            </div>
             <div className="product-showcase-content">
               <div className="product-showcase-heading">
                 <span className="product-showcase-mark" aria-hidden="true">
-                  <ProductMark theme={product.theme} />
+                  <LogoMark variant={product.theme} size={44} />
                 </span>
                 <div>
                   <h3>{product.name}</h3>

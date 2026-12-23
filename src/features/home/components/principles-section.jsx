@@ -110,9 +110,9 @@ const WorkflowIcon = ({ name }) => {
 const PrinciplesSection = () => (
   <section className="point-of-view-section border-t border-border">
     <div className="point-of-view-shell mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-      {/* <div className="point-of-view-brand" role="img" aria-label="Acquitas AI">
+      {/* <div className="point-of-view-brand" role="img" aria-label="Aequitas AI">
         <LogoMark variant="aequitas" size={58} />
-        <span>ACQUITAS AI</span>
+        <span>AEQUITAS AI</span>
       </div> */}
 
       <motion.div
@@ -133,12 +133,12 @@ const PrinciplesSection = () => (
           </div>
         </motion.article>
 
-        <motion.div className="point-of-view-bridge" variants={fadeUp} role="img" aria-label="Acquitas AI transforms disconnected workflows into owned execution">
+        <motion.div className="point-of-view-bridge" variants={fadeUp} role="img" aria-label="Aequitas AI transforms disconnected workflows into owned execution">
           <span className="point-of-view-bridge-line point-of-view-bridge-line-left" aria-hidden="true" />
           <div className="point-of-view-bridge-orbit">
             <div className="point-of-view-bridge-mark">
               <LogoMark variant="aequitas" size={70} />
-              <span className="point-of-view-bridge-name">ACQUITAS AI</span>
+              <span className="point-of-view-bridge-name">AEQUITAS AI</span>
             </div>
           </div>
           <span className="point-of-view-bridge-line point-of-view-bridge-line-right" aria-hidden="true" />

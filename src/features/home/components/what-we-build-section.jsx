@@ -24,7 +24,7 @@ const WhatWeBuildSection = () => {
           whileInView="show"
           viewport={{ once: true, amount: 0.45 }}
         >
-          <span className="font-mono text-xs uppercase tracking-wide text-faint">What we build</span>
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">What we build</span>
           <h2 className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-4xl" style={{ textWrap: 'balance' }}>
             Bring us the problem. We build the system around it.
           </h2>

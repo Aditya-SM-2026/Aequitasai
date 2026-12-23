@@ -5,7 +5,6 @@ import LogoMark from '@components/ui/logo-mark';
 import Reveal from '@components/ui/reveal';
 import ContactModalLink from '@components/ui/contact-modal-link';
 import products from '@data/products.json';
-import { generatePath } from '@app/router';
 import './pricing-flow.css';
 import './pricing-engagement.css';
 
@@ -226,13 +225,13 @@ const ProductProof = ({ product, index }) => (
     <div className="flex items-center gap-3">
       <span
         className="grid h-10 w-10 place-items-center rounded-lg border border-border bg-canvas"
-        style={{ color: `var(--color-${product.accent})` }}
+        style={{ color: 'var(--color-primary)' }}
       >
         <LogoMark variant={product.id} size={20} />
       </span>
       <div>
         <h3 className="text-lg font-medium text-ink">
-          <Link to={generatePath('product', { slug: product.id })} className="product-proof-link">
+          <Link to={`/products/${product.id}`} className="product-proof-link">
             {product.name}
           </Link>
         </h3>
@@ -270,7 +269,7 @@ function PricingPage() {
         <div className="pricing-hero-overlay" aria-hidden="true" />
         <div className="pricing-hero-content relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
           <Reveal>
-            <span className="font-mono text-xs uppercase tracking-wide text-primary">How we work</span>
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-primary">How we work</span>
             <h1 className="mt-5 text-4xl font-medium tracking-tight text-ink sm:text-6xl" style={{ textWrap: 'balance' }}>
               From company problem to operating agentic OS.
             </h1>
@@ -298,13 +297,13 @@ function PricingPage() {
               <div className="absolute inset-0 grid-veil opacity-40" aria-hidden="true" />
               <div className="relative grid gap-4">
                 <div className="flex items-center justify-between border-b border-border pb-4">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-faint">Engagement control loop</span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary">Client-owned</span>
+                  <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Engagement control loop</span>
+                  <span className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Client-owned</span>
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-[1fr_auto_1fr] md:items-center">
                   <div className="rounded-xl border border-border bg-canvas/70 p-4">
-                    <span className="font-mono text-[11px] uppercase tracking-wide text-faint">Inputs</span>
+                    <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Inputs</span>
                     <div className="mt-4 grid gap-2">
                       {['Workflow pain', 'Private data', 'Current tools'].map((item) => (
                         <span key={item} className="rounded-md border border-border bg-surface px-3 py-2 text-sm text-muted">
@@ -323,7 +322,7 @@ function PricingPage() {
                   </div>
 
                   <div className="rounded-xl border border-border bg-canvas/70 p-4">
-                    <span className="font-mono text-[11px] uppercase tracking-wide text-faint">Outputs</span>
+                    <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Outputs</span>
                     <div className="mt-4 grid gap-2">
                       {['Agentic OS solution', 'Production workflow', 'Owned handoff'].map((item) => (
                         <span key={item} className="rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-sm text-ink">
@@ -354,7 +353,7 @@ function PricingPage() {
       <section className="pricing-comparison-section border-t border-border py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl">
-            <span className="font-mono text-xs uppercase tracking-wide text-faint">The difference</span>
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">The difference</span>
             <h2 className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-4xl" style={{ textWrap: 'balance' }}>
               Why not just buy a tool?
             </h2>
@@ -388,12 +387,12 @@ function PricingPage() {
       <section className="pricing-proof-section border-t border-border py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl">
-            <span className="font-mono text-xs uppercase tracking-wide text-faint">Proof</span>
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Proof</span>
             <h2 className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-4xl" style={{ textWrap: 'balance' }}>
-              Three products that started as real workflow problems.
+              Four products that started as real workflow problems.
             </h2>
           </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {products.map((product, index) => (
               <ProductProof key={product.id} product={product} index={index} />
             ))}
@@ -404,7 +403,7 @@ function PricingPage() {
       <section className="pricing-next-step border-t border-border py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-5 text-center sm:px-6 lg:px-8">
           <Reveal>
-            <span className="font-mono text-xs uppercase tracking-wide text-faint">Next step</span>
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Next step</span>
             <h2 className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-5xl" style={{ textWrap: 'balance' }}>
               Bring the workflow. We will tell you what should be automated.
             </h2>

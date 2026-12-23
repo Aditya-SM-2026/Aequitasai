@@ -1,4 +1,4 @@
-import { ContactChoiceContext } from '@components/ui/contact-choice-context';
+import { Link } from 'react-router-dom';
 
 const PHONE_DISPLAY = '+12293039101';
 const PHONE_HREF = 'tel:+12293039101';
@@ -31,15 +31,23 @@ const ContactChoiceModal = ({ open, onClose }) => {
           <span aria-hidden="true">x</span>
         </button>
 
-        <span className="font-mono text-xs uppercase tracking-wide text-primary">Contact us</span>
+        <span className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Contact us</span>
         <h2 id="contact-choice-title" className="mt-3 text-2xl font-semibold tracking-tight text-ink">
           How would you like to connect?
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          Call us directly, or email your workflow details to us.
+          Send us your workflow, call us, or email us directly.
         </p>
 
         <div className="mt-6 grid gap-3">
+          <Link
+            to="/contact"
+            data-contact-modal-bypass="true"
+            onClick={onClose}
+            className="inline-flex items-center justify-center rounded-md border border-border bg-canvas px-5 py-3 text-sm font-semibold text-ink transition hover:border-primary hover:text-primary"
+          >
+            Fill in a short form
+          </Link>
           <a
             href={PHONE_HREF}
             className="inline-flex items-center justify-center rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-ink transition hover:brightness-95"
@@ -50,7 +58,7 @@ const ContactChoiceModal = ({ open, onClose }) => {
             href={`mailto:${EMAIL_ADDRESS}`}
             className="inline-flex items-center justify-center rounded-md border border-border bg-canvas px-5 py-3 text-sm font-semibold text-ink transition hover:border-primary hover:text-primary"
           >
-            Email us
+            Email {EMAIL_ADDRESS}
           </a>
         </div>
       </section>

@@ -4,7 +4,17 @@ html {
   scroll-behavior: smooth;
 }
 
+:root {
+  --fs-label: 0.75rem;
+  --fs-s: 0.875rem;
+  --fs-m: 1rem;
+  --fs-l: 1.125rem;
+  --fs-xl: 1.375rem;
+  --track-label: 0.1em;
+}
+
 @theme {
+  --text-xl: 1.375rem;
   /* Dark defaults. The light theme overrides these same variables in a plain
      (unlayered) :root[data-theme="light"] rule below, which wins over Tailwind's
      layered :root — so toggling data-theme re-colors every utility at runtime. */
@@ -21,12 +31,12 @@ html {
   --color-primary-ink: oklch(0.99 0.004 25);
   --color-primary-dim: oklch(0.33 0.09 27);
 
-  --color-accent: oklch(0.55 0.15 75);
+  --color-accent: oklch(0.55 0.15 27);
   --color-accent-ink: oklch(0.98 0.01 75);
 
-  --color-utiliq: oklch(0.62 0.15 150);
-  --color-alita: oklch(0.58 0.14 225);
-  --color-lisa: oklch(0.58 0.16 62);
+  --color-utiliq: oklch(0.62 0.15 27);
+  --color-alita: oklch(0.58 0.14 27);
+  --color-lisa: oklch(0.58 0.16 27);
 
   --color-success: oklch(0.72 0.16 145);
   --color-warning: oklch(0.75 0.15 80);
@@ -62,11 +72,11 @@ html {
   --color-primary: oklch(0.585 0.230 27);
   --color-primary-ink: oklch(0.990 0.004 25);
   --color-primary-dim: oklch(0.84 0.075 27);
-  --color-accent: oklch(0.52 0.15 60);
+  --color-accent: oklch(0.52 0.15 27);
   --color-accent-ink: oklch(0.99 0.01 60);
-  --color-utiliq: oklch(0.560 0.145 150);
-  --color-alita: oklch(0.540 0.130 225);
-  --color-lisa: oklch(0.555 0.150 62);
+  --color-utiliq: oklch(0.560 0.145 27);
+  --color-alita: oklch(0.540 0.130 27);
+  --color-lisa: oklch(0.555 0.150 27);
   --grid-line: oklch(0 0 0 / 0.05);
 }
 
@@ -146,7 +156,7 @@ section[id],
   background: transparent;
   color: var(--color-ink);
   padding: 0.45rem 0.75rem 0.45rem 0.5rem;
-  font-size: 0.98rem;
+  font-size: var(--fs-m);
   font-weight: 560;
   transition: color 180ms ease, background-color 180ms ease;
 }
@@ -168,7 +178,7 @@ section[id],
   justify-content: center;
   gap: 0.55rem;
   color: var(--color-ink);
-  font-size: 0.9rem;
+  font-size: var(--fs-s);
   font-weight: 600;
   letter-spacing: -0.025em;
   text-decoration: none;
@@ -204,7 +214,7 @@ section[id],
   background: color-mix(in oklch, var(--color-surface) 76%, transparent);
   color: var(--color-ink);
   padding: 0.55rem 1rem;
-  font-size: 0.77rem;
+  font-size: var(--fs-label);
   font-weight: 580;
   text-decoration: none;
   transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
@@ -253,7 +263,7 @@ section[id],
 .site-menu-brand {
   grid-column: 2;
   color: white;
-  font-size: 0.88rem;
+  font-size: var(--fs-s);
 }
 
 .site-menu-brand b,
@@ -280,8 +290,8 @@ section[id],
   margin-bottom: 0.65rem;
   color: color-mix(in oklch, white 68%, transparent);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -306,9 +316,9 @@ section[id],
 .site-menu-link-index {
   color: color-mix(in oklch, white 54%, transparent);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: var(--fs-label);
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--track-label);
 }
 
 .site-menu-footer {
@@ -320,7 +330,7 @@ section[id],
   align-items: flex-start;
   gap: 0.5rem;
   color: color-mix(in oklch, white 66%, transparent);
-  font-size: 0.85rem;
+  font-size: var(--fs-s);
 }
 
 .site-menu-contact {
@@ -328,7 +338,7 @@ section[id],
   align-items: center;
   gap: 0.55rem;
   color: white;
-  font-size: 1.15rem;
+  font-size: var(--fs-l);
   font-weight: 620;
   text-decoration: none;
   transition: color 180ms ease;
@@ -359,12 +369,12 @@ section[id],
 
   .site-nav-contact {
     padding-inline: 0.65rem;
-    font-size: 0.7rem;
+    font-size: var(--fs-label);
   }
 
   .site-nav-brand {
     gap: 0.35rem;
-    font-size: 0.78rem;
+    font-size: var(--fs-label);
   }
 
   .site-nav-brand .brand-logo-mark {
@@ -453,8 +463,8 @@ section[id],
   padding: 1rem 1.25rem;
   color: var(--color-faint);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -538,9 +548,9 @@ section[id],
   color: var(--product-accent);
   padding: 0.65rem 1rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -594,8 +604,8 @@ section[id],
   margin-top: 0.45rem;
   color: var(--color-faint);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -623,13 +633,13 @@ section[id],
 
 .product-blueprint-flow strong {
   color: var(--color-ink);
-  font-size: 0.98rem;
+  font-size: var(--fs-m);
 }
 
 .product-blueprint-flow p {
   margin-top: 0.25rem;
   color: var(--color-muted);
-  font-size: 0.86rem;
+  font-size: var(--fs-s);
   line-height: 1.55;
 }
 
@@ -641,7 +651,7 @@ section[id],
   .product-blueprint-node {
     min-width: 6rem;
     padding-inline: 0.75rem;
-    font-size: 0.62rem;
+    font-size: var(--fs-label);
   }
 
   .product-blueprint-stats {
@@ -726,7 +736,7 @@ section[id],
 .mission-stars::before {
   background-image:
     radial-gradient(circle, oklch(1 0 0 / 0.7) 0 1px, transparent 1.7px),
-    radial-gradient(circle, oklch(0.75 0.14 195 / 0.34) 0 1px, transparent 1.7px);
+    radial-gradient(circle, oklch(0.75 0.14 27 / 0.34) 0 1px, transparent 1.7px);
   background-position: 40px 20px, 140px 90px;
   background-size: 300px 300px, 420px 420px;
   animation: star-drift 54s linear infinite reverse;
@@ -735,7 +745,7 @@ section[id],
 .mission-stars::after {
   background-image:
     radial-gradient(circle, oklch(1 0 0 / 0.48) 0 1px, transparent 1.5px),
-    radial-gradient(circle, oklch(0.55 0.15 75 / 0.30) 0 1px, transparent 1.7px);
+    radial-gradient(circle, oklch(0.55 0.15 27 / 0.30) 0 1px, transparent 1.7px);
   background-position: 90px 160px, 190px 30px;
   background-size: 520px 520px, 620px 620px;
 }
@@ -838,13 +848,13 @@ section[id],
 :root[data-theme="light"] .mission-stars::before {
   background-image:
     radial-gradient(circle, oklch(0.22 0.012 145 / 0.34) 0 1px, transparent 1.7px),
-    radial-gradient(circle, oklch(0.6 0.12 195 / 0.22) 0 1px, transparent 1.7px);
+    radial-gradient(circle, oklch(0.6 0.12 27 / 0.22) 0 1px, transparent 1.7px);
 }
 
 :root[data-theme="light"] .mission-stars::after {
   background-image:
     radial-gradient(circle, oklch(0.18 0.012 145 / 0.22) 0 1px, transparent 1.5px),
-    radial-gradient(circle, oklch(0.78 0.14 95 / 0.24) 0 1px, transparent 1.7px);
+    radial-gradient(circle, oklch(0.78 0.14 27 / 0.24) 0 1px, transparent 1.7px);
 }
 
 :root[data-theme="light"] .mission-headline {
@@ -931,7 +941,7 @@ section[id],
   overflow: hidden;
   background:
     radial-gradient(circle at 14% 0%, oklch(0.62 0.235 27 / 0.07), transparent 28rem),
-    radial-gradient(circle at 86% 18%, oklch(0.75 0.14 195 / 0.06), transparent 30rem),
+    radial-gradient(circle at 86% 18%, oklch(0.75 0.14 27 / 0.06), transparent 30rem),
     var(--color-canvas);
 }
 
@@ -972,8 +982,8 @@ section[id],
 .products-mission-copy span {
   color: var(--color-primary);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -989,7 +999,7 @@ section[id],
 .products-mission-copy p {
   max-width: 40rem;
   color: var(--color-muted);
-  font-size: 1.05rem;
+  font-size: var(--fs-m);
   line-height: 1.7;
 }
 
@@ -1125,7 +1135,7 @@ section[id],
 .mission-orbit-node strong {
   margin-top: 0.35rem;
   color: var(--color-ink);
-  font-size: 0.95rem;
+  font-size: var(--fs-m);
   font-weight: 720;
   letter-spacing: 0;
 }
@@ -1133,8 +1143,8 @@ section[id],
 .mission-orbit-node span:last-child {
   color: var(--color-faint);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -1197,8 +1207,8 @@ section[id],
 
 .product-story-alita {
   background:
-    radial-gradient(circle at 28% 24%, oklch(0.75 0.14 195 / 0.2), transparent 18rem),
-    radial-gradient(circle at 80% 76%, oklch(0.72 0.16 145 / 0.12), transparent 22rem),
+    radial-gradient(circle at 28% 24%, oklch(0.75 0.14 27 / 0.2), transparent 18rem),
+    radial-gradient(circle at 80% 76%, oklch(0.72 0.16 27 / 0.12), transparent 22rem),
     oklch(0.025 0.008 210);
 }
 
@@ -1346,8 +1356,8 @@ section[id],
   gap: 0.55rem;
   color: var(--product-accent);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -1400,7 +1410,7 @@ section[id],
   max-width: 34rem;
   margin-top: 1.1rem;
   color: oklch(0.82 0.012 115);
-  font-size: clamp(0.98rem, 1.2vw, 1.16rem);
+  font-size: var(--fs-l);
   font-weight: 500;
   line-height: 1.65;
 }
@@ -1418,7 +1428,7 @@ section[id],
   background: oklch(0.04 0.006 115 / 0.64);
   color: oklch(0.88 0.01 115);
   padding: 0.5rem 0.72rem;
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   font-weight: 560;
   line-height: 1;
   backdrop-filter: blur(0.5rem);
@@ -1431,8 +1441,8 @@ section[id],
   background:
     linear-gradient(to right, oklch(0.5 0.04 220 / 0.055) 1px, transparent 1px),
     linear-gradient(to bottom, oklch(0.5 0.04 220 / 0.045) 1px, transparent 1px),
-    radial-gradient(circle at 72% 16%, oklch(0.72 0.13 220 / 0.18), transparent 20rem),
-    radial-gradient(circle at 88% 76%, oklch(0.58 0.14 150 / 0.16), transparent 22rem),
+    radial-gradient(circle at 72% 16%, oklch(0.72 0.13 27 / 0.18), transparent 20rem),
+    radial-gradient(circle at 88% 76%, oklch(0.58 0.14 27 / 0.16), transparent 22rem),
     linear-gradient(135deg, oklch(0.995 0.002 160), oklch(0.955 0.018 220));
   background-size: 74px 74px, 74px 74px, auto, auto, auto;
 }
@@ -1498,7 +1508,7 @@ section[id],
     radial-gradient(circle at 76% 0%, color-mix(in oklch, var(--product-accent) 18%, transparent), transparent 48%),
     oklch(1 0 0 / 0.82);
   box-shadow:
-    0 1.25rem 3.5rem oklch(0.42 0.06 220 / 0.14),
+    0 1.25rem 3.5rem oklch(0.42 0.06 27 / 0.14),
     inset 0 1px 0 oklch(1 0 0 / 0.9);
   transform: rotate(1.2deg);
   opacity: 0.94;
@@ -1512,8 +1522,8 @@ section[id],
   border-bottom: 1px solid color-mix(in oklch, var(--product-accent) 18%, var(--color-border));
   color: color-mix(in oklch, var(--color-muted) 82%, var(--product-accent));
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   padding: 0.9rem 1rem;
   text-transform: uppercase;
 }
@@ -1531,13 +1541,13 @@ section[id],
   background: oklch(1 0 0 / 0.62);
   color: var(--color-muted);
   padding: 0.85rem;
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
 }
 
 .dashboard-metrics strong {
   display: block;
   color: var(--color-ink);
-  font-size: 1.5rem;
+  font-size: var(--fs-xl);
   line-height: 1;
 }
 
@@ -1590,7 +1600,7 @@ section[id],
   background:
     radial-gradient(circle at 80% 0%, color-mix(in oklch, var(--product-accent) 16%, transparent), transparent 54%),
     oklch(1 0 0 / 0.78);
-  box-shadow: 0 1.25rem 3.5rem oklch(0.42 0.06 220 / 0.12);
+  box-shadow: 0 1.25rem 3.5rem oklch(0.42 0.06 27 / 0.12);
   transform: rotate(-2deg);
   backdrop-filter: blur(0.75rem);
 }
@@ -1603,7 +1613,7 @@ section[id],
   padding: 1rem 1.1rem;
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: var(--fs-label);
 }
 
 .product-console-dots {
@@ -1633,7 +1643,7 @@ section[id],
   padding: 1rem 1.1rem;
   color: var(--color-ink);
   font-family: var(--font-mono);
-  font-size: clamp(0.82rem, 1vw, 1rem);
+  font-size: var(--fs-m);
 }
 
 .product-console li:last-child {
@@ -1641,8 +1651,8 @@ section[id],
 }
 
 .product-console strong {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
 }
 
 .product-live-scene {
@@ -1788,15 +1798,15 @@ section[id],
   border-bottom: 1px solid color-mix(in oklch, var(--product-accent) 14%, var(--color-border));
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   padding: 0.9rem 1rem;
   text-transform: uppercase;
 }
 
 .live-panel-top strong {
   color: var(--product-accent);
-  font-size: 0.68rem;
+  font-size: var(--fs-label);
 }
 
 .live-code-layout {
@@ -1865,8 +1875,8 @@ section[id],
   display: block;
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -1874,7 +1884,7 @@ section[id],
   display: block;
   margin-top: 0.45rem;
   color: var(--color-ink);
-  font-size: 1rem;
+  font-size: var(--fs-m);
 }
 
 .live-card-connectors {
@@ -1983,7 +1993,7 @@ section[id],
   width: 38%;
   height: 0.82rem;
   margin-top: 1.25rem;
-  background: color-mix(in oklch, var(--product-accent) 36%, oklch(0.95 0.06 85));
+  background: color-mix(in oklch, var(--product-accent) 36%, oklch(0.95 0.06 27));
   animation: live-line 3.6s ease-in-out infinite;
 }
 
@@ -2178,8 +2188,8 @@ section[id],
   display: block;
   color: color-mix(in oklch, var(--color-muted) 82%, var(--product-accent));
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -2189,7 +2199,7 @@ section[id],
   display: block;
   margin-top: 0.5rem;
   color: var(--color-ink);
-  font-size: 1rem;
+  font-size: var(--fs-m);
   line-height: 1.15;
 }
 
@@ -2218,8 +2228,8 @@ section[id],
 .motion-agent-core span {
   color: var(--product-accent);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
 }
 
 .motion-link {
@@ -2349,7 +2359,7 @@ section[id],
 .matter-page em {
   width: 42%;
   height: 0.72rem;
-  background: color-mix(in oklch, var(--product-accent) 42%, oklch(0.92 0.07 85));
+  background: color-mix(in oklch, var(--product-accent) 42%, oklch(0.92 0.07 27));
   animation: live-line 3.8s ease-in-out infinite;
 }
 
@@ -2497,8 +2507,8 @@ section[id],
   display: block;
   color: color-mix(in oklch, var(--color-muted) 82%, var(--product-accent));
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -2507,7 +2517,7 @@ section[id],
   display: block;
   margin-top: 0.55rem;
   color: var(--color-ink);
-  font-size: 1rem;
+  font-size: var(--fs-m);
   line-height: 1.2;
 }
 
@@ -2599,7 +2609,7 @@ section[id],
   border-radius: 999px;
   padding: 0.85rem 1.1rem;
   color: var(--color-ink);
-  font-size: 0.92rem;
+  font-size: var(--fs-s);
   font-weight: 700;
   text-align: center;
   transform: translateX(-50%);
@@ -2701,7 +2711,7 @@ section[id],
   }
 
   .products-mission-copy p {
-    font-size: 0.98rem;
+    font-size: var(--fs-m);
   }
 
   .mission-orbit-map {
@@ -2716,11 +2726,11 @@ section[id],
   }
 
   .mission-orbit-node strong {
-    font-size: 0.82rem;
+    font-size: var(--fs-s);
   }
 
   .mission-orbit-node span:last-child {
-    font-size: 0.58rem;
+    font-size: var(--fs-label);
   }
 
   .mission-orbit-icon {
@@ -2850,7 +2860,7 @@ section[id],
   .motion-node strong,
   .motion-context-card strong,
   .matter-card strong {
-    font-size: 0.85rem;
+    font-size: var(--fs-s);
   }
 
   .motion-context-card {
@@ -2910,7 +2920,7 @@ section[id],
 
   .outcome-stage strong,
   .outcome-agent-card strong {
-    font-size: 0.82rem;
+    font-size: var(--fs-s);
   }
 
   .outcome-agent-card {
@@ -2935,7 +2945,7 @@ section[id],
 
   .outcome-result-strip {
     width: 90%;
-    font-size: 0.78rem;
+    font-size: var(--fs-label);
   }
 }
 
@@ -2952,7 +2962,7 @@ section[id],
 
 :root[data-theme="light"] .products-orbit-section {
   background:
-    radial-gradient(circle at 8% 0%, oklch(0.93 0.08 95 / 0.30), transparent 24rem),
+    radial-gradient(circle at 8% 0%, oklch(0.93 0.08 27 / 0.30), transparent 24rem),
     radial-gradient(circle at 92% 12%, oklch(0.585 0.230 27 / 0.08), transparent 30rem),
     var(--color-canvas);
 }
@@ -3055,8 +3065,8 @@ section[id],
   background:
     linear-gradient(to right, oklch(0.5 0.04 220 / 0.055) 1px, transparent 1px),
     linear-gradient(to bottom, oklch(0.5 0.04 220 / 0.045) 1px, transparent 1px),
-    radial-gradient(circle at 72% 16%, oklch(0.72 0.13 220 / 0.18), transparent 20rem),
-    radial-gradient(circle at 88% 76%, oklch(0.58 0.14 150 / 0.16), transparent 22rem),
+    radial-gradient(circle at 72% 16%, oklch(0.72 0.13 27 / 0.18), transparent 20rem),
+    radial-gradient(circle at 88% 76%, oklch(0.58 0.14 27 / 0.16), transparent 22rem),
     linear-gradient(135deg, oklch(0.995 0.002 160), oklch(0.955 0.018 220));
 }
 
@@ -3064,7 +3074,7 @@ section[id],
   background:
     radial-gradient(circle at 80% 0%, color-mix(in oklch, var(--product-accent) 16%, transparent), transparent 54%),
     oklch(1 0 0 / 0.78);
-  box-shadow: 0 1.25rem 3.5rem oklch(0.42 0.06 220 / 0.12);
+  box-shadow: 0 1.25rem 3.5rem oklch(0.42 0.06 27 / 0.12);
 }
 
 :root[data-theme="light"] .product-console-top {
@@ -3327,7 +3337,7 @@ select:focus-visible {
 }
 
 .products-scroll-intro .products-mission-copy p {
-  font-size: 1rem;
+  font-size: var(--fs-m);
 }
 
 .products-scroll-deck {
@@ -3369,8 +3379,8 @@ select:focus-visible {
 .products-scroll-detail-label {
   color: var(--color-primary);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -3406,7 +3416,7 @@ select:focus-visible {
 .products-scroll-divider {
   color: var(--color-faint);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   transition: color 300ms ease;
 }
 
@@ -3428,8 +3438,8 @@ select:focus-visible {
   margin-top: clamp(1.6rem, 5vh, 3.5rem);
   color: var(--color-faint);
   font-family: var(--font-mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.1em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -3533,7 +3543,7 @@ select:focus-visible {
 
 .products-visual-brand {
   color: var(--color-ink);
-  font-size: 0.85rem;
+  font-size: var(--fs-s);
   font-weight: 650;
 }
 
@@ -3545,8 +3555,8 @@ select:focus-visible {
 .products-visual-caption {
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.05em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -3584,8 +3594,8 @@ select:focus-visible {
   gap: 0.5rem;
   color: var(--color-faint);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
 }
 
 .products-visual-orbit-label span {
@@ -3606,8 +3616,8 @@ select:focus-visible {
   gap: 0.55rem;
   color: var(--color-faint);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
 }
 
 .products-scroll-counter span {
@@ -3650,7 +3660,7 @@ select:focus-visible {
   max-width: 31rem;
   margin-top: 0.9rem;
   color: var(--color-muted);
-  font-size: 0.95rem;
+  font-size: var(--fs-m);
   line-height: 1.7;
 }
 
@@ -3659,8 +3669,8 @@ select:focus-visible {
   margin-top: 1.2rem;
   color: var(--color-faint);
   font-family: var(--font-mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.035em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   line-height: 1.8;
 }
 
@@ -3687,11 +3697,11 @@ select:focus-visible {
   }
 
   .products-scroll-hint {
-    font-size: 0.55rem;
+    font-size: var(--fs-label);
   }
 
   .products-scroll-description {
-    font-size: 0.87rem;
+    font-size: var(--fs-s);
   }
 }
 
@@ -3724,7 +3734,7 @@ select:focus-visible {
 
   .products-scroll-eyebrow {
     grid-column: 1 / -1;
-    font-size: 0.58rem;
+    font-size: var(--fs-label);
   }
 
   .products-scroll-nav ol {
@@ -3748,17 +3758,17 @@ select:focus-visible {
   }
 
   .products-scroll-number {
-    font-size: 0.58rem;
+    font-size: var(--fs-label);
   }
 
   .products-scroll-name {
-    font-size: clamp(0.8rem, 3vw, 1rem);
+    font-size: var(--fs-m);
   }
 
   .products-scroll-hint {
     justify-self: end;
     margin-top: 0;
-    font-size: 0.48rem;
+    font-size: var(--fs-label);
   }
 
   .products-scroll-hint-line {
@@ -3793,18 +3803,18 @@ select:focus-visible {
   }
 
   .products-visual-brand {
-    font-size: 0.72rem;
+    font-size: var(--fs-label);
   }
 
   .products-visual-live,
   .products-visual-caption {
-    font-size: 0.5rem;
+    font-size: var(--fs-label);
   }
 
   .products-visual-orbit-label {
     right: 3%;
     bottom: 0;
-    font-size: 0.48rem;
+    font-size: var(--fs-label);
   }
 
   .products-scroll-detail {
@@ -3820,7 +3830,7 @@ select:focus-visible {
 
   .products-scroll-detail-label {
     margin-top: 0;
-    font-size: 0.58rem;
+    font-size: var(--fs-label);
   }
 
   .products-scroll-detail h3 {
@@ -3829,18 +3839,18 @@ select:focus-visible {
 
   .products-scroll-line {
     margin-top: 0.55rem;
-    font-size: 1rem;
+    font-size: var(--fs-m);
   }
 
   .products-scroll-description {
     margin-top: 0.45rem;
-    font-size: 0.79rem;
+    font-size: var(--fs-label);
     line-height: 1.5;
   }
 
   .products-scroll-signal {
     margin-top: 0.5rem;
-    font-size: 0.54rem;
+    font-size: var(--fs-label);
     line-height: 1.5;
   }
 
@@ -3860,11 +3870,11 @@ select:focus-visible {
 
   .products-scroll-hint {
     gap: 0.35rem;
-    letter-spacing: 0.04em;
+    letter-spacing: var(--track-label);
   }
 
   .products-scroll-description {
-    font-size: 0.74rem;
+    font-size: var(--fs-label);
   }
 }
 
@@ -3925,7 +3935,7 @@ select:focus-visible {
 .hero-overlay-content .mission-subcopy {
   max-width: 36rem;
   margin-top: clamp(1.35rem, 2vw, 2rem);
-  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  font-size: var(--fs-xl);
   line-height: 1.65;
   text-align: left;
   text-wrap: pretty;
@@ -3959,7 +3969,7 @@ select:focus-visible {
 
   .hero-overlay-content .mission-subcopy {
     max-width: 30rem;
-    font-size: clamp(1rem, 4.5vw, 1.2rem);
+    font-size: var(--fs-l);
   }
 
   .hero-overlay-content .hero-actions {
@@ -4000,8 +4010,8 @@ select:focus-visible {
   gap: 0.75rem;
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.67rem;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -4044,7 +4054,7 @@ select:focus-visible {
 .point-of-view-intro-copy p {
   max-width: 23rem;
   color: var(--color-muted);
-  font-size: clamp(1rem, 1.25vw, 1.18rem);
+  font-size: var(--fs-l);
   line-height: 1.7;
 }
 
@@ -4055,7 +4065,7 @@ select:focus-visible {
   border-bottom: 1px solid color-mix(in oklch, var(--color-primary) 42%, var(--color-border));
   color: var(--color-ink);
   padding-bottom: 0.45rem;
-  font-size: 0.84rem;
+  font-size: var(--fs-s);
   font-weight: 620;
   text-decoration: none;
   transition: color 180ms ease, gap 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
@@ -4129,8 +4139,8 @@ select:focus-visible {
   gap: 0.55rem;
   color: var(--color-faint);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -4167,7 +4177,7 @@ select:focus-visible {
   max-width: 25rem;
   margin-top: 0.8rem;
   color: var(--color-muted);
-  font-size: 0.93rem;
+  font-size: var(--fs-s);
   line-height: 1.65;
 }
 
@@ -4185,7 +4195,7 @@ select:focus-visible {
   border-radius: 999px;
   color: var(--color-faint);
   padding: 0.38rem 0.62rem;
-  font-size: 0.67rem;
+  font-size: var(--fs-label);
   line-height: 1;
 }
 
@@ -4226,8 +4236,8 @@ select:focus-visible {
 .point-of-view-bridge-name {
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.1em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-align: center;
   text-transform: uppercase;
   white-space: nowrap;
@@ -4260,8 +4270,8 @@ select:focus-visible {
   justify-content: space-between;
   color: var(--color-faint);
   font-family: var(--font-mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -4273,7 +4283,7 @@ select:focus-visible {
   max-width: 20rem;
   margin-top: 1.25rem;
   color: var(--color-ink);
-  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+  font-size: var(--fs-xl);
   font-weight: 570;
   letter-spacing: -0.025em;
   line-height: 1.35;
@@ -4367,3 +4377,7 @@ select:focus-visible {
     animation: none;
   }
 }
+
+.product-cta-gradient { position: absolute; inset: 0; z-index: 0; }
+.product-cta-gradient::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 50%, rgb(0 0 0 / 70%), rgb(0 0 0 / 25%) 70%), linear-gradient(to bottom, rgb(0 0 0 / 80%), transparent 22%); pointer-events: none; }
+.alita-final-cta, .lisa-final-cta { isolation: isolate; }

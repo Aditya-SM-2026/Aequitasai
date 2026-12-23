@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Footer, Navigation } from '@components/ui';
+import AnimatedGradient from '@components/ui/animated-gradient';
 import ContactModalLink from '@components/ui/contact-modal-link';
 import ProductHeroVideo from '@components/ui/product-hero-video';
 
@@ -28,6 +29,7 @@ const reveal = (delay = 0) => ({
 
 const PremiumProductPage = ({ config }) => {
   const reduceMotion = useReducedMotion();
+  const gradientColors = config.id === 'lisa' ? ['#0d0906', '#f14d53', '#f25a5f'] : ['#09070e', '#f3686d', '#f04147'];
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -154,7 +156,12 @@ const PremiumProductPage = ({ config }) => {
         </section>
 
         <section className="premium-product-final-cta">
-          <div className="premium-product-cta-waves" aria-hidden="true"><i /><i /><i /></div>
+      <div className="product-cta-gradient" aria-hidden="true">
+        <AnimatedGradient
+          config={{ preset: 'custom', color1: gradientColors[0], color2: gradientColors[1], color3: gradientColors[2], rotation: -35, proportion: 30, scale: 0.5, speed: reduceMotion ? 0 : 18, distortion: 6, swirl: 55, swirlIterations: 8, softness: 100, offset: -200, shape: 'Edge', shapeSize: 40 }}
+          noise={{ opacity: 0.12, scale: 1 }}
+        />
+      </div>
           <motion.div {...reveal()}><p className="premium-product-eyebrow">{config.ctaEyebrow}</p><h2>{config.ctaHeading}</h2><p>{config.ctaDescription}</p><div className="premium-product-actions"><ContactModalLink className="premium-product-primary-action">{config.ctaPrimary} <span>↗</span></ContactModalLink><ContactModalLink className="premium-product-secondary-action">Talk to Our Team</ContactModalLink></div></motion.div>
         </section>
       </main>

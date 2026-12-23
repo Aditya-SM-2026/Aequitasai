@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Footer, Navigation } from '@components/ui';
+import AnimatedGradient from '@components/ui/animated-gradient';
 import ContactModalLink from '@components/ui/contact-modal-link';
 import ProductHeroVideo from '@components/ui/product-hero-video';
 
@@ -413,9 +414,32 @@ const OutcomesSection = () => (
   </section>
 );
 
-const UtiliQCTA = () => (
+const UtiliQCTA = () => {
+  const reduceMotion = useReducedMotion();
+  return (
   <section className="utiliq-final-cta">
-    <div className="utiliq-cta-waves" aria-hidden="true"><i /><i /><i /></div>
+    <div className="utiliq-cta-gradient" aria-hidden="true">
+      <AnimatedGradient
+        config={{
+          preset: 'custom',
+          color1: '#0e0909',
+          color2: '#ec131a',
+          color3: '#d71118',
+          rotation: -35,
+          proportion: 30,
+          scale: 0.5,
+          speed: reduceMotion ? 0 : 18,
+          distortion: 6,
+          swirl: 55,
+          swirlIterations: 8,
+          softness: 100,
+          offset: -200,
+          shape: 'Edge',
+          shapeSize: 40,
+        }}
+        noise={{ opacity: 0.12, scale: 1 }}
+      />
+    </div>
     <motion.div className="utiliq-final-cta-copy" {...reveal(0)}>
       <p className="utiliq-eyebrow">Move Engineering Forward</p>
       <h2>Build a Smarter<br />Engineering Workflow<br />with UtiliQ.</h2>
@@ -426,7 +450,8 @@ const UtiliQCTA = () => (
       </div>
     </motion.div>
   </section>
-);
+  );
+};
 
 const UtiliQPage = () => {
   useLayoutEffect(() => {

@@ -149,6 +149,7 @@ const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const navRef = useRef(null);
+  const menuRef = useRef(null);
   const dropdownCloseTimer = useRef(null);
   const location = useLocation();
   const isHome = location.pathname === getRouteByName('home');
@@ -221,7 +222,27 @@ const Navigation = () => {
 
   useEffect(() => {
     if (!menuOpen) return undefined;
-    const onKey = (event) => event.key === 'Escape' && setMenuOpen(false);
+    const opener = document.activeElement;
+    const app = document.getElementById('app');
+    const getFocusable = () => [...(menuRef.current?.querySelectorAll('a[href], button:not([disabled])') ?? [])];
+    const onKey = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+      if (event.key !== 'Tab') return;
+      const items = getFocusable();
+      const first = items[0];
+      const last = items[items.length - 1];
+      const inside = menuRef.current?.contains(document.activeElement);
+      if (event.shiftKey && (!inside || document.activeElement === first)) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && (!inside || document.activeElement === last)) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+    // Everything behind the overlay is unreachable while it is open.
+    app?.setAttribute('inert', '');
+    getFocusable()[0]?.focus();
     const previousBodyOverflow = document.body.style.overflow;
     const previousHtmlOverflow = document.documentElement.style.overflow;
 
@@ -232,6 +253,8 @@ const Navigation = () => {
 
     return () => {
       window.removeEventListener('keydown', onKey);
+      app?.removeAttribute('inert');
+      opener?.focus?.({ preventScroll: true });
       window.__lenis?.start?.();
       document.body.style.overflow = previousBodyOverflow;
       document.documentElement.style.overflow = previousHtmlOverflow;
@@ -247,6 +270,7 @@ const Navigation = () => {
     <AnimatePresence>
       {menuOpen && (
         <motion.div
+          ref={menuRef}
           className="site-menu-overlay fixed inset-0 z-[300]"
           id="site-menu"
           role="dialog"
@@ -263,7 +287,7 @@ const Navigation = () => {
                 <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
               </svg>
             </button>
-            <Link to={getRouteByName('home')} onClick={closeMenu} className="site-menu-brand" aria-label="Acquitas AI home">
+            <Link to={getRouteByName('home')} onClick={closeMenu} className="site-menu-brand" aria-label="Aequitas AI home">
               <LogoMark variant="aequitas" size={23} />
               <span>AEQUITAS AI</span>
             </Link>
@@ -291,9 +315,6 @@ const Navigation = () => {
                 ))}
               </div>
             </div>
-            <Link to="/#clients" onClick={closeMenu} className="site-menu-link">
-              <span>Clients</span><span aria-hidden="true">↗</span>
-            </Link>
             <Link to={getRouteByName('pricing')} onClick={closeMenu} className="site-menu-link">
               <span>How We Work</span><span aria-hidden="true">↗</span>
             </Link>
@@ -340,16 +361,12 @@ const Navigation = () => {
             aria-expanded={menuOpen}
             aria-controls="site-menu"
           >
-            <img
-              className="site-menu-icon"
-              src="/menu-alt-01-svgrepo-com.svg"
-              alt=""
-              aria-hidden="true"
-            />
-            {/* <span>Menu</span> */}
+            <svg className="site-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h10" />
+            </svg>
           </button>
 
-          <Link to={getRouteByName('home')} className="site-nav-brand" aria-label="Acquitas AI home">
+          <Link to={getRouteByName('home')} className="site-nav-brand" aria-label="Aequitas AI home">
             <LogoMark variant="aequitas" size={25} />
             <span>AEQUITAS <b>AI</b></span>
           </Link>
@@ -366,7 +383,6 @@ const Navigation = () => {
               onPointerLeave={closeDropdownAfterPointerLeave}
               onClose={closeDropdown}
             />
-            <Link className="site-nav-link" to="/#clients">Clients</Link>
             <Link className="site-nav-link" to={getRouteByName('pricing')}>How We Work</Link>
             <NavDropdown
               id="company"

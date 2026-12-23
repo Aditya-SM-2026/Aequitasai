@@ -2,19 +2,19 @@
 :is(.site-pricing-page, .site-product-page, .site-contact-page, .site-notes-page, .site-note-empty-page, .site-auth-page) {
   --color-canvas: #070707;
   --color-surface: #070707;
-  --color-surface-2: #0a0f18;
+  --color-surface-2: #140e0e;
   --color-border: #1c1c1b;
   --color-ink: #ecebe6;
   --color-muted: #c6c5c0;
-  --color-faint: #a6b0be;
-  --color-primary: #bcd8ff;
+  --color-faint: #b8acac;
+  --color-primary: #e9d2d2;
   --color-primary-ink: #070707;
-  --color-primary-dim: #26313f;
-  --color-accent: #bcd8ff;
+  --color-primary-dim: #392c2c;
+  --color-accent: #e9d2d2;
   --color-accent-ink: #070707;
-  --color-utiliq: #bcd8ff;
-  --color-alita: #bcd8ff;
-  --color-lisa: #bcd8ff;
+  --color-utiliq: #e9d2d2;
+  --color-alita: #e9d2d2;
+  --color-lisa: #e9d2d2;
   --grid-line: #1c1c1b;
   --font-sans: "Hanken Grotesk", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -22,7 +22,7 @@
   background: #070707;
   color: #ecebe6;
   font-family: "Hanken Grotesk", Arial, sans-serif;
-  font-size: 17px;
+  font-size: var(--fs-l);
   line-height: 1.5;
 }
 
@@ -48,7 +48,7 @@
   margin-right: auto;
   color: #ecebe6;
   font-family: "Hanken Grotesk", Arial, sans-serif;
-  font-size: 1rem;
+  font-size: var(--fs-m);
   font-weight: 500;
   letter-spacing: -0.02em;
 }
@@ -73,9 +73,9 @@
   padding: 0;
   color: #ecebe6;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: var(--fs-label);
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -104,8 +104,8 @@
   border-radius: 0;
   color: #ecebe6;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -126,15 +126,15 @@
 
 :is(.site-pricing-page, .site-product-page, .site-contact-page, .site-notes-page, .site-note-empty-page, .site-auth-page) :is(.font-mono, dt, th, .product-blueprint-top, .product-blueprint-stats span, .product-blueprint-flow > div > span) {
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: var(--fs-label);
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--track-label);
   font-variant-numeric: tabular-nums;
 }
 
 .pricing-hero-section {
   min-height: min(50rem, 100svh);
-  background: #0a0f18;
+  background: #140e0e;
 }
 
 .pricing-hero-background-video {
@@ -143,7 +143,7 @@
 }
 
 .pricing-hero-overlay {
-  background: linear-gradient(180deg, rgb(10 15 24 / 22%), rgb(7 7 7 / 25%) 56%, #070707 100%);
+  background: linear-gradient(180deg, rgb(20 14 14 / 22%), rgb(7 7 7 / 25%) 56%, #070707 100%);
 }
 
 .pricing-hero-content {
@@ -166,7 +166,7 @@
 .pricing-hero-content p,
 .site-product-page .product-page-hero p {
   max-width: 40ch;
-  font-size: 17px;
+  font-size: var(--fs-l);
   line-height: 1.5;
 }
 
@@ -198,7 +198,7 @@
   min-height: 44px;
   border-radius: 999px;
   font-family: "Hanken Grotesk", Arial, sans-serif;
-  font-size: 16px;
+  font-size: var(--fs-m);
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -315,7 +315,7 @@
 }
 
 .pricing-proof-section .product-proof-link:hover {
-  color: #bcd8ff;
+  color: #e9d2d2;
 }
 
 .pricing-next-step > .mx-auto > div {
@@ -351,7 +351,7 @@
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(circle at 76% 18%, rgb(188 216 255 / 5%), transparent 32rem),
+    radial-gradient(circle at 76% 18%, rgb(233 210 210 / 5%), transparent 32rem),
     #070707;
 }
 
@@ -420,27 +420,27 @@
 }
 
 .site-pricing-page .pricing-comparison-section thead th {
-  color: #a6b0be;
+  color: #b8acac;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
 .site-pricing-page .pricing-comparison-section tbody th {
   color: #ecebe6;
-  font-size: 15px;
+  font-size: var(--fs-m);
 }
 
 .site-pricing-page .pricing-comparison-section tbody td {
   color: #a9aaa6;
-  font-size: 15px;
+  font-size: var(--fs-m);
 }
 
 .site-pricing-page .pricing-comparison-section tbody td:last-child,
 .site-pricing-page .pricing-comparison-section thead th:last-child {
   color: #ecebe6;
-  background: rgb(188 216 255 / 3%);
+  background: rgb(233 210 210 / 3%);
 }
 
 .site-pricing-page .pricing-proof-section > .mx-auto > div:last-child {
@@ -468,12 +468,12 @@
 
 .site-pricing-page .pricing-proof-section article:hover {
   transform: none;
-  background: rgb(188 216 255 / 2%);
+  background: rgb(233 210 210 / 2%);
 }
 
 .site-pricing-page .pricing-next-step {
   background:
-    radial-gradient(circle at 82% 45%, rgb(188 216 255 / 7%), transparent 32rem),
+    radial-gradient(circle at 82% 45%, rgb(233 210 210 / 7%), transparent 32rem),
     #070707;
 }
 
@@ -529,12 +529,12 @@
   min-height: 100svh;
   align-content: center;
   padding-block: 7rem 5rem;
-  background: #0a0f18;
+  background: #140e0e;
 }
 
 .site-product-page .product-page-hero.has-alita-film {
   isolation: isolate;
-  background: #0a0f18;
+  background: #140e0e;
 }
 
 .site-product-page .alita-hero-video,
@@ -608,7 +608,7 @@
 }
 
 .site-product-page .product-blueprint::before {
-  background: radial-gradient(circle, rgb(188 216 255 / 8%), transparent 60%);
+  background: radial-gradient(circle, rgb(233 210 210 / 8%), transparent 60%);
 }
 
 .site-product-page .product-blueprint-ring {
@@ -649,7 +649,7 @@
 
 .site-product-page .product-blueprint-stats span,
 .site-product-page .product-blueprint-flow p {
-  color: #a6b0be;
+  color: #b8acac;
 }
 
 .site-product-page section .grid.gap-px,
@@ -737,7 +737,7 @@
   min-height: calc(100svh - 4.5rem);
   display: flex;
   align-items: center;
-  background: #0a0f18;
+  background: #140e0e;
   text-align: left;
 }
 
@@ -762,7 +762,7 @@
 .site-note-empty-page .note-empty-state p {
   max-width: 40ch;
   margin-top: 24px;
-  font-size: 17px;
+  font-size: var(--fs-l);
   line-height: 1.5;
 }
 
@@ -812,28 +812,7 @@
   color: #f5f0ec;
 }
 
-.site-footer::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 100% 86%, rgb(142 12 20 / 27%), transparent 34rem),
-    repeating-radial-gradient(
-      ellipse at -4% -22%,
-      transparent 0 18rem,
-      rgb(255 43 51 / 54%) 18.06rem 18.12rem,
-      transparent 18.2rem 21rem
-    ),
-    repeating-radial-gradient(
-      ellipse at 105% 110%,
-      transparent 0 20rem,
-      rgb(255 43 51 / 46%) 20.06rem 20.12rem,
-      transparent 20.2rem 23rem
-    ),
-    linear-gradient(120deg, #090707, #080707 65%, #0c0708);
-  content: "";
-  pointer-events: none;
-}
+
 
 .site-footer > div {
   position: relative;
@@ -871,7 +850,7 @@
   margin-top: 1rem;
   color: #e5dfdc;
   font-family: "Hanken Grotesk", Arial, sans-serif;
-  font-size: clamp(1rem, 1.15vw, 1.45rem);
+  font-size: var(--fs-xl);
   line-height: 1.35;
 }
 
@@ -909,9 +888,9 @@
   margin: 0;
   color: #f5f0ec;
   font-family: "Hanken Grotesk", Arial, sans-serif;
-  font-size: clamp(1rem, 1.1vw, 1.35rem);
+  font-size: var(--fs-xl);
   font-weight: 650;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -941,7 +920,7 @@
   align-items: center;
   color: #e9e3df;
   font-family: "Hanken Grotesk", Arial, sans-serif;
-  font-size: clamp(1rem, 1.12vw, 1.4rem);
+  font-size: var(--fs-xl);
   line-height: 1.35;
   text-decoration: none;
   transition: color 220ms ease, transform 220ms ease;
@@ -1003,7 +982,7 @@
 .site-footer-legal {
   color: #d7ceca;
   font-family: "Hanken Grotesk", Arial, sans-serif;
-  font-size: clamp(0.82rem, 1vw, 1rem);
+  font-size: var(--fs-m);
 }
 
 .site-footer-legal {
@@ -1101,7 +1080,7 @@
 
   :is(.site-pricing-page, .site-product-page, .site-contact-page, .site-notes-page, .site-note-empty-page, .site-auth-page) .site-nav-brand {
     gap: 0.45rem;
-    font-size: 0.82rem;
+    font-size: var(--fs-s);
   }
 
   :is(.site-pricing-page, .site-product-page, .site-contact-page, .site-notes-page, .site-note-empty-page, .site-auth-page) .site-nav-action {
@@ -1117,12 +1096,12 @@
   }
 
   .site-footer-link-column h3 {
-    font-size: 0.88rem;
-    letter-spacing: 0.13em;
+    font-size: var(--fs-s);
+    letter-spacing: var(--track-label);
   }
 
   .site-footer-link-column li a {
-    font-size: 0.92rem;
+    font-size: var(--fs-s);
   }
 
   .site-footer-wordmark {
@@ -1154,30 +1133,30 @@
 
 /* Product-mounted footer themes. The shared footer stays red everywhere else. */
 .site-utiliq-page .site-footer {
-  --product-footer-accent: #00b8e8;
-  --product-footer-accent-soft: rgb(0 184 232 / 28%);
-  --product-footer-bg: #030b14;
+  --product-footer-accent: #d71118;
+  --product-footer-accent-soft: rgb(215 17 24 / 28%);
+  --product-footer-bg: #0e0909;
   background: var(--product-footer-bg);
 }
 
 .site-alita-page .site-footer {
-  --product-footer-accent: #00d878;
-  --product-footer-accent-soft: rgb(0 216 120 / 28%);
+  --product-footer-accent: #d41118;
+  --product-footer-accent-soft: rgb(212 17 24 / 28%);
   --product-footer-bg: #050b08;
   background: var(--product-footer-bg);
 }
 
 .site-premium-product.site-beacon-page .site-footer {
-  --product-footer-accent: #b832ff;
-  --product-footer-accent-soft: rgb(184 50 255 / 28%);
+  --product-footer-accent: #f04147;
+  --product-footer-accent-soft: rgb(240 65 71 / 28%);
   --product-footer-bg: #09070e;
   background: var(--product-footer-bg);
 }
 
 .site-premium-product.site-lisa-page .site-footer,
 .site-lisa-page .site-footer {
-  --product-footer-accent: #d89a57;
-  --product-footer-accent-soft: rgb(216 154 87 / 28%);
+  --product-footer-accent: #d8575b;
+  --product-footer-accent-soft: rgb(216 87 91 / 28%);
   --product-footer-bg: #090806;
   background: var(--product-footer-bg);
 }
@@ -1191,27 +1170,7 @@
   color: #f5f0ec;
 }
 
-.site-utiliq-page .site-footer::before,
-.site-alita-page .site-footer::before,
-.site-premium-product.site-beacon-page .site-footer::before,
-.site-premium-product.site-lisa-page .site-footer::before,
-.site-lisa-page .site-footer::before {
-  background:
-    radial-gradient(ellipse at 100% 86%, var(--product-footer-accent-soft), transparent 34rem),
-    repeating-radial-gradient(
-      ellipse at -4% -22%,
-      transparent 0 18rem,
-      color-mix(in srgb, var(--product-footer-accent) 54%, transparent) 18.06rem 18.12rem,
-      transparent 18.2rem 21rem
-    ),
-    repeating-radial-gradient(
-      ellipse at 105% 110%,
-      transparent 0 20rem,
-      color-mix(in srgb, var(--product-footer-accent) 46%, transparent) 20.06rem 20.12rem,
-      transparent 20.2rem 23rem
-    ),
-    linear-gradient(120deg, var(--product-footer-bg), color-mix(in srgb, var(--product-footer-bg) 92%, var(--product-footer-accent)));
-}
+
 
 .site-utiliq-page .site-footer-brand-block,
 .site-alita-page .site-footer-brand-block,
@@ -1313,9 +1272,9 @@
   gap: 0.65rem;
   margin: 0;
   color: #f5f2ef;
-  font-size: 0.94rem;
+  font-size: var(--fs-m);
   font-weight: 650;
-  letter-spacing: 0.055em;
+  letter-spacing: var(--track-label);
   white-space: nowrap;
 }
 
@@ -1355,7 +1314,7 @@
   background: transparent;
   color: rgb(244 239 235 / 78%);
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: var(--fs-m);
   font-weight: 520;
   text-decoration: none;
   padding-inline: 0.55rem;
@@ -1412,7 +1371,7 @@
   box-shadow: inset 0 0 18px rgb(255 69 69 / 7%);
   color: #fff;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   font-weight: 570;
   letter-spacing: 0;
   text-transform: none;
@@ -1499,8 +1458,8 @@
 
   :is(.site-pricing-page, .site-product-page, .site-contact-page, .site-notes-page, .site-note-empty-page, .site-auth-page) .site-nav-brand {
     gap: 0.5rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.07em;
+    font-size: var(--fs-label);
+    letter-spacing: var(--track-label);
   }
 
   :is(.site-pricing-page, .site-product-page, .site-contact-page, .site-notes-page, .site-note-empty-page, .site-auth-page) .site-nav-brand .brand-logo-mark {

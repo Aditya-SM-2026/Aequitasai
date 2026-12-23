@@ -1,0 +1,67 @@
+.contact-form-shell {
+  width: min(100% - 2.5rem, 34rem);
+  margin-inline: auto;
+}
+
+.contact-form-heading h1 {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.contact-form-heading p {
+  margin-top: 1rem;
+  color: var(--color-muted);
+}
+
+.contact-form-heading a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 2.25rem;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 45%, transparent);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.contact-form :is(input, textarea, button):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.contact-form button {
+  justify-self: start;
+  min-height: 3rem;
+  border-radius: 999px;
+  background: #c8131c;
+  color: #fff;
+  padding-inline: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-form-status {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}

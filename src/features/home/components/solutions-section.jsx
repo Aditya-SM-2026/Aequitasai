@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import solutions from '@data/solutions.json';
+import LineDiagram from '@components/ui/line-diagram';
 import ContactModalLink from '@components/ui/contact-modal-link';
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -24,16 +25,10 @@ const getVisibleSolutions = (activeIndex) => [
 const SolutionCard = ({ item }) => (
   <article className="solutions-showcase-card group overflow-hidden rounded-2xl border border-border bg-surface">
     <div className="solutions-showcase-image relative aspect-[16/8.6] overflow-hidden bg-canvas">
-      <img
-        src={item.image}
-        alt={item.imageAlt}
-        className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-        loading="lazy"
-      />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,oklch(0_0_0/0.24))]" />
+      <LineDiagram variant={item.diagram} label={item.diagramAlt} />
     </div>
     <div className="solutions-showcase-copy p-6 sm:p-8">
-      <span className="solutions-showcase-label font-mono text-xs uppercase tracking-wide text-primary">{item.label}</span>
+      <span className="solutions-showcase-label font-mono text-xs uppercase tracking-[0.1em] text-primary">{item.label}</span>
       <h3 className="mt-4 max-w-xl text-2xl font-medium tracking-tight text-ink sm:text-3xl" style={{ textWrap: 'balance' }}>
         {item.title}
       </h3>
@@ -67,7 +62,7 @@ const SolutionsSection = () => {
           whileInView="show"
           viewport={{ once: true, amount: 0.45 }}
         >
-          <span className="solutions-showcase-eyebrow font-mono text-xs uppercase tracking-wide text-faint">Where we see the work</span>
+          <span className="solutions-showcase-eyebrow font-mono text-xs uppercase tracking-[0.1em] text-faint">Where we see the work</span>
           <h2 id="solutions-heading" className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-4xl" style={{ textWrap: 'balance' }}>
             Where complex work becomes repeatable.
           </h2>

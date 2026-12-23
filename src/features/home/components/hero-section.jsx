@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import HeroVideo from '@components/ui/hero-video';
 import ContactModalLink from '@components/ui/contact-modal-link';
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -6,20 +7,11 @@ const EASE = [0.16, 1, 0.3, 1];
 const HeroSection = () => {
   return (
     <section id="home-hero" className="space-command-hero hero-video-background relative flex min-h-[calc(100svh-4rem)] overflow-hidden">
-      <video
-        className="hero-background-video"
-        src="/images/bgVideo.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-      />
+      <HeroVideo src="/images/hero.mp4" poster="/images/hero-poster.jpg" />
       <div className="hero-background-overlay" aria-hidden="true" />
 
       <div className="hero-overlay-content relative z-10 mx-auto flex w-full max-w-7xl flex-col items-start justify-center px-5 sm:px-6 lg:px-8">
-        <p className="mission-eyebrow font-mono text-xs uppercase tracking-[0.38em] animate-[fadeUp_0.7s_both]">
+        <p className="mission-eyebrow font-mono text-xs uppercase tracking-[0.1em] animate-[fadeUp_0.7s_both]">
           We build
         </p>
 

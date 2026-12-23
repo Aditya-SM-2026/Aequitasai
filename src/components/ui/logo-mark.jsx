@@ -33,6 +33,12 @@ const MARKS = {
       <path d="M17 16.5L20.5 20L27 12" opacity="0.55" />
     </>
   ),
+  beacon: (
+    <>
+      <path d="M11 5c0 8 18 8 18 15S11 27 11 35M29 5c0 8-18 8-18 15s18 7 18 15" />
+      <path d="M13 10h14M13 30h14" />
+    </>
+  ),
   lisa: (
     <>
       <path d="M20 6V33" />
@@ -97,8 +103,7 @@ const LogoMark = forwardRef(({ variant = 'aequitas', size = 24, className = '', 
         width={size}
         height={size}
         className={`brand-logo-mark ${className}`.trim()}
-        alt=""
-        aria-hidden="true"
+        alt={`${variant} logo`}
         {...props}
       />
     );

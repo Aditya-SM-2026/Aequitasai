@@ -20,7 +20,7 @@ const ClientsSection = () => {
           whileInView="show"
           viewport={{ once: true, amount: 0.45 }}
         >
-          <span className="font-mono text-xs uppercase tracking-wide text-faint">Clients</span>
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Clients</span>
           <h2 className="mt-4 text-4xl font-medium tracking-tight text-ink sm:text-6xl" style={{ textWrap: 'balance' }}>
             The teams we build for.
           </h2>
@@ -46,7 +46,7 @@ const ClientsSection = () => {
                 <ClientLogo logo={client.logo} name={client.name} className="h-20 w-32" />
                 <span className="text-center text-sm font-semibold text-ink">{client.name}</span>
                 {client.sector && (
-                  <span className="text-center font-mono text-[10px] uppercase tracking-widest text-faint">
+                  <span className="text-center font-mono text-xs uppercase tracking-[0.1em] text-faint">
                     {client.sector}
                   </span>
                 )}

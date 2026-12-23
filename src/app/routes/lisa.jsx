@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Footer, Navigation } from '@components/ui';
+import AnimatedGradient from '@components/ui/animated-gradient';
 import ContactModalLink from '@components/ui/contact-modal-link';
 import ProductHeroVideo from '@components/ui/product-hero-video';
 
@@ -227,12 +228,20 @@ const Outcomes = () => (
   </section>
 );
 
-const FinalCta = () => (
+const FinalCta = () => {
+  const reduceMotion = useReducedMotion();
+  return (
   <section className="lisa-final-cta">
-    <div className="lisa-cta-light" aria-hidden="true" />
+    <div className="product-cta-gradient" aria-hidden="true">
+      <AnimatedGradient
+        config={{ preset: 'custom', color1: '#080706', color2: '#ad4044', color3: '#d8575b', rotation: -35, proportion: 30, scale: 0.5, speed: reduceMotion ? 0 : 18, distortion: 6, swirl: 55, swirlIterations: 8, softness: 100, offset: -200, shape: 'Edge', shapeSize: 40 }}
+        noise={{ opacity: 0.12, scale: 1 }}
+      />
+    </div>
     <motion.div {...reveal()}><p className="lisa-eyebrow">A More Intelligent Legal Workflow</p><h2 className="lisa-centered-heading">Experience a More Intelligent Legal Workflow.</h2><p>Discover how LISA can support your legal work with AI-powered document intelligence and workflow assistance.</p><div className="lisa-final-actions"><a className="lisa-primary-action" href="#lisa-introducing">Explore LISA</a><ContactModalLink className="lisa-secondary-action">Contact Aequitas AI</ContactModalLink></div></motion.div>
   </section>
-);
+  );
+};
 
 const LisaPage = () => {
   useLayoutEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, []);
