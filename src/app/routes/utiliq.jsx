@@ -222,7 +222,7 @@ const KeyCapabilities = () => {
       const totalHeight = rows * cardHeight + (rows - 1) * gap;
       const start = 0.08;
       const flight = 0.34;
-      const step = flight * 0.42;
+      const step = cards.length > 1 ? (1 - start - flight) / (cards.length - 1) : 0;
 
       cards.forEach((card, index) => {
         const row = Math.floor(index / cols);

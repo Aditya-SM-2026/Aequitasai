@@ -571,12 +571,26 @@
   border-radius: 10px;
   background: rgb(19 12 12 / 94%);
   padding: 18px;
+  transition: transform 280ms ease, border-color 280ms ease, background 280ms ease, box-shadow 280ms ease;
 }
 .utiliq-workflow-number { color: #a8787a; font-family: "IBM Plex Mono", monospace; font-size: var(--fs-label); }
-.utiliq-workflow-icon { display: grid; width: 52px; height: 52px; place-items: center; margin: 22px auto 28px; border: 1px solid rgb(236 19 26 / 42%); border-radius: 50%; background: #1d1313; color: #f3686d; box-shadow: 0 0 22px rgb(236 19 26 / 14%); }
+.utiliq-workflow-icon { display: grid; width: 52px; height: 52px; place-items: center; margin: 22px auto 28px; border: 1px solid rgb(236 19 26 / 42%); border-radius: 50%; background: #1d1313; color: #f3686d; box-shadow: 0 0 22px rgb(236 19 26 / 14%); transition: transform 280ms ease, box-shadow 280ms ease, border-color 280ms ease; }
 .utiliq-workflow-icon svg { width: 25px; height: 25px; }
 .utiliq-workflow-step h3 { margin: 0 0 8px; text-align: center; font-size: var(--fs-l); }
 .utiliq-workflow-step p { margin: 0 auto; color: var(--utiliq-muted); font-size: var(--fs-s); line-height: 1.55; text-align: center; }
+@media (hover: hover) and (pointer: fine) {
+  .utiliq-workflow-step:hover {
+    transform: translateY(-4px);
+    border-color: rgb(236 19 26 / 78%);
+    background: linear-gradient(145deg, rgb(29 20 20 / 98%), rgb(14 9 9 / 98%));
+    box-shadow: inset 0 0 30px rgb(236 19 26 / 10%), 0 0 22px rgb(215 17 24 / 22%), 0 0 46px rgb(236 19 26 / 12%);
+  }
+  .utiliq-workflow-step:hover .utiliq-workflow-icon {
+    transform: scale(1.06);
+    border-color: rgb(236 19 26 / 86%);
+    box-shadow: 0 0 14px rgb(236 19 26 / 48%), 0 0 30px rgb(215 17 24 / 24%);
+  }
+}
 .utiliq-workflow-outcome {
   display: flex;
   min-height: 290px;
@@ -595,6 +609,8 @@
 .utiliq-foundation { background: linear-gradient(180deg, #0e0909, #1d1414); overflow: hidden; }
 .utiliq-foundation-layout { display: grid; grid-template-columns: 1fr 0.82fr; align-items: center; gap: 90px; }
 .utiliq-foundation-visual {
+  --foundation-motion-cycle: 8s;
+  --foundation-glow-cycle: 3.6s;
   position: relative;
   height: 520px;
   overflow: hidden;
@@ -615,6 +631,8 @@
   background:
     linear-gradient(180deg, rgb(215 17 24 / 22%), rgb(212 17 24 / 9%) 58%, rgb(215 17 24 / 16%)),
     #1d1414;
+  overflow: hidden;
+  isolation: isolate;
   transform: rotateZ(-18deg) scaleX(.03);
   transform-origin: 50% 50%;
   opacity: 0;
@@ -627,6 +645,34 @@
   transition-delay: calc(var(--foundation-layer) * 18ms);
 }
 
+.utiliq-foundation-layer::before,
+.utiliq-foundation-layer::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.utiliq-foundation-layer::before {
+  border-top: 1px solid rgb(242 95 100 / 62%);
+  border-bottom: 1px solid rgb(215 17 24 / 36%);
+  opacity: .35;
+  filter: drop-shadow(0 0 7px rgb(215 17 24 / 45%));
+  animation: utiliq-foundation-edge var(--foundation-glow-cycle) ease-in-out infinite;
+}
+
+.utiliq-foundation-layer::after {
+  left: -40%;
+  right: auto;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(215 17 24 / 16%) 22%, rgb(242 95 100 / 68%) 50%, rgb(236 19 26 / 22%) 76%, transparent);
+  filter: blur(7px);
+  opacity: 0;
+  animation: utiliq-foundation-energy var(--foundation-motion-cycle) cubic-bezier(.45, 0, .55, 1) infinite;
+  animation-delay: calc(var(--foundation-layer) * -.55s);
+  will-change: transform, opacity;
+}
+
 .utiliq-foundation-visual.is-open .utiliq-foundation-layer {
   opacity: 1;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
@@ -634,6 +680,7 @@
 }
 
 .utiliq-foundation-core {
+  isolation: isolate;
   position: absolute;
   z-index: 5;
   left: 50%;
@@ -652,9 +699,46 @@
   transition: opacity 180ms ease 180ms, transform 520ms cubic-bezier(0.16, 1, 0.3, 1) 180ms;
 }
 
+.utiliq-foundation-core::before,
+.utiliq-foundation-core::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+.utiliq-foundation-core::before {
+  z-index: 0;
+  inset: -11px;
+  border: 1px solid transparent;
+  border-top-color: #f15459;
+  border-right-color: rgb(236 19 26 / 65%);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgb(236 19 26 / 38%);
+  opacity: .68;
+  animation: utiliq-foundation-orbit 26s linear infinite, utiliq-foundation-breathe var(--foundation-glow-cycle) ease-in-out infinite;
+}
+
+.utiliq-foundation-core::after {
+  z-index: 0;
+  inset: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 30% 28%, rgb(236 19 26 / 22%), transparent 56%),
+    radial-gradient(circle at 72% 76%, rgb(215 17 24 / 24%), transparent 54%);
+  background-size: 150% 150%;
+  opacity: .72;
+  animation: utiliq-foundation-sheen var(--foundation-motion-cycle) ease-in-out infinite alternate, utiliq-foundation-breathe var(--foundation-glow-cycle) ease-in-out infinite;
+}
+
+.utiliq-foundation-core > * {
+  position: relative;
+  z-index: 1;
+}
+
 .utiliq-foundation-visual.is-open .utiliq-foundation-core {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
+  animation: utiliq-foundation-float var(--foundation-motion-cycle) cubic-bezier(.45, 0, .55, 1) .72s infinite;
 }
 
 .utiliq-foundation-core span { color: #f3686d; font-family: "IBM Plex Mono", monospace; font-size: var(--fs-label); letter-spacing: var(--track-label); }
@@ -706,6 +790,20 @@
 .utiliq-cta-waves i:nth-child(2) { bottom: -380px; width: 1000px; animation-delay: -2s; }
 .utiliq-cta-waves i:nth-child(3) { bottom: -340px; width: 800px; animation-delay: -4s; }
 
+@keyframes utiliq-foundation-float {
+  0%, 100% { transform: translate(-50%, -50%); }
+  50% { transform: translate(-50%, calc(-50% - 9px)); }
+}
+@keyframes utiliq-foundation-orbit { to { transform: rotate(360deg); } }
+@keyframes utiliq-foundation-breathe { 0%, 100% { opacity: .54; } 50% { opacity: 1; } }
+@keyframes utiliq-foundation-sheen { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes utiliq-foundation-edge { 0%, 100% { opacity: .3; } 50% { opacity: .72; } }
+@keyframes utiliq-foundation-energy {
+  0%, 12% { transform: translateX(0); opacity: 0; }
+  20% { opacity: .88; }
+  58% { opacity: .5; }
+  76%, 100% { transform: translateX(350%); opacity: 0; }
+}
 @keyframes utiliq-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes utiliq-pulse { 0%, 100% { opacity: 0.65; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.05); } }
 @keyframes utiliq-line { 0% { filter: brightness(0.7); } 50% { filter: brightness(1.8); } 100% { filter: brightness(0.7); } }
@@ -850,4 +948,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .site-utiliq-page * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .utiliq-workflow-step,
+  .utiliq-workflow-icon { transition: none; }
 }
