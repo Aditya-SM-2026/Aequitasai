@@ -2,7 +2,9 @@
 # https://github.com/firebase/firebase-tools
 
 name: Deploy to Firebase Hosting on PR
-on: pull_request
+# Automatic preview deploy on pull requests is disconnected. To reconnect,
+# replace "on: workflow_dispatch" with "on: pull_request".
+on: workflow_dispatch
 permissions:
   checks: write
   contents: read
